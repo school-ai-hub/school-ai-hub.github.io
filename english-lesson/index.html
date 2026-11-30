@@ -5,6 +5,7 @@
 <title>英語の授業ノート | School AI Hub</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172d49;background:#f3f6f9;font:1rem/1.6 Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}header,main{width:min(1150px,calc(100% - 2rem));margin:auto}header{padding:2rem 0 1rem}h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;margin:.2rem 0}h2,h3,p{margin:.3rem 0 .7rem}a{color:#244e7a}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;padding-bottom:2rem}.panel{background:white;padding:clamp(1rem,3vw,1.7rem);border:1px solid #c7d2df;border-radius:10px}label{display:block;font-weight:bold;margin-top:.65rem}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:.45rem;border:1px solid #8b9cb1;border-radius:4px;background:#fff;color:inherit}textarea{resize:vertical}fieldset{margin:1rem 0;padding:.6rem .85rem 1rem;border:1px solid #c7d2df}legend{font-weight:bold}.activity{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.6rem;align-items:end}.activity textarea{min-height:4rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem}button{border:1px solid #244e7a;padding:.45rem .7rem;background:white;color:#244e7a;border-radius:4px;cursor:pointer}button:first-child{background:#244e7a;color:white}button:disabled{opacity:.5;cursor:not-allowed}#note{border-top:1px solid #c7d2df;padding-top:1rem}#note p{white-space:pre-wrap;overflow-wrap:anywhere}#note h3{margin-top:1rem}.status{min-height:1.6em}.warning{color:#8a351d}@media(max-width:740px){main{grid-template-columns:1fr}}
+#note table{width:100%;table-layout:fixed;margin:.75rem 0}#note td{overflow-wrap:anywhere}#note .answer{margin:.6rem 0}
 </style>
 <header>
 <a href="../">School AI Hub</a>
@@ -20,9 +21,13 @@
 <fieldset><legend>帯活動</legend>
 <label for="warmupType">活動を選ぶ</label>
 <select id="warmupType"><option>単語ビンゴ</option><option>単語練習</option><option>英語の曲で空欄補充</option><option>英語ゲーム</option><option>英語パズル</option></select>
-<label for="words">共通の練習語句</label><textarea id="words" rows="2"></textarea>
+<div id="wordFields"><label for="words">共通の練習語句</label><textarea id="words" rows="4"></textarea></div>
+<div id="songFields" hidden>
+<label for="song">曲を選ぶ</label>
+<select id="song"><option value="star">Twinkle, Twinkle, Little Star</option><option value="lamb">Mary Had a Little Lamb</option></select>
+</div>
 <label for="resource">帯活動の教材リンク（任意）</label><input id="resource" type="url" placeholder="https://…">
-<div id="warmupFields"></div>
+<div id="warmupFields"></div><p id="songKey" hidden></p>
 </fieldset>
 <div id="activityFields"></div>
 <p id="duration" class="status" aria-live="polite"></p>
@@ -40,7 +45,7 @@
 const lessons = [
   {
     pages: "28–29", goal: "英語であいさつして、自分の名前を伝えよう。",
-    words: "hello, hi, name, student, Japan, I’m, from, you, nice",
+    words: "hello, hi, name, student, Japan, I’m, from, you, nice, good morning, good afternoon, goodbye, see you, thank you, welcome, school, class, friend, teacher, English, I am, how, meet, my, your",
     textbook: "p. 28を開き、登場人物がどう名乗っているか確かめよう。I am と I’m の関係を確認しよう。",
     practice: "p. 29の活動を参考に、ペアであいさつして自分の名前を伝えよう。相手を替えてもう一度話そう。",
     review: "I ( am / are ) Hana. かっこから選び、その文を短い形でも書こう。",
@@ -48,7 +53,7 @@ const lessons = [
   },
   {
     pages: "30–31", goal: "自分の好きなものと好きではないものを英語で伝えよう。",
-    words: "spring, summer, fall, winter, soccer, music, apples, cats, books",
+    words: "spring, summer, fall, winter, soccer, music, apples, cats, books, dogs, bananas, oranges, pizza, rice, milk, tea, baseball, tennis, basketball, movies, games, art, math, English, flowers",
     textbook: "p. 30を読み、登場人物が好きなものを確かめよう。I like ～. と I don’t like ～. を比べよう。",
     practice: "p. 31の活動を参考に、好きな季節やものをペアで伝えよう。相手が言ったことを一つメモしよう。",
     review: "I like winter. を「私は冬が好きではありません」の意味に書き換えよう。",
@@ -56,7 +61,7 @@ const lessons = [
   },
   {
     pages: "32–33", goal: "自分ができることとできないことを英語で伝えよう。",
-    words: "swim, run, dance, sing, cook, draw, play soccer, ride a bike, play the piano",
+    words: "swim, run, dance, sing, cook, draw, play soccer, ride a bike, play the piano, jump, walk, skate, ski, read, write, speak English, play tennis, play baseball, play basketball, play the guitar, make a cake, take photos, play chess, use a computer, climb",
     textbook: "p. 32を読み、登場人物ができることを確かめよう。can と can’t の意味の違いに注目しよう。",
     practice: "p. 33の活動を参考に、自分ができることをペアで伝えよう。話を聞いて相手ができることを一つメモしよう。",
     review: "( I / swim / can ) を並べ替え、「私は泳げます」の文を作ろう。",
@@ -94,11 +99,25 @@ for (const [id, title, minutes] of activities) {
   byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
 }
 const warmups = {
-  "単語ビンゴ": "語句リストから9つ選び、3×3のマスに書こう。先生が読んだ語句に印をつけよう。",
+  "単語ビンゴ": "先生が読んだ語句を表の中から探し、ノートのペンやマーカーで印をつけよう。縦・横・斜めに5マスそろえばビンゴ！",
   "単語練習": "先生の発音を聞いてまねしよう。次に、語句の意味をペアで確認しよう。",
-  "英語の曲で空欄補充": "先生が用意した空欄付きの用紙を見ながら曲を聞こう。聞き取れた語句を書き、ペアで答えを確認しよう。",
+  "英語の曲で空欄補充": "音声を聞いて、空欄①〜③に入る語句を下の解答欄に書こう。もう一度聞いて、ペアで答えを確かめよう。",
   "英語ゲーム": "ペアで語句を一つ選び、意味やジェスチャーをヒントに相手に当ててもらおう。",
   "英語パズル": "語句を一つ選び、文字をばらばらに並べよう。ペアで交換し、元の語句を当てよう。"
+};
+const songs = {
+  star: {
+    title: "Twinkle, Twinkle, Little Star",
+    lines: ["Twinkle, twinkle, little ①＿＿＿＿,", "How I ②＿＿＿＿ what you are!", "Up above the world so ③＿＿＿＿,"],
+    answers: ["star", "wonder", "high"],
+    source: "https://commons.wikimedia.org/wiki/File:Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg"
+  },
+  lamb: {
+    title: "Mary Had a Little Lamb",
+    lines: ["Mary had a little ①＿＿＿＿,", "Little lamb, little lamb,", "Mary had a little lamb,", "Its fleece was ②＿＿＿＿ as ③＿＿＿＿."],
+    answers: ["lamb", "white", "snow"],
+    source: "https://commons.wikimedia.org/wiki/File:Mary_Had_a_Little_Lamb.ogg"
+  }
 };
 function updateWarmup() {
   byId("text-warmup").value = warmups[byId("warmupType").value];
@@ -119,12 +138,44 @@ function appendLink(parent, title, url) {
   const link = append(append(parent, "p", ""), "a", title);
   link.href = url;
 }
+function addAnswerLines(parent, labels) {
+  for (const label of labels) {
+    const line = append(parent, "p", label + "　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
+    line.className = "answer";
+    line.style.margin = "10pt 0";
+  }
+}
+function addBingo(parent, words) {
+  const table = append(parent, "table", "");
+  table.setAttribute("aria-label", "ビンゴ 5×5");
+  table.style.cssText = "border-collapse:collapse;width:100%;table-layout:fixed";
+  const body = append(table, "tbody", "");
+  for (let row = 0; row < 5; row++) {
+    const tr = append(body, "tr", "");
+    for (const word of words.slice(row * 5, row * 5 + 5)) {
+      const cell = append(tr, "td", word);
+      cell.style.cssText = "border:1px solid #62768c;width:20%;height:40pt;padding:4pt;text-align:center;vertical-align:middle;overflow-wrap:anywhere";
+    }
+  }
+}
 function render() {
+  const warmup = byId("warmupType").value;
+  const isSong = warmup === "英語の曲で空欄補充";
+  const isBingo = warmup === "単語ビンゴ";
+  const song = songs[byId("song").value];
+  const words = [...new Map(byId("words").value.split(/[,、，\n]+/).map(word => word.trim()).filter(Boolean)
+    .map(word => [word.toLowerCase(), word])).values()];
+  byId("songFields").hidden = !isSong;
+  byId("wordFields").hidden = isSong;
+  const key = byId("songKey");
+  key.hidden = !isSong;
+  key.textContent = "先生用の答え　" + song.answers.map((answer, index) => (index + 1) + ". " + answer).join(" ／ ");
   const lesson = lessons[Number(byId("part").value)];
   const note = byId("note");
   note.replaceChildren();
   append(note, "h2", "Here We Go! 1 · Unit 1 · Part " + (Number(byId("part").value) + 1));
   append(note, "p", "教科書 pp. " + lesson.pages);
+  append(note, "p", "日付　＿＿月＿＿日　　名前　＿＿＿＿＿＿＿＿");
   append(note, "h3", "今日の流れ");
   const flow = append(note, "ol", "");
   let total = 0;
@@ -148,11 +199,24 @@ function render() {
     const instructions = byId("text-" + id).value.trim();
     append(note, "p", instructions);
     if (id === "warmup") {
-      if (byId("words").value.trim()) append(note, "p", "練習語句　" + byId("words").value.trim());
-      if (safeUrl) appendLink(note, "帯活動の教材", url);
+      if (isBingo) {
+        addBingo(note, Array.from({length: 25}, (_, index) => words[index] || "＿＿"));
+      } else if (isSong) {
+        appendLink(note, song.title + "（音声）", url && safeUrl ? url : song.source);
+        append(note, "p", song.lines.join("\n"));
+        addAnswerLines(note, ["①", "②", "③"]);
+      } else {
+        if (words.length) append(note, "p", "練習語句　" + words.join(" ／ "));
+        addAnswerLines(note, ["書き込み・メモ"]);
+      }
+      if (!isSong && safeUrl) appendLink(note, "帯活動の教材", url);
     }
     if (id === "independent") appendLink(note, "English Arcade", new URL("../english-arcade/", location.href).href);
-    if (id === "review" || id === "summary") append(note, "p", "答え　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
+    if (id === "textbook") addAnswerLines(note, ["教科書を読んで分かったこと"]);
+    if (id === "practice") addAnswerLines(note, ["自分の英文・話すメモ", "相手の話のメモ"]);
+    if (id === "review") addAnswerLines(note, ["答え"]);
+    if (id === "independent") addAnswerLines(note, ["練習したこと"]);
+    if (id === "summary") addAnswerLines(note, ["答え 1", "答え 2（必要なとき）"]);
   }
   append(note, "h3", "振り返り");
   append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
@@ -160,6 +224,7 @@ function render() {
   const message = !byId("text-summary").value.trim() ? "「今日のまとめ」の問題を1問以上入れてください。" :
     !byId("goal").value.trim() ? "めあてを入力してください。" :
     url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
+    isBingo && words.length < 25 ? "ビンゴには異なる語句を25個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);
   byId("status").textContent = message;
@@ -168,6 +233,7 @@ async function copyNote(formatted) {
   const note = byId("note");
   const plain = [...note.children].map(element => {
     if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + li.textContent).join("\n");
+    if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent).join(" ｜ ")).join("\n");
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;
   }).join("\n\n");

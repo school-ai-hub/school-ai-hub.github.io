@@ -17,6 +17,7 @@
   #sheetPreview h2{font-size:16pt}
   #sheetPreview h3{margin-top:10pt}
   #sheetPreview li{break-inside:avoid}
+  #sheetPreview .sheetGrammarHeading{break-before:page}
 }
 </style>
 <header>
@@ -45,10 +46,12 @@
 <div id="activityFields"></div>
 <fieldset>
   <legend>復習プリントの問題</legend>
+  <label for="sheetDue">提出日</label>
+  <input id="sheetDue" type="date">
   <label for="sheetWords">復習する語句（1行に1語句）</label>
   <textarea id="sheetWords" rows="5" aria-describedby="sheetWordsHelp"></textarea>
   <p id="sheetWordsHelp">「今日の語句」から選んで入力できます。</p>
-  <button id="useWords" type="button">今日の語句から5語を入れる</button>
+  <button id="useWords" type="button">今日の語句から10語を入れる</button>
   <label for="sheetGrammar">文法問題（1行に1問、5問以上）</label>
   <textarea id="sheetGrammar" rows="6"></textarea>
 </fieldset>
@@ -110,33 +113,48 @@ const lessons = [
 const summaryPrompt = "今日の授業で学んだ英語と、その使い方を自分の言葉でまとめよう。日本語で説明してもOK。最後に、自分で作った英文を一つ添えよう。";
 const homework = [
   {
-    words: ["hello", "name", "student", "from", "friend"],
+    words: ["hello", "name", "student", "from", "friend", "Japan", "school", "teacher", "English", "my"],
     questions: [
       "I ( am / is ) Mei. かっこの中から選ぼう。",
       "I am Riku. の I am を短い形にしよう。",
       "( Kyoto / from / I’m ) を並べ替えて、英文を書こう。",
       "I’m from Japan. はどんな意味？ 日本語で書こう。",
-      "自分の出身を I’m from ～. を使って書こう。"
+      "自分の出身を I’m from ～. を使って書こう。",
+      "I ( am / are ) a student. かっこの中から選ぼう。",
+      "I’m from Sapporo. の I’m を短くない形にしよう。",
+      "( I / a / am / student ) を並べ替えて、英文を書こう。",
+      "「私は北海道出身です」を英語で書こう。",
+      "初めて会う人に向けて、名前と出身を英語で1文ずつ書こう。"
     ]
   },
   {
-    words: ["spring", "winter", "soccer", "music", "apples"],
+    words: ["spring", "winter", "soccer", "music", "apples", "summer", "cats", "books", "pizza", "tennis"],
     questions: [
       "I ( like / likes ) apples. かっこの中から選ぼう。",
       "I like cats. を「私はネコが好きではありません」の文にしよう。",
       "( don’t / baseball / like / I ) を並べ替えて、英文を書こう。",
       "I like summer. はどんな意味？ 日本語で書こう。",
-      "I like ～. を使い、自分が好きなものを英語で書こう。"
+      "I like ～. を使い、自分が好きなものを英語で書こう。",
+      "I ( don’t / am not ) like pizza. かっこの中から選ぼう。",
+      "I don’t like dogs. を「私はイヌが好きです」の文にしよう。",
+      "( like / I / books ) を並べ替えて、英文を書こう。",
+      "「私はピザが好きではありません」を英語で書こう。",
+      "好きな季節と好きではない食べ物について、英語で1文ずつ書こう。"
     ]
   },
   {
-    words: ["swim", "dance", "cook", "draw", "ride a bike"],
+    words: ["swim", "dance", "cook", "draw", "ride a bike", "run", "sing", "play soccer", "play the piano", "speak English"],
     questions: [
       "I can ( dance / to dance ). かっこの中から選ぼう。",
       "I can swim. を「私は泳げません」の文にしよう。",
       "( can / play / I / soccer ) を並べ替えて、英文を書こう。",
       "I can’t cook. はどんな意味？ 日本語で書こう。",
-      "I can ～. を使い、自分ができることを英語で書こう。"
+      "I can ～. を使い、自分ができることを英語で書こう。",
+      "I ( can / am ) play soccer. かっこの中から選ぼう。",
+      "I can’t sing. を「私は歌えます」の文にしよう。",
+      "( a bike / ride / can / I ) を並べ替えて、英文を書こう。",
+      "「私はピアノが弾けません」を英語で書こう。",
+      "できることと、まだできないことを英語で1文ずつ書こう。"
     ]
   }
 ];
@@ -386,12 +404,20 @@ function renderWorksheet(partIndex, lesson) {
   append(sheet, "h2", "Review Worksheet｜復習プリント");
   append(sheet, "p", "Here We Go! 1 · Unit 1 · Part " + (partIndex + 1) + " · pp. " + lesson.pages);
   append(sheet, "p", "Date｜日付 ＿＿＿＿＿＿　Class｜組 ＿＿＿＿　Name｜名前 ＿＿＿＿＿＿＿＿");
-  append(sheet, "p", "授業中にできるところまで取り組もう。残った問題は宿題にしよう。");
+  const due = byId("sheetDue").value.split("-");
+  const formattedDue = due.length === 3 ? due[0] + "年" + Number(due[1]) + "月" + Number(due[2]) + "日" : "＿＿年＿＿月＿＿日";
+  append(sheet, "p", "Due Date｜提出日　" + formattedDue);
+  append(sheet, "p", "授業中にできるところまで取り組もう。残った問題は家庭学習で取り組もう。");
   append(sheet, "h3", "A. Vocabulary｜語句");
-  append(sheet, "p", "語句の意味を日本語で書こう。次に、左の英語を隠して英語で書いてみよう。");
+  append(sheet, "p", "語句の意味を日本語で書こう。読み方とつづりを確かめ、英語を5回書こう。");
   const vocab = append(sheet, "ol", "");
-  words.forEach(word => append(vocab, "li", word + "　意味：＿＿＿＿＿＿　英語：＿＿＿＿＿＿"));
-  append(sheet, "h3", "B. Grammar｜文法");
+  words.forEach(word => {
+    const item = append(vocab, "li", word + "　意味：＿＿＿＿＿＿");
+    const writing = append(item, "div", "①＿＿＿＿＿＿＿＿　②＿＿＿＿＿＿＿＿　③＿＿＿＿＿＿＿＿");
+    writing.style.marginTop = "3pt";
+    append(item, "div", "④＿＿＿＿＿＿＿＿　⑤＿＿＿＿＿＿＿＿");
+  });
+  append(sheet, "h3", "B. Grammar｜文法").className = "sheetGrammarHeading";
   const grammar = append(sheet, "ol", "");
   questions.forEach(question => {
     const item = append(grammar, "li", question);
@@ -551,7 +577,7 @@ byId("plain").addEventListener("click", () => copyMaterial(false));
 byId("showNote").addEventListener("click", () => showPreview(false));
 byId("showSheet").addEventListener("click", () => showPreview(true));
 byId("useWords").addEventListener("click", () => {
-  byId("sheetWords").value = splitWords(byId("words").value).slice(0, 5).join("\n");
+  byId("sheetWords").value = splitWords(byId("words").value).slice(0, 10).join("\n");
   render();
   showPreview(true);
 });

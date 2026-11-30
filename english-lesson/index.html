@@ -21,7 +21,7 @@
 <label for="goalEnglish">Lesson Goal（英語）</label><input id="goalEnglish" required>
 <fieldset><legend>帯活動</legend>
 <label for="warmupType">活動を選ぶ</label>
-<select id="warmupType"><option>単語ビンゴ</option><option>単語練習</option><option>英語の曲で空欄補充</option><option>英語ゲーム</option><option>英語パズル</option></select>
+<select id="warmupType"><option>単語ビンゴ</option><option>英語の曲で空欄補充</option><option>ワードサーチ</option><option>クロスワード</option></select>
 <div id="wordFields"><label for="words">共通の練習語句</label><textarea id="words" rows="4"></textarea></div>
 <div id="songFields" hidden>
 <label for="song">曲を選ぶ</label>
@@ -97,8 +97,10 @@ const activityOptions = {
   ]
 };
 const warmupLabels = {
-  "単語ビンゴ": "Word Bingo", "単語練習": "Vocabulary Practice",
-  "英語の曲で空欄補充": "Song Cloze", "英語ゲーム": "English Game", "英語パズル": "Word Puzzle"
+  "単語ビンゴ": "Word Bingo",
+  "英語の曲で空欄補充": "Song Cloze",
+  "ワードサーチ": "Word Search",
+  "クロスワード": "Crossword"
 };
 function activityTitle(id) {
   if (id === "warmup") {
@@ -162,10 +164,9 @@ for (const [id, title, minutes] of activities) {
 }
 const warmups = {
   "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
-  "単語練習": "先生の発音を聞いてまねしよう。次に、語句の意味を自分で思い出して書こう。",
   "英語の曲で空欄補充": "音声を聞いて、空欄①〜③に入る語句を下の解答欄に書こう。もう一度聞いて、自分の答えを確かめよう。",
-  "英語ゲーム": "語句一覧を30秒見てから隠そう。思い出せる英語をできるだけ多く書こう。",
-  "英語パズル": "先生が示したばらばらの文字を並べ直し、元の語句を一人で考えて書こう。"
+  "ワードサーチ": "一覧の語をマスの中から探し、見つけた語をノートのペンやマーカーで囲もう。語は左から右か、上から下に並んでいるよ。",
+  "クロスワード": "ヒントの文字を並べ替えて語を作ろう。番号のマスから、たて・よこの向きに1マス1文字ずつ書こう。"
 };
 const songs = {
   star: {
@@ -223,6 +224,84 @@ function addBingo(parent) {
     }
   }
 }
+function puzzleWords(words, maxLength) {
+  return [...new Set(words.filter(word => /^[a-z]+$/i.test(word))
+    .map(word => word.toUpperCase()).filter(word => word.length >= 3 && word.length <= maxLength))];
+}
+function wordSearch(words) {
+  const size = 10;
+  const grid = Array.from({length: size}, () => Array(size).fill(""));
+  const selected = [];
+  let seed = words.join("").split("").reduce((acc, letter) => (acc * 31 + letter.charCodeAt(0)) >>> 0, 41);
+  function random(max) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor(seed / 4294967296 * max);
+  }
+  for (const word of words.slice(0, 8)) {
+    const spots = [];
+    for (const [dy, dx] of [[0, 1], [1, 0]]) {
+      for (let y = 0; y < size - dy * (word.length - 1); y++) {
+        for (let x = 0; x < size - dx * (word.length - 1); x++) {
+          if ([...word].every((letter, i) => !grid[y + dy * i][x + dx * i] || grid[y + dy * i][x + dx * i] === letter)) {
+            spots.push([y, x, dy, dx]);
+          }
+        }
+      }
+    }
+    if (!spots.length) continue;
+    const [y, x, dy, dx] = spots[random(spots.length)];
+    [...word].forEach((letter, i) => { grid[y + dy * i][x + dx * i] = letter; });
+    selected.push(word);
+  }
+  return {grid: grid.map(row => row.map(letter => letter || String.fromCharCode(65 + random(26)))), selected};
+}
+function crossword(words) {
+  let best = {word: "", across: []};
+  for (const word of words) {
+    const used = new Set([word]);
+    const across = [];
+    for (let row = 0; row < word.length; row += 2) {
+      const match = words.find(candidate => !used.has(candidate) && candidate.includes(word[row]));
+      if (!match) continue;
+      used.add(match);
+      across.push({row, word: match, offset: match.indexOf(word[row])});
+    }
+    if (across.length > best.across.length) best = {word, across};
+  }
+  if (best.across.length < 2) return null;
+  const center = Math.max(...best.across.map(entry => entry.offset));
+  const width = Math.max(center + 1, ...best.across.map(entry => center - entry.offset + entry.word.length));
+  const grid = Array.from(best.word, () => {
+    const row = Array(width).fill(null);
+    row[center] = "";
+    return row;
+  });
+  grid[0][center] = "1";
+  best.across.forEach((entry, i) => {
+    const start = center - entry.offset;
+    for (let x = start; x < start + entry.word.length; x++) grid[entry.row][x] ??= "";
+    grid[entry.row][start] = grid[entry.row][start] ? "1/" + (i + 2) : String(i + 2);
+  });
+  return {grid, down: best.word, across: best.across.map(entry => entry.word)};
+}
+function addPuzzleGrid(parent, grid, title) {
+  const table = append(parent, "table", "");
+  table.setAttribute("aria-label", title);
+  table.style.cssText = "border-collapse:collapse;width:100%;table-layout:fixed";
+  const body = append(table, "tbody", "");
+  for (const row of grid) {
+    const tr = append(body, "tr", "");
+    for (const value of row) {
+      const cell = append(tr, "td", value === null ? "■" : value || "\u00a0");
+      cell.style.cssText = "border:1px solid #62768c;height:23pt;text-align:center;vertical-align:middle;padding:0";
+      if (value === null) cell.style.backgroundColor = "#dce4ec";
+    }
+  }
+}
+function crosswordHint(word) {
+  const letters = [...word].sort().join("");
+  return [...(letters === word ? [...letters].reverse() : letters)].join(" ");
+}
 function render() {
   const warmup = byId("warmupType").value;
   const isSong = warmup === "英語の曲で空欄補充";
@@ -230,6 +309,8 @@ function render() {
   const song = songs[byId("song").value];
   const words = [...new Map(byId("words").value.split(/[,、，\n]+/).map(word => word.trim()).filter(Boolean)
     .map(word => [word.toLowerCase(), word])).values()];
+  const search = warmup === "ワードサーチ" ? wordSearch(puzzleWords(words, 10)) : null;
+  const cross = warmup === "クロスワード" ? crossword(puzzleWords(words, 7)) : null;
   byId("songFields").hidden = !isSong;
   byId("wordFields").hidden = isSong;
   const key = byId("songKey");
@@ -281,9 +362,13 @@ function render() {
         appendLink(note, song.title + "（音声）", url && safeUrl ? url : song.source);
         append(note, "p", song.lines.join("\n"));
         addAnswerLines(note, ["①", "②", "③"]);
-      } else {
-        if (words.length) append(note, "p", "練習語句　" + words.join(" ／ "));
-        addAnswerLines(note, ["書き込み・メモ"]);
+      } else if (search && search.selected.length) {
+        append(note, "p", "探す語　" + search.selected.join(" ／ "));
+        addPuzzleGrid(note, search.grid, "ワードサーチ");
+      } else if (cross) {
+        addPuzzleGrid(note, cross.grid, "クロスワード");
+        append(note, "p", "たて 1. " + crosswordHint(cross.down));
+        cross.across.forEach((word, index) => append(note, "p", "よこ " + (index + 2) + ". " + crosswordHint(word)));
       }
       if (!isSong && safeUrl) appendLink(note, "帯活動の教材", url);
     }
@@ -308,6 +393,8 @@ function render() {
     !byId("text-summary").value.trim() ? "「今日のまとめ」で生徒が取り組む内容を入力してください。" :
     (!byId("goal").value.trim() || !byId("goalEnglish").value.trim()) ? "めあてを日本語と英語で入力してください。" :
     url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
+    search && search.selected.length < 3 ? "ワードサーチには3〜10文字の英単語を3個以上入れてください。" :
+    warmup === "クロスワード" && !cross ? "交差できる単語が足りません。3〜7文字の英単語を追加してください。" :
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);

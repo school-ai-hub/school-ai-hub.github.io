@@ -99,7 +99,7 @@ for (const [id, title, minutes] of activities) {
   byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
 }
 const warmups = {
-  "単語ビンゴ": "先生が読んだ語句を表の中から探し、ノートのペンやマーカーで印をつけよう。縦・横・斜めに5マスそろえばビンゴ！",
+  "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
   "単語練習": "先生の発音を聞いてまねしよう。次に、語句の意味をペアで確認しよう。",
   "英語の曲で空欄補充": "音声を聞いて、空欄①〜③に入る語句を下の解答欄に書こう。もう一度聞いて、ペアで答えを確かめよう。",
   "英語ゲーム": "ペアで語句を一つ選び、意味やジェスチャーをヒントに相手に当ててもらおう。",
@@ -145,15 +145,15 @@ function addAnswerLines(parent, labels) {
     line.style.margin = "10pt 0";
   }
 }
-function addBingo(parent, words) {
+function addBingo(parent) {
   const table = append(parent, "table", "");
   table.setAttribute("aria-label", "ビンゴ 5×5");
   table.style.cssText = "border-collapse:collapse;width:100%;table-layout:fixed";
   const body = append(table, "tbody", "");
   for (let row = 0; row < 5; row++) {
     const tr = append(body, "tr", "");
-    for (const word of words.slice(row * 5, row * 5 + 5)) {
-      const cell = append(tr, "td", word);
+    for (let column = 0; column < 5; column++) {
+      const cell = append(tr, "td", row === 2 && column === 2 ? "FREE" : "\u00a0");
       cell.style.cssText = "border:1px solid #62768c;width:20%;height:40pt;padding:4pt;text-align:center;vertical-align:middle;overflow-wrap:anywhere";
     }
   }
@@ -200,7 +200,8 @@ function render() {
     append(note, "p", instructions);
     if (id === "warmup") {
       if (isBingo) {
-        addBingo(note, Array.from({length: 25}, (_, index) => words[index] || "＿＿"));
+        append(note, "p", "語句一覧　" + words.join(" ／ "));
+        addBingo(note);
       } else if (isSong) {
         appendLink(note, song.title + "（音声）", url && safeUrl ? url : song.source);
         append(note, "p", song.lines.join("\n"));
@@ -224,7 +225,7 @@ function render() {
   const message = !byId("text-summary").value.trim() ? "「今日のまとめ」の問題を1問以上入れてください。" :
     !byId("goal").value.trim() ? "めあてを入力してください。" :
     url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
-    isBingo && words.length < 25 ? "ビンゴには異なる語句を25個以上入力してください（現在" + words.length + "個）。" :
+    isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);
   byId("status").textContent = message;
@@ -233,7 +234,7 @@ async function copyNote(formatted) {
   const note = byId("note");
   const plain = [...note.children].map(element => {
     if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + li.textContent).join("\n");
-    if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent).join(" ｜ ")).join("\n");
+    if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ ")).join("\n");
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;
   }).join("\n\n");

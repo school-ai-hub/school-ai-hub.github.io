@@ -65,7 +65,7 @@
   <button id="showSheet" type="button" aria-pressed="false" aria-controls="sheetPane">復習プリント</button>
 </div>
 <div id="notePane">
-<div class="actions"><button id="rich">書式付きでコピー</button><button id="plain">テキストでコピー</button></div>
+<div class="actions"><button id="rich">書式付きでコピー</button><button id="copyTable" type="button" hidden>表だけコピー</button><button id="plain">テキストでコピー</button></div>
 <p id="status" class="status" role="status"></p>
 <article id="note"></article>
 </div>
@@ -529,18 +529,40 @@ function render() {
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);
+  byId("copyTable").hidden = !note.querySelector("table");
   byId("status").textContent = message;
   renderWorksheet(Number(byId("part").value), lesson);
 }
-async function copyMaterial(formatted, contentId = "note", statusId = "status") {
-  const note = byId(contentId);
-  const plain = [...note.children].map(element => {
+function clipboardTable(table) {
+  table.setAttribute("border", "1");
+  table.setAttribute("cellspacing", "0");
+  table.setAttribute("cellpadding", "4");
+  table.setAttribute("width", "100%");
+  for (const row of table.rows) {
+    for (const cell of row.cells) {
+      cell.setAttribute("width", (100 / row.cells.length) + "%");
+      cell.setAttribute("height", table.getAttribute("aria-label") === "ビンゴ 5×5" ? "53" : "31");
+      cell.setAttribute("align", "center");
+      cell.setAttribute("valign", "middle");
+      if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
+      // Keep an editable, nonempty cell even when the receiving app trims whitespace.
+      if (!cell.textContent.trim()) cell.innerHTML = "&nbsp;";
+    }
+  }
+}
+async function copyMaterial(formatted, contentId = "note", statusId = "status", tableOnly = false) {
+  const content = byId(contentId);
+  const elements = tableOnly ? [...content.querySelectorAll("table")] : [...content.children];
+  if (!elements.length) return;
+  const plain = elements.map(element => {
     if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + [...li.childNodes].map(node => node.nodeType === 1 ? "\n" + node.textContent : node.textContent).join("")).join("\n");
     if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ ")).join("\n");
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;
   }).join("\n\n");
-  const markup = note.cloneNode(true);
+  const markup = document.createElement("div");
+  for (const element of elements) markup.append(element.cloneNode(true));
+  markup.querySelectorAll("table").forEach(clipboardTable);
   markup.querySelectorAll("p").forEach(p => {
     if (p.childElementCount || !p.textContent.includes("\n")) return;
     const lines = p.textContent.split("\n");
@@ -550,23 +572,47 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status") 
       p.append(line);
     });
   });
+  const html = "<html><body>" + markup.innerHTML + "</body></html>";
+  const status = byId(statusId);
+  const success = tableOnly ? "表をコピーしました。貼り付け先で元の書式を保持してください。" : "コピーしました。貼り付け先を開いてください。";
   try {
     if (formatted) {
       await navigator.clipboard.write([new ClipboardItem({
-        "text/html": new Blob([markup.innerHTML], {type: "text/html"}),
+        "text/html": new Blob([html], {type: "text/html"}),
         "text/plain": new Blob([plain], {type: "text/plain"})
       })]);
     } else {
       await navigator.clipboard.writeText(plain);
     }
-    byId(statusId).textContent = "コピーしました。貼り付け先を開いてください。";
+    status.textContent = success;
   } catch {
     const range = document.createRange();
-    range.selectNodeContents(note);
+    if (tableOnly) range.selectNode(elements[0]);
+    else range.selectNodeContents(content);
     const selection = window.getSelection();
+    if (!selection) {
+      status.textContent = "コピーできませんでした。ブラウザーでプレビューを開き直してください。";
+      return;
+    }
     selection.removeAllRanges();
     selection.addRange(range);
-    byId(statusId).textContent = "教材を選択しました。端末のコピー操作を使ってください。";
+    function writeClipboard(event) {
+      if (!event.clipboardData) return;
+      event.clipboardData.setData("text/plain", plain);
+      if (formatted) event.clipboardData.setData("text/html", html);
+      event.preventDefault();
+    }
+    document.addEventListener("copy", writeClipboard);
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      // Leave the content selected for the device's own copy command.
+    } finally {
+      document.removeEventListener("copy", writeClipboard);
+    }
+    if (copied) selection.removeAllRanges();
+    status.textContent = copied ? success : "コピーする範囲を選択しました。端末のコピー操作を使ってください。";
   }
 }
 byId("part").addEventListener("input", applyPart);
@@ -574,6 +620,7 @@ byId("warmupType").addEventListener("input", updateWarmup);
 document.querySelector("main").addEventListener("input", render);
 byId("rich").addEventListener("click", () => copyMaterial(true));
 byId("plain").addEventListener("click", () => copyMaterial(false));
+byId("copyTable").addEventListener("click", () => copyMaterial(true, "note", "status", true));
 byId("showNote").addEventListener("click", () => showPreview(false));
 byId("showSheet").addEventListener("click", () => showPreview(true));
 byId("useWords").addEventListener("click", () => {

@@ -73,6 +73,7 @@ const lessons = [
   }
 ];
 
+const summaryPrompt = "今日の授業で学んだ英語と、その使い方を自分の言葉でまとめよう。日本語で説明してもOK。最後に、自分で作った英文を一つ添えよう。";
 const activityLabels = {
   start: "Today’s Plan & Lesson Goal｜今日の流れ・めあて",
   warmup: "Warm-up｜帯活動",
@@ -189,7 +190,8 @@ function applyPart() {
   byId("words").value = lesson.words;
   byId("goalEnglish").value = lesson.goalEnglish;
   for (const id of ["textbook", "practice"]) updateActivity(id);
-  for (const id of ["review", "summary"]) byId("text-" + id).value = lesson[id];
+  byId("text-review").value = lesson.review;
+  byId("text-summary").value = summaryPrompt;
 }
 function append(parent, tag, text) {
   const element = document.createElement(tag);
@@ -293,13 +295,17 @@ function render() {
       addAnswerLines(note, ["Answer｜答え"]);
     });
     if (id === "independent") addAnswerLines(note, ["練習したこと"]);
-    if (id === "summary") addAnswerLines(note, ["答え 1", "答え 2（必要なとき）"]);
+    if (id === "summary") addAnswerLines(note, [
+      "What I learned｜今日学んだ表現",
+      "How to use it｜使い方・気をつけること",
+      "My example｜自分で作った英文"
+    ]);
   }
   append(note, "h3", activityTitle("reflection"));
   append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
   append(note, "p", "分かったこと・できたこと　＿＿＿＿＿＿＿＿\n次に挑戦したいこと　＿＿＿＿＿＿＿＿");
   const message = reviewQuestions.length < 5 ? "復習問題を1行に1問ずつ、5問以上入力してください。" :
-    !byId("text-summary").value.trim() ? "「今日のまとめ」の問題を1問以上入れてください。" :
+    !byId("text-summary").value.trim() ? "「今日のまとめ」で生徒が取り組む内容を入力してください。" :
     (!byId("goal").value.trim() || !byId("goalEnglish").value.trim()) ? "めあてを日本語と英語で入力してください。" :
     url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :

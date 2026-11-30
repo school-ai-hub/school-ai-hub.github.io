@@ -6,6 +6,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172d49;background:#f3f6f9;font:1rem/1.6 Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}header,main{width:min(1150px,calc(100% - 2rem));margin:auto}header{padding:2rem 0 1rem}h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;margin:.2rem 0}h2,h3,p{margin:.3rem 0 .7rem}a{color:#244e7a}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;padding-bottom:2rem}.panel{background:white;padding:clamp(1rem,3vw,1.7rem);border:1px solid #c7d2df;border-radius:10px}label{display:block;font-weight:bold;margin-top:.65rem}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:.45rem;border:1px solid #8b9cb1;border-radius:4px;background:#fff;color:inherit}textarea{resize:vertical}fieldset{margin:1rem 0;padding:.6rem .85rem 1rem;border:1px solid #c7d2df}legend{font-weight:bold}.activity{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.6rem;align-items:end}.activity textarea{min-height:4rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem}button{border:1px solid #244e7a;padding:.45rem .7rem;background:white;color:#244e7a;border-radius:4px;cursor:pointer}button:first-child{background:#244e7a;color:white}button:disabled{opacity:.5;cursor:not-allowed}#note{border-top:1px solid #c7d2df;padding-top:1rem}#note p{white-space:pre-wrap;overflow-wrap:anywhere}#note h3{margin-top:1rem}.status{min-height:1.6em}.warning{color:#8a351d}@media(max-width:740px){main{grid-template-columns:1fr}}
 #note table{width:100%;table-layout:fixed;margin:.75rem 0}#note td{overflow-wrap:anywhere}#note .answer{margin:.6rem 0}
+#sheetPreview p{white-space:pre-wrap;overflow-wrap:anywhere}#sheetPreview li{margin:.35rem 0}.previewTabs{margin-bottom:.7rem}.previewTabs button[aria-pressed="false"]{background:#fff;color:#244e7a}.previewTabs button[aria-pressed="true"]{background:#244e7a;color:white}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+  body{background:#fff;color:#000;font:11pt/1.35 Arial,"Yu Gothic",sans-serif}
+  body>header, main>section:first-child, .previewTabs, #notePane, .sheetControls{display:none!important}
+  main{display:block;width:auto;padding:0;margin:0}
+  main>.panel{border:0;padding:0}
+  #sheetPane,#sheetPreview{display:block!important}
+  #sheetPreview h2{font-size:16pt}
+  #sheetPreview h3{margin-top:10pt}
+  #sheetPreview li{break-inside:avoid}
+}
 </style>
 <header>
 <a href="../">School AI Hub</a>
@@ -22,7 +34,7 @@
 <fieldset><legend>帯活動</legend>
 <label for="warmupType">活動を選ぶ</label>
 <select id="warmupType"><option>単語ビンゴ</option><option>英語の曲で空欄補充</option><option>ワードサーチ</option><option>クロスワード</option></select>
-<div id="wordFields"><label for="words">共通の練習語句</label><textarea id="words" rows="4"></textarea></div>
+<div id="wordFields"><label for="words">今日の語句</label><textarea id="words" rows="4"></textarea></div>
 <div id="songFields" hidden>
 <label for="song">曲を選ぶ</label>
 <select id="song"><option value="star">Twinkle, Twinkle, Little Star</option><option value="lamb">Mary Had a Little Lamb</option></select>
@@ -31,14 +43,36 @@
 <div id="warmupFields"></div><p id="songKey" hidden></p>
 </fieldset>
 <div id="activityFields"></div>
+<fieldset>
+  <legend>復習プリントの問題</legend>
+  <label for="sheetWords">復習する語句（1行に1語句）</label>
+  <textarea id="sheetWords" rows="5" aria-describedby="sheetWordsHelp"></textarea>
+  <p id="sheetWordsHelp">「今日の語句」から選んで入力できます。</p>
+  <button id="useWords" type="button">今日の語句から5語を入れる</button>
+  <label for="sheetGrammar">文法問題（1行に1問、5問以上）</label>
+  <textarea id="sheetGrammar" rows="6"></textarea>
+</fieldset>
 <p id="duration" class="status" aria-live="polite"></p>
 <p><a href="https://assets.mitsumura-tosho.co.jp/3717/4290/3787/07ce_nenkei1.pdf">光村図書の年間指導計画・評価計画例</a></p>
 </section>
 <section class="panel" aria-labelledby="preview-title">
-<h2 id="preview-title">生徒用ノート</h2>
+<h2 id="preview-title">プレビュー</h2>
+<div class="actions previewTabs" aria-label="作成する教材">
+  <button id="showNote" type="button" aria-pressed="true" aria-controls="notePane">生徒用ノート</button>
+  <button id="showSheet" type="button" aria-pressed="false" aria-controls="sheetPane">復習プリント</button>
+</div>
+<div id="notePane">
 <div class="actions"><button id="rich">書式付きでコピー</button><button id="plain">テキストでコピー</button></div>
 <p id="status" class="status" role="status"></p>
 <article id="note"></article>
+</div>
+<div id="sheetPane" hidden>
+  <div class="sheetControls">
+    <div class="actions"><button id="printSheet" type="button">復習プリントを印刷</button><button id="copySheet" type="button">書式付きでコピー</button></div>
+    <p id="sheetStatus" class="status" role="status"></p>
+  </div>
+  <article id="sheetPreview"></article>
+</div>
 </section>
 </main>
 <script>
@@ -74,6 +108,38 @@ const lessons = [
 ];
 
 const summaryPrompt = "今日の授業で学んだ英語と、その使い方を自分の言葉でまとめよう。日本語で説明してもOK。最後に、自分で作った英文を一つ添えよう。";
+const homework = [
+  {
+    words: ["hello", "name", "student", "from", "friend"],
+    questions: [
+      "I ( am / is ) Mei. かっこの中から選ぼう。",
+      "I am Riku. の I am を短い形にしよう。",
+      "( Kyoto / from / I’m ) を並べ替えて、英文を書こう。",
+      "I’m from Japan. はどんな意味？ 日本語で書こう。",
+      "自分の出身を I’m from ～. を使って書こう。"
+    ]
+  },
+  {
+    words: ["spring", "winter", "soccer", "music", "apples"],
+    questions: [
+      "I ( like / likes ) apples. かっこの中から選ぼう。",
+      "I like cats. を「私はネコが好きではありません」の文にしよう。",
+      "( don’t / baseball / like / I ) を並べ替えて、英文を書こう。",
+      "I like summer. はどんな意味？ 日本語で書こう。",
+      "I like ～. を使い、自分が好きなものを英語で書こう。"
+    ]
+  },
+  {
+    words: ["swim", "dance", "cook", "draw", "ride a bike"],
+    questions: [
+      "I can ( dance / to dance ). かっこの中から選ぼう。",
+      "I can swim. を「私は泳げません」の文にしよう。",
+      "( can / play / I / soccer ) を並べ替えて、英文を書こう。",
+      "I can’t cook. はどんな意味？ 日本語で書こう。",
+      "I can ～. を使い、自分ができることを英語で書こう。"
+    ]
+  }
+];
 const activityLabels = {
   start: "Today’s Plan & Lesson Goal｜今日の流れ・めあて",
   warmup: "Warm-up｜帯活動",
@@ -187,6 +253,9 @@ function updateWarmup() {
 }
 function applyPart() {
   const lesson = lessons[Number(byId("part").value)];
+  const sheet = homework[Number(byId("part").value)];
+  byId("sheetWords").value = sheet.words.join("\n");
+  byId("sheetGrammar").value = sheet.questions.join("\n");
   byId("goal").value = lesson.goal;
   byId("words").value = lesson.words;
   byId("goalEnglish").value = lesson.goalEnglish;
@@ -302,17 +371,53 @@ function crosswordHint(word) {
   const letters = [...word].sort().join("");
   return [...(letters === word ? [...letters].reverse() : letters)].join(" ");
 }
+function splitWords(value) {
+  return [...new Map(value.split(/[,、，\n]+/).map(word => word.trim()).filter(Boolean)
+    .map(word => [word.toLowerCase(), word])).values()];
+}
+function questionLines(value) {
+  return value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+}
+function renderWorksheet(partIndex, lesson) {
+  const sheet = byId("sheetPreview");
+  const words = splitWords(byId("sheetWords").value);
+  const questions = questionLines(byId("sheetGrammar").value);
+  sheet.replaceChildren();
+  append(sheet, "h2", "Review Worksheet｜復習プリント");
+  append(sheet, "p", "Here We Go! 1 · Unit 1 · Part " + (partIndex + 1) + " · pp. " + lesson.pages);
+  append(sheet, "p", "Date｜日付 ＿＿＿＿＿＿　Class｜組 ＿＿＿＿　Name｜名前 ＿＿＿＿＿＿＿＿");
+  append(sheet, "p", "授業中にできるところまで取り組もう。残った問題は宿題にしよう。");
+  append(sheet, "h3", "A. Vocabulary｜語句");
+  append(sheet, "p", "語句の意味を日本語で書こう。次に、左の英語を隠して英語で書いてみよう。");
+  const vocab = append(sheet, "ol", "");
+  words.forEach(word => append(vocab, "li", word + "　意味：＿＿＿＿＿＿　英語：＿＿＿＿＿＿"));
+  append(sheet, "h3", "B. Grammar｜文法");
+  const grammar = append(sheet, "ol", "");
+  questions.forEach(question => {
+    const item = append(grammar, "li", question);
+    append(item, "div", "Answer｜答え　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
+  });
+  const message = !words.length ? "復習する語句を1語以上入力してください。" :
+    questions.length < 5 ? "プリントの文法問題を5問以上入力してください。" : "";
+  byId("printSheet").disabled = byId("copySheet").disabled = Boolean(message);
+  byId("sheetStatus").textContent = message;
+}
+function showPreview(showSheet) {
+  byId("notePane").hidden = showSheet;
+  byId("sheetPane").hidden = !showSheet;
+  byId("showNote").setAttribute("aria-pressed", String(!showSheet));
+  byId("showSheet").setAttribute("aria-pressed", String(showSheet));
+}
 function render() {
   const warmup = byId("warmupType").value;
   const isSong = warmup === "英語の曲で空欄補充";
   const isBingo = warmup === "単語ビンゴ";
   const song = songs[byId("song").value];
-  const words = [...new Map(byId("words").value.split(/[,、，\n]+/).map(word => word.trim()).filter(Boolean)
-    .map(word => [word.toLowerCase(), word])).values()];
+  const words = splitWords(byId("words").value);
   const search = warmup === "ワードサーチ" ? wordSearch(puzzleWords(words, 10)) : null;
   const cross = warmup === "クロスワード" ? crossword(puzzleWords(words, 7)) : null;
   byId("songFields").hidden = !isSong;
-  byId("wordFields").hidden = isSong;
+
   const key = byId("songKey");
   key.hidden = !isSong;
   key.textContent = "先生用の答え　" + song.answers.map((answer, index) => (index + 1) + ". " + answer).join(" ／ ");
@@ -399,11 +504,12 @@ function render() {
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);
   byId("status").textContent = message;
+  renderWorksheet(Number(byId("part").value), lesson);
 }
-async function copyNote(formatted) {
-  const note = byId("note");
+async function copyMaterial(formatted, contentId = "note", statusId = "status") {
+  const note = byId(contentId);
   const plain = [...note.children].map(element => {
-    if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + li.textContent).join("\n");
+    if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + [...li.childNodes].map(node => node.nodeType === 1 ? "\n" + node.textContent : node.textContent).join("")).join("\n");
     if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ ")).join("\n");
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;
@@ -427,21 +533,30 @@ async function copyNote(formatted) {
     } else {
       await navigator.clipboard.writeText(plain);
     }
-    byId("status").textContent = "コピーしました。授業ノートに貼り付けてください。";
+    byId(statusId).textContent = "コピーしました。貼り付け先を開いてください。";
   } catch {
     const range = document.createRange();
     range.selectNodeContents(note);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    byId("status").textContent = "ノートを選択しました。端末のコピー操作を使ってください。";
+    byId(statusId).textContent = "教材を選択しました。端末のコピー操作を使ってください。";
   }
 }
 byId("part").addEventListener("input", applyPart);
 byId("warmupType").addEventListener("input", updateWarmup);
 document.querySelector("main").addEventListener("input", render);
-byId("rich").addEventListener("click", () => copyNote(true));
-byId("plain").addEventListener("click", () => copyNote(false));
+byId("rich").addEventListener("click", () => copyMaterial(true));
+byId("plain").addEventListener("click", () => copyMaterial(false));
+byId("showNote").addEventListener("click", () => showPreview(false));
+byId("showSheet").addEventListener("click", () => showPreview(true));
+byId("useWords").addEventListener("click", () => {
+  byId("sheetWords").value = splitWords(byId("words").value).slice(0, 5).join("\n");
+  render();
+  showPreview(true);
+});
+byId("printSheet").addEventListener("click", () => window.print());
+byId("copySheet").addEventListener("click", () => copyMaterial(true, "sheetPreview", "sheetStatus"));
 byId("text-independent").value = "今日の表現をもう一度練習しよう。早く終わった人はEnglish Arcadeへ。時間になったら全員で「今日のまとめ」に進もう。";
 applyPart();
 updateWarmup();

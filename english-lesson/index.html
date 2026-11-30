@@ -17,7 +17,8 @@
 <h2 id="edit-title">授業を組み立てる</h2>
 <label for="part">教科書のPart</label>
 <select id="part"><option value="0">Part 1 · pp. 28–29 · I’m ～.</option><option value="1">Part 2 · pp. 30–31 · I like ～.</option><option value="2">Part 3 · pp. 32–33 · I can ～.</option></select>
-<label for="goal">めあて</label><input id="goal" required>
+<label for="goal">めあて（日本語）</label><input id="goal" required>
+<label for="goalEnglish">Lesson Goal（英語）</label><input id="goalEnglish" required>
 <fieldset><legend>帯活動</legend>
 <label for="warmupType">活動を選ぶ</label>
 <select id="warmupType"><option>単語ビンゴ</option><option>単語練習</option><option>英語の曲で空欄補充</option><option>英語ゲーム</option><option>英語パズル</option></select>
@@ -44,24 +45,27 @@
 "use strict";
 const lessons = [
   {
-    pages: "28–29", goal: "英語であいさつして、自分の名前を伝えよう。",
+    pages: "28–29", goal: "英語であいさつして、自分の名前を伝えよう。", goalEnglish: "I can say hello and introduce myself by name.",
     words: "hello, hi, name, student, Japan, I’m, from, you, nice, good morning, good afternoon, goodbye, see you, thank you, welcome, school, class, friend, teacher, English, I am, how, meet, my, your",
+    grammar: "I am ～. と I’m ～. を比べよう。自分の名前や出身を伝える文を作ろう。",
     textbook: "p. 28を開き、登場人物がどう名乗っているか確かめよう。I am と I’m の関係を確認しよう。",
     practice: "p. 29の活動を参考に、ペアであいさつして自分の名前を伝えよう。相手を替えてもう一度話そう。",
     review: "I ( am / are ) Hana. かっこから選び、その文を短い形でも書こう。",
     summary: "初めて会う相手に、自分の名前を英語で1文伝えよう。"
   },
   {
-    pages: "30–31", goal: "自分の好きなものと好きではないものを英語で伝えよう。",
+    pages: "30–31", goal: "自分の好きなものと好きではないものを英語で伝えよう。", goalEnglish: "I can talk about what I like and don’t like.",
     words: "spring, summer, fall, winter, soccer, music, apples, cats, books, dogs, bananas, oranges, pizza, rice, milk, tea, baseball, tennis, basketball, movies, games, art, math, English, flowers",
+    grammar: "I like ～. と I don’t like ～. を比べよう。don’t を入れると意味がどう変わるか説明しよう。",
     textbook: "p. 30を読み、登場人物が好きなものを確かめよう。I like ～. と I don’t like ～. を比べよう。",
     practice: "p. 31の活動を参考に、好きな季節やものをペアで伝えよう。相手が言ったことを一つメモしよう。",
     review: "I like winter. を「私は冬が好きではありません」の意味に書き換えよう。",
     summary: "自分が好きなものと好きではないものを英語で1文ずつ書こう。"
   },
   {
-    pages: "32–33", goal: "自分ができることとできないことを英語で伝えよう。",
+    pages: "32–33", goal: "自分ができることとできないことを英語で伝えよう。", goalEnglish: "I can talk about what I can and can’t do.",
     words: "swim, run, dance, sing, cook, draw, play soccer, ride a bike, play the piano, jump, walk, skate, ski, read, write, speak English, play tennis, play baseball, play basketball, play the guitar, make a cake, take photos, play chess, use a computer, climb",
+    grammar: "I can ～. と I can’t ～. を比べよう。can のあとにどんな形の動詞が来るか確かめよう。",
     textbook: "p. 32を読み、登場人物ができることを確かめよう。can と can’t の意味の違いに注目しよう。",
     practice: "p. 33の活動を参考に、自分ができることをペアで伝えよう。話を聞いて相手ができることを一つメモしよう。",
     review: "( I / swim / can ) を並べ替え、「私は泳げます」の文を作ろう。",
@@ -69,6 +73,45 @@ const lessons = [
   }
 ];
 
+const activityLabels = {
+  start: "Today’s Plan & Lesson Goal｜今日の流れ・めあて",
+  warmup: "Warm-up｜帯活動",
+  review: "Review｜復習問題",
+  independent: "Independent Practice｜自分で学習",
+  summary: "Wrap-up｜今日のまとめ",
+  reflection: "Reflection｜振り返り"
+};
+const activityOptions = {
+  textbook: [
+    ["Textbook Study｜教科書の学習", lesson => lesson.textbook],
+    ["Grammar Focus｜文法の導入", lesson => lesson.grammar],
+    ["Read & Find｜本文を読む", lesson => "教科書 p. " + lesson.pages.split("–")[0] + "を読もう。登場人物について分かったことを一つメモし、ヒントになった英語に線を引こう。"],
+    ["Listen & Read｜聞いて音読する", lesson => "教科書 p. " + lesson.pages.split("–")[0] + "の音声を聞こう。聞き取れた語句を一つメモし、音声のあとに続けて読もう。"]
+  ],
+  practice: [
+    ["Speaking Task｜表現活動", lesson => lesson.practice],
+    ["Pair Talk｜ペアで会話する", lesson => lesson.practice + " 相手の話を聞いて、なるほどと思ったことを一つメモしよう。"],
+    ["Writing Task｜英文を書く", lesson => lesson.summary + " 書いた英文をペアで読み合おう。"],
+    ["Mini Presentation｜ミニ発表", lesson => lesson.summary + " 書いた文を使って、グループで一人ずつ発表しよう。"]
+  ]
+};
+const warmupLabels = {
+  "単語ビンゴ": "Word Bingo", "単語練習": "Vocabulary Practice",
+  "英語の曲で空欄補充": "Song Cloze", "英語ゲーム": "English Game", "英語パズル": "Word Puzzle"
+};
+function activityTitle(id) {
+  if (id === "warmup") {
+    const type = byId("warmupType").value;
+    return "Warm-up: " + warmupLabels[type] + "｜帯活動：" + type;
+  }
+  if (activityOptions[id]) return activityOptions[id][Number(byId("type-" + id).value)][0];
+  return activityLabels[id];
+}
+function updateActivity(id) {
+  const lesson = lessons[Number(byId("part").value)];
+  const [, instructions] = activityOptions[id][Number(byId("type-" + id).value)];
+  byId("text-" + id).value = instructions(lesson);
+}
 const activities = [
   ["start", "今日の流れ・めあて", 3],
   ["warmup", "帯活動", 7],
@@ -92,6 +135,15 @@ for (const [id, title, minutes] of activities) {
     instructions.id = "text-" + id;
     instructions.setAttribute("aria-label", title + "の指示・問題");
     instructions.style.gridColumn = "1 / -1";
+    if (activityOptions[id]) {
+      const choice = document.createElement("select");
+      choice.id = "type-" + id;
+      choice.style.gridColumn = "1 / -1";
+      choice.setAttribute("aria-label", title + "の活動を選ぶ");
+      activityOptions[id].forEach(([name], index) => choice.add(new Option(name, index)));
+      choice.addEventListener("input", () => updateActivity(id));
+      field.append(choice);
+    }
     field.append(instructions);
     label.id = "label-" + id;
     time.setAttribute("aria-labelledby", label.id);
@@ -126,7 +178,9 @@ function applyPart() {
   const lesson = lessons[Number(byId("part").value)];
   byId("goal").value = lesson.goal;
   byId("words").value = lesson.words;
-  for (const id of ["textbook", "practice", "review", "summary"]) byId("text-" + id).value = lesson[id];
+  byId("goalEnglish").value = lesson.goalEnglish;
+  for (const id of ["textbook", "practice"]) updateActivity(id);
+  for (const id of ["review", "summary"]) byId("text-" + id).value = lesson[id];
 }
 function append(parent, tag, text) {
   const element = document.createElement(tag);
@@ -175,27 +229,29 @@ function render() {
   note.replaceChildren();
   append(note, "h2", "Here We Go! 1 · Unit 1 · Part " + (Number(byId("part").value) + 1));
   append(note, "p", "教科書 pp. " + lesson.pages);
-  append(note, "p", "日付　＿＿月＿＿日　　名前　＿＿＿＿＿＿＿＿");
-  append(note, "h3", "今日の流れ");
+  append(note, "p", "Date｜日付　＿＿＿＿＿＿＿＿　　Day｜曜日　＿＿＿＿＿＿＿＿\nName｜名前　＿＿＿＿＿＿＿＿");
+  append(note, "p", "Write the date and the day in English.｜日付と曜日を英語で書こう。\n例  Date: November 30  /  Day: Monday");
+  append(note, "h3", "Today’s Plan｜今日の流れ");
   const flow = append(note, "ol", "");
   let total = 0;
   let valid = true;
-  for (const [id, title] of activities) {
+  for (const [id] of activities) {
     const time = byId("time-" + id);
     valid = valid && time.validity.valid;
     total += Number(time.value);
-    append(flow, "li", title + " " + (time.value || "—") + "分");
+    append(flow, "li", activityTitle(id) + " " + (time.value || "—") + " min");
   }
   const duration = byId("duration");
   duration.textContent = !valid ? "各活動の時間を1〜120分の整数で入力してください。" :
     total === 50 ? "合計50分" : "合計" + total + "分（50分より" + Math.abs(total - 50) + "分" + (total < 50 ? "短い" : "長い") + "）";
   duration.classList.toggle("warning", !valid || total !== 50);
-  append(note, "h3", "めあて");
+  append(note, "h3", "Lesson Goal｜めあて");
+  append(note, "p", byId("goalEnglish").value.trim());
   append(note, "p", byId("goal").value.trim());
   const url = byId("resource").value.trim();
   const safeUrl = /^https?:\/\//i.test(url) && byId("resource").validity.valid;
-  for (const [id, title] of activities.slice(1, -1)) {
-    append(note, "h3", id === "warmup" ? title + " · " + byId("warmupType").value : title);
+  for (const [id] of activities.slice(1, -1)) {
+    append(note, "h3", activityTitle(id));
     const instructions = byId("text-" + id).value.trim();
     append(note, "p", instructions);
     if (id === "warmup") {
@@ -219,11 +275,11 @@ function render() {
     if (id === "independent") addAnswerLines(note, ["練習したこと"]);
     if (id === "summary") addAnswerLines(note, ["答え 1", "答え 2（必要なとき）"]);
   }
-  append(note, "h3", "振り返り");
+  append(note, "h3", activityTitle("reflection"));
   append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
   append(note, "p", "分かったこと・できたこと　＿＿＿＿＿＿＿＿\n次に挑戦したいこと　＿＿＿＿＿＿＿＿");
   const message = !byId("text-summary").value.trim() ? "「今日のまとめ」の問題を1問以上入れてください。" :
-    !byId("goal").value.trim() ? "めあてを入力してください。" :
+    (!byId("goal").value.trim() || !byId("goalEnglish").value.trim()) ? "めあてを日本語と英語で入力してください。" :
     url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";

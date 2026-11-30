@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語の授業ノート | School AI Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d49;background:#f3f6f9;font:1rem/1.6 Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}header,main{width:min(1150px,calc(100% - 2rem));margin:auto}header{padding:2rem 0 1rem}h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;margin:.2rem 0}h2,h3,p{margin:.3rem 0 .7rem}a{color:#244e7a}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;padding-bottom:2rem}.panel{background:white;padding:clamp(1rem,3vw,1.7rem);border:1px solid #c7d2df;border-radius:10px}label{display:block;font-weight:bold;margin-top:.65rem}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:.45rem;border:1px solid #8b9cb1;border-radius:4px;background:#fff;color:inherit}textarea{resize:vertical}fieldset{margin:1rem 0;padding:.6rem .85rem 1rem;border:1px solid #c7d2df}legend{font-weight:bold}.activity{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.6rem;align-items:end}.activity textarea{min-height:4rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem}button{border:1px solid #244e7a;padding:.45rem .7rem;background:white;color:#244e7a;border-radius:4px;cursor:pointer}button:first-child{background:#244e7a;color:white}button:disabled{opacity:.5;cursor:not-allowed}#note{border-top:1px solid #c7d2df;padding-top:1rem}#note p{white-space:pre-wrap;overflow-wrap:anywhere}#note h3{margin-top:1rem}.status{min-height:1.6em}.warning{color:#8a351d}@media(max-width:740px){main{grid-template-columns:1fr}}
+</style>
+<header>
+<a href="../">School AI Hub</a>
+<h1>英語の授業ノート</h1>
+<p>Here We Go! ENGLISH COURSE 1 · 令和7年度版 · Unit 1試作</p>
+</header>
+<main>
+<section class="panel" aria-labelledby="edit-title">
+<h2 id="edit-title">授業を組み立てる</h2>
+<label for="part">教科書のPart</label>
+<select id="part"><option value="0">Part 1 · pp. 28–29 · I’m ～.</option><option value="1">Part 2 · pp. 30–31 · I like ～.</option><option value="2">Part 3 · pp. 32–33 · I can ～.</option></select>
+<label for="goal">めあて</label><input id="goal" required>
+<fieldset><legend>帯活動</legend>
+<label for="warmupType">活動を選ぶ</label>
+<select id="warmupType"><option>単語ビンゴ</option><option>単語練習</option><option>英語の曲で空欄補充</option><option>英語ゲーム</option><option>英語パズル</option></select>
+<label for="words">共通の練習語句</label><textarea id="words" rows="2"></textarea>
+<label for="resource">帯活動の教材リンク（任意）</label><input id="resource" type="url" placeholder="https://…">
+<div id="warmupFields"></div>
+</fieldset>
+<div id="activityFields"></div>
+<p id="duration" class="status" aria-live="polite"></p>
+<p><a href="https://assets.mitsumura-tosho.co.jp/3717/4290/3787/07ce_nenkei1.pdf">光村図書の年間指導計画・評価計画例</a></p>
+</section>
+<section class="panel" aria-labelledby="preview-title">
+<h2 id="preview-title">生徒用ノート</h2>
+<div class="actions"><button id="rich">書式付きでコピー</button><button id="plain">テキストでコピー</button></div>
+<p id="status" class="status" role="status"></p>
+<article id="note"></article>
+</section>
+</main>
+<script>
+"use strict";
+const lessons = [
+  {
+    pages: "28–29", goal: "英語であいさつして、自分の名前を伝えよう。",
+    words: "hello, hi, name, student, Japan, I’m, from, you, nice",
+    textbook: "p. 28を開き、登場人物がどう名乗っているか確かめよう。I am と I’m の関係を確認しよう。",
+    practice: "p. 29の活動を参考に、ペアであいさつして自分の名前を伝えよう。相手を替えてもう一度話そう。",
+    review: "I ( am / are ) Hana. かっこから選び、その文を短い形でも書こう。",
+    summary: "初めて会う相手に、自分の名前を英語で1文伝えよう。"
+  },
+  {
+    pages: "30–31", goal: "自分の好きなものと好きではないものを英語で伝えよう。",
+    words: "spring, summer, fall, winter, soccer, music, apples, cats, books",
+    textbook: "p. 30を読み、登場人物が好きなものを確かめよう。I like ～. と I don’t like ～. を比べよう。",
+    practice: "p. 31の活動を参考に、好きな季節やものをペアで伝えよう。相手が言ったことを一つメモしよう。",
+    review: "I like winter. を「私は冬が好きではありません」の意味に書き換えよう。",
+    summary: "自分が好きなものと好きではないものを英語で1文ずつ書こう。"
+  },
+  {
+    pages: "32–33", goal: "自分ができることとできないことを英語で伝えよう。",
+    words: "swim, run, dance, sing, cook, draw, play soccer, ride a bike, play the piano",
+    textbook: "p. 32を読み、登場人物ができることを確かめよう。can と can’t の意味の違いに注目しよう。",
+    practice: "p. 33の活動を参考に、自分ができることをペアで伝えよう。話を聞いて相手ができることを一つメモしよう。",
+    review: "( I / swim / can ) を並べ替え、「私は泳げます」の文を作ろう。",
+    summary: "I can ～. と I can’t ～. を使い、自分について英語で1文ずつ書こう。"
+  }
+];
+
+const activities = [
+  ["start", "今日の流れ・めあて", 3],
+  ["warmup", "帯活動", 7],
+  ["textbook", "教科書の学習", 10],
+  ["practice", "表現活動", 10],
+  ["review", "復習問題", 5],
+  ["independent", "自分で学習", 5],
+  ["summary", "今日のまとめ（必須）", 5],
+  ["reflection", "振り返り", 5]
+];
+const byId = id => document.getElementById(id);
+for (const [id, title, minutes] of activities) {
+  const field = document.createElement("div");
+  field.className = "activity";
+  field.innerHTML = `<label for="time-${id}">${title}（分）</label><input id="time-${id}" type="number" min="1" max="120" step="1" value="${minutes}" required>`;
+  const editable = !["start", "reflection"].includes(id);
+  if (editable) {
+    const label = field.firstElementChild;
+    const time = field.lastElementChild;
+    const instructions = document.createElement("textarea");
+    instructions.id = "text-" + id;
+    instructions.setAttribute("aria-label", title + "の指示・問題");
+    instructions.style.gridColumn = "1 / -1";
+    field.append(instructions);
+    label.id = "label-" + id;
+    time.setAttribute("aria-labelledby", label.id);
+  }
+  byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
+}
+const warmups = {
+  "単語ビンゴ": "語句リストから9つ選び、3×3のマスに書こう。先生が読んだ語句に印をつけよう。",
+  "単語練習": "先生の発音を聞いてまねしよう。次に、語句の意味をペアで確認しよう。",
+  "英語の曲で空欄補充": "先生が用意した空欄付きの用紙を見ながら曲を聞こう。聞き取れた語句を書き、ペアで答えを確認しよう。",
+  "英語ゲーム": "ペアで語句を一つ選び、意味やジェスチャーをヒントに相手に当ててもらおう。",
+  "英語パズル": "語句を一つ選び、文字をばらばらに並べよう。ペアで交換し、元の語句を当てよう。"
+};
+function updateWarmup() {
+  byId("text-warmup").value = warmups[byId("warmupType").value];
+}
+function applyPart() {
+  const lesson = lessons[Number(byId("part").value)];
+  byId("goal").value = lesson.goal;
+  byId("words").value = lesson.words;
+  for (const id of ["textbook", "practice", "review", "summary"]) byId("text-" + id).value = lesson[id];
+}
+function append(parent, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+function appendLink(parent, title, url) {
+  const link = append(append(parent, "p", ""), "a", title);
+  link.href = url;
+}
+function render() {
+  const lesson = lessons[Number(byId("part").value)];
+  const note = byId("note");
+  note.replaceChildren();
+  append(note, "h2", "Here We Go! 1 · Unit 1 · Part " + (Number(byId("part").value) + 1));
+  append(note, "p", "教科書 pp. " + lesson.pages);
+  append(note, "h3", "今日の流れ");
+  const flow = append(note, "ol", "");
+  let total = 0;
+  let valid = true;
+  for (const [id, title] of activities) {
+    const time = byId("time-" + id);
+    valid = valid && time.validity.valid;
+    total += Number(time.value);
+    append(flow, "li", title + " " + (time.value || "—") + "分");
+  }
+  const duration = byId("duration");
+  duration.textContent = !valid ? "各活動の時間を1〜120分の整数で入力してください。" :
+    total === 50 ? "合計50分" : "合計" + total + "分（50分より" + Math.abs(total - 50) + "分" + (total < 50 ? "短い" : "長い") + "）";
+  duration.classList.toggle("warning", !valid || total !== 50);
+  append(note, "h3", "めあて");
+  append(note, "p", byId("goal").value.trim());
+  const url = byId("resource").value.trim();
+  const safeUrl = /^https?:\/\//i.test(url) && byId("resource").validity.valid;
+  for (const [id, title] of activities.slice(1, -1)) {
+    append(note, "h3", id === "warmup" ? title + " · " + byId("warmupType").value : title);
+    const instructions = byId("text-" + id).value.trim();
+    append(note, "p", instructions);
+    if (id === "warmup") {
+      if (byId("words").value.trim()) append(note, "p", "練習語句　" + byId("words").value.trim());
+      if (safeUrl) appendLink(note, "帯活動の教材", url);
+    }
+    if (id === "independent") appendLink(note, "English Arcade", new URL("../english-arcade/", location.href).href);
+    if (id === "review" || id === "summary") append(note, "p", "答え　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
+  }
+  append(note, "h3", "振り返り");
+  append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
+  append(note, "p", "分かったこと・できたこと　＿＿＿＿＿＿＿＿\n次に挑戦したいこと　＿＿＿＿＿＿＿＿");
+  const message = !byId("text-summary").value.trim() ? "「今日のまとめ」の問題を1問以上入れてください。" :
+    !byId("goal").value.trim() ? "めあてを入力してください。" :
+    url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
+    !valid ? "活動時間を確認してください。" : "";
+  byId("rich").disabled = byId("plain").disabled = Boolean(message);
+  byId("status").textContent = message;
+}
+async function copyNote(formatted) {
+  const note = byId("note");
+  const plain = [...note.children].map(element => {
+    if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + li.textContent).join("\n");
+    const link = element.querySelector("a");
+    return link ? link.textContent + " " + link.href : element.textContent;
+  }).join("\n\n");
+  const markup = note.cloneNode(true);
+  markup.querySelectorAll("p").forEach(p => {
+    if (p.childElementCount || !p.textContent.includes("\n")) return;
+    const lines = p.textContent.split("\n");
+    p.replaceChildren();
+    lines.forEach((line, i) => {
+      if (i) p.append(document.createElement("br"));
+      p.append(line);
+    });
+  });
+  try {
+    if (formatted) {
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([markup.innerHTML], {type: "text/html"}),
+        "text/plain": new Blob([plain], {type: "text/plain"})
+      })]);
+    } else {
+      await navigator.clipboard.writeText(plain);
+    }
+    byId("status").textContent = "コピーしました。授業ノートに貼り付けてください。";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(note);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    byId("status").textContent = "ノートを選択しました。端末のコピー操作を使ってください。";
+  }
+}
+byId("part").addEventListener("input", applyPart);
+byId("warmupType").addEventListener("input", updateWarmup);
+document.querySelector("main").addEventListener("input", render);
+byId("rich").addEventListener("click", () => copyNote(true));
+byId("plain").addEventListener("click", () => copyNote(false));
+byId("text-independent").value = "今日の表現をもう一度練習しよう。早く終わった人はEnglish Arcadeへ。時間になったら全員で「今日のまとめ」に進もう。";
+applyPart();
+updateWarmup();
+render();
+</script>
+</html>

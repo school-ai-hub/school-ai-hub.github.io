@@ -2,28 +2,92 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英語の授業ノート | School AI Hub</title>
+<title>Lesson Notes｜英語の授業ノート</title>
+<meta name="theme-color" content="#24493b">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#172d49;background:#f3f6f9;font:1rem/1.6 Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}header,main{width:min(1150px,calc(100% - 2rem));margin:auto}header{padding:2rem 0 1rem}h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;margin:.2rem 0}h2,h3,p{margin:.3rem 0 .7rem}a{color:#244e7a}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;padding-bottom:2rem}.panel{background:white;padding:clamp(1rem,3vw,1.7rem);border:1px solid #c7d2df;border-radius:10px}label{display:block;font-weight:bold;margin-top:.65rem}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:.45rem;border:1px solid #8b9cb1;border-radius:4px;background:#fff;color:inherit}textarea{resize:vertical}fieldset{margin:1rem 0;padding:.6rem .85rem 1rem;border:1px solid #c7d2df}legend{font-weight:bold}.activity{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.6rem;align-items:end}.activity textarea{min-height:4rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem}button{border:1px solid #244e7a;padding:.45rem .7rem;background:white;color:#244e7a;border-radius:4px;cursor:pointer}button:first-child{background:#244e7a;color:white}button:disabled{opacity:.5;cursor:not-allowed}#note{border-top:1px solid #c7d2df;padding-top:1rem}#note p{white-space:pre-wrap;overflow-wrap:anywhere}#note h3{margin-top:1rem}.status{min-height:1.6em}.warning{color:#8a351d}@media(max-width:740px){main{grid-template-columns:1fr}}
-#note table{width:100%;table-layout:fixed;margin:.75rem 0}#note td{overflow-wrap:anywhere}#note .answer{margin:.6rem 0}
-#sheetPreview p{white-space:pre-wrap;overflow-wrap:anywhere}#sheetPreview li{margin:.35rem 0}.previewTabs{margin-bottom:.7rem}.previewTabs button[aria-pressed="false"]{background:#fff;color:#244e7a}.previewTabs button[aria-pressed="true"]{background:#244e7a;color:white}
-@page{size:A4 portrait;margin:14mm}
-@media print{
-  body{background:#fff;color:#000;font:11pt/1.35 Arial,"Yu Gothic",sans-serif}
-  body>header, main>section:first-child, .previewTabs, #notePane, .sheetControls{display:none!important}
-  main{display:block;width:auto;padding:0;margin:0}
-  main>.panel{border:0;padding:0}
-  #sheetPane,#sheetPreview{display:block!important}
-  #sheetPreview h2{font-size:16pt}
-  #sheetPreview h3{margin-top:10pt}
-  #sheetPreview li{break-inside:avoid}
-  #sheetPreview .sheetGrammarHeading{break-before:page}
+* { box-sizing: border-box; }
+:root {
+  --ink: #1d342b;
+  --muted: #4e6056;
+  --green: #24493b;
+  --accent: #a45536;
+  --ground: #f1eee6;
+  --paper: #faf8f1;
+  --sheet: #fffefa;
+  --line: #d1cec0;
+  --input-line: #92988a;
+  --sans: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --serif: Georgia, "Times New Roman", "Yu Mincho", serif;
+}
+body { margin: 0; color: var(--ink); background: var(--ground); font: 1rem/1.65 var(--sans); }
+body > header { background: var(--green); color: var(--paper); }
+.masthead, main { width: min(1220px, calc(100% - 3rem)); margin: auto; }
+.masthead { padding: 1.25rem 0 1.6rem; }
+.hub-link { color: #f0eade; font-size: .82rem; text-underline-offset: .25em; }
+h1 { margin: .65rem 0 .4rem; font: 400 clamp(3rem, 7vw, 5.5rem)/.96 var(--serif); letter-spacing: -.045em; }
+.masthead-details { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.1rem; padding-top: .65rem; margin: 0; border-top: 1px solid #a1ad9f; }
+.masthead-details strong { font-size: .95rem; }
+.masthead-details span { color: #eee9dc; font-size: .82rem; }
+h2, h3, p { margin: .3rem 0 .7rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: 1.1rem; padding: 1.2rem 0 2.5rem; }
+.panel { min-width: 0; padding: clamp(1rem, 2.4vw, 1.7rem); background: var(--paper); border: 1px solid var(--line); }
+.panel > h2 { margin: 0 0 1rem; border-bottom: 1px solid var(--line); padding-bottom: .65rem; font-size: 1.2rem; }
+.panel > h2::before { display: inline-block; width: .7rem; height: .15rem; margin: 0 .55rem .26em 0; background: var(--accent); content: ""; }
+label { display: block; font-size: .9rem; font-weight: 650; margin-top: .65rem; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { width: 100%; min-width: 0; padding: .48rem .55rem; border: 1px solid var(--input-line); border-radius: 2px; background: var(--sheet); color: inherit; }
+textarea { resize: vertical; }
+fieldset { min-width: 0; margin: 1.15rem 0; padding: .55rem .85rem 1rem; border: 1px solid var(--line); }
+legend { padding: 0 .35rem; font-weight: 700; }
+.activity { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; gap: .6rem; align-items: end; }
+.activity textarea { min-height: 4rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+button { border: 1px solid var(--green); padding: .45rem .7rem; background: var(--sheet); color: var(--green); border-radius: 2px; cursor: pointer; font-size: .875rem; font-weight: 650; }
+button:not(:disabled):hover { background: #ebece3; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+#rich, #copySheet, .previewTabs button[aria-pressed="true"] { background: var(--green); color: white; }
+#rich:not(:disabled):hover, #copySheet:not(:disabled):hover, .previewTabs button[aria-pressed="true"]:hover { background: #18372c; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub-link:focus-visible { outline-color: white; }
+.previewTabs { margin-bottom: .85rem; }
+#note, #sheetPreview { min-width: 0; margin-top: .4rem; padding: clamp(.8rem, 2vw, 1.3rem); background: var(--sheet); border: 1px solid var(--line); overflow-wrap: anywhere; }
+#note p, #sheetPreview p { white-space: pre-wrap; }
+#note h3 { margin-top: 1rem; }
+#note table { width: 100%; table-layout: fixed; margin: .75rem 0; }
+#note td { overflow-wrap: anywhere; }
+#note .answer { margin: .6rem 0; }
+#sheetPreview li { margin: .35rem 0; }
+.status { min-height: 1.6em; color: var(--muted); font-size: .88rem; }
+.status:empty { min-height: 0; margin: 0; }
+.warning { color: #8a351d; }
+@media (max-width: 780px) {
+  .masthead, main { width: calc(100% - 2rem); }
+  main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .activity { grid-template-columns: minmax(0, 1fr) 4.2rem; }
+  .masthead, main { width: calc(100% - 1.25rem); }
+}
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  body { background: #fff; color: #000; font: 11pt/1.35 Arial, "Yu Gothic", sans-serif; }
+  body > header, main > section:first-child, #preview-title, .previewTabs, #notePane, .sheetControls { display: none !important; }
+  main { display: block; width: auto; padding: 0; margin: 0; }
+  main > .panel, #sheetPreview { background: #fff; border: 0; padding: 0; margin: 0; }
+  #sheetPane, #sheetPreview { display: block !important; }
+  #sheetPreview h2 { font-size: 16pt; }
+  #sheetPreview h3 { margin-top: 10pt; }
+  #sheetPreview li { break-inside: avoid; }
+  #sheetPreview .sheetGrammarHeading { break-before: page; }
 }
 </style>
 <header>
-<a href="../">School AI Hub</a>
-<h1>英語の授業ノート</h1>
-<p>Here We Go! ENGLISH COURSE 1 · 令和7年度版 · Unit 1試作</p>
+  <div class="masthead">
+    <a class="hub-link" href="../">← School AI Hub</a>
+    <h1>Lesson Notes</h1>
+    <p class="masthead-details"><strong>英語の授業ノート</strong><span>Here We Go! ENGLISH COURSE 1 · 令和7年度版 · Unit 1試作</span></p>
+  </div>
 </header>
 <main>
 <section class="panel" aria-labelledby="edit-title">

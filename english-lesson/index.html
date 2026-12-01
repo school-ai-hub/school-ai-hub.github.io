@@ -430,7 +430,7 @@ function addNoteFields(parent, labels, short = false) {
     table.className = short ? "noteField noteFieldShort" : "noteField";
     table.setAttribute("aria-label", label);
     const row = append(append(table, "tbody", ""), "tr", "");
-    const cell = append(row, "td", "ここに入力");
+    const cell = append(row, "td", "\u00a0");
     cell.style.cssText = "border:1px solid #62768c;height:26pt;text-align:left;vertical-align:top;background-color:#edf2f7";
   }
 }
@@ -662,7 +662,7 @@ function render() {
   note.replaceChildren();
   append(note, "h2", "Here We Go! 1 · Unit 1 · Part " + (Number(byId("part").value) + 1));
   append(note, "p", "教科書 pp. " + lesson.pages);
-  append(note, "p", "OneNoteでは、枠の中の「ここに入力」を自分の答えに置き換えよう。").className = "noteFieldHelp";
+  append(note, "p", "OneNoteでは、薄い青の枠をクリックして答えを入力しよう。").className = "noteFieldHelp";
   addNoteFields(note, ["Date｜日付", "Day｜曜日", "Name｜名前"], true);
   append(note, "p", "Write the date and the day in English.｜日付と曜日を英語で書こう。\n例  Date: November 30  /  Day: Monday");
   append(note, "h3", "Today’s Plan｜今日の流れ");
@@ -761,7 +761,8 @@ function clipboardTable(table) {
       cell.setAttribute("align", startAligned ? "left" : "center");
       cell.setAttribute("valign", startAligned ? "top" : "middle");
       if (isBingo) cell.style.width = "96px";
-      if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
+      if (isNoteField) cell.setAttribute("bgcolor", "#edf2f7");
+      else if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
       // Keep an editable, nonempty cell even when the receiving app trims whitespace.
       if (!cell.textContent.trim()) cell.innerHTML = "&nbsp;";
     }

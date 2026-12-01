@@ -5,6 +5,9 @@
 <title>Lesson Notes</title>
 <meta name="theme-color" content="#ffffff">
 <style>
+.activityTable { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.activityTable :is(th, td) { border: 1px solid currentColor; padding: 0.5rem; text-align: left; }
+.activityTable caption { text-align: left; font-weight: 700; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
 :root {
@@ -152,7 +155,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 </div>
 </fieldset>
 <div id="activityFields"></div>
-<fieldset>
+<fieldset id="sheetFields">
   <legend>復習プリントの問題</legend>
   <label for="sheetDue">提出日</label>
   <input id="sheetDue" type="date">
@@ -227,21 +230,237 @@ const courseCatalog = [[{"title":"ICTを活用しよう","sections":["詳しいI
 const introduction = [["6–7","自己紹介から住んでいる国・好きなもの・できることを聞き取ろう。","Listen for three details in an introduction.","I live in Fukuoka.","I can swim.","live in｜〜に住む, like｜好き, swim｜泳ぐ, cook｜料理する, draw｜絵を描く","音声を2回聞こう。1回目は国、2回目は好きなものとできることをメモしよう。","自分の住んでいる場所・好きなもの・できることをペアで伝え合おう。"],["8–9","あいさつをして、相手の気持ちをたずねよう。","Ask a classmate how they feel.","How are you?","I’m a little tired.","happy｜うれしい, tired｜疲れた, fine｜元気な, sleepy｜眠い, nervous｜緊張した","会話の場面と話し手の気持ちに注目して音声を聞こう。","ペアであいさつし、今の気持ちをたずね合おう。答えに相づちを返そう。"],["10–11","誕生日と好きな色をたずねて、友達との共通点を見つけよう。","Find something you have in common.","When is your birthday?","What color do you like?","birthday｜誕生日, January｜1月, May｜5月, blue｜青, green｜緑","音声から誕生日と好きな色を聞き取り、ペアで答えを比べよう。","2人に誕生日と好きな色をたずね、共通点をメモしよう。"],["12","春休みにしたこととその感想を伝えよう。","Talk about your spring break.","I went to the park.","It was fun.","park｜公園, zoo｜動物園, went｜行った, enjoyed｜楽しんだ, spring break｜春休み","音声を聞き、行った場所と感想をメモしよう。","行った場所やしたことを一つ選び、感想を添えてペアで伝えよう。"],["13","できることと中学校でしたいことを伝えよう。","Talk about what you can do and want to do.","I can draw.","I want to join the art club.","draw｜絵を描く, sing｜歌う, join｜入る, club｜部活動, play｜する・演奏する","音声を聞き、できることと今後したいことを分けてメモしよう。","I can と I want to を使い、自分のことを伝え合おう。"],["14–15","数字を聞いたり言ったりしながら、友達と質問し合おう。","Say numbers and ask questions.","What sport do you like?","I like tennis.","twelve｜12, thirteen｜13, twenty｜20, sport｜スポーツ, tennis｜テニス","教科書のマスと遊び方を確認し、数字と質問の言い方を練習しよう。","ペアで数字を言う役と聞いて書く役を交代し、最後に好きなものを質問し合おう。"],["16–17","伝えたいことを選び、自己紹介をしよう。","Introduce yourself to your classmates.","I like music.","I want to play the guitar.","music｜音楽, guitar｜ギター, favorite｜お気に入りの, hello｜こんにちは, thanks｜ありがとう","自己紹介に入れたい情報を3つ選び、聞き手に伝わる順に並べよう。","グループで自己紹介をし、友達の新しく知った一面を一つ記録しよう。"],["18–19","英語の音を聞き、単語の最初の文字を確かめよう。","Match beginning sounds to letters.","cat → C / c","dog → D / d","cat｜ネコ, dog｜イヌ, book｜本, fish｜魚, map｜地図","単語の音声を聞き、最初に聞こえる音と文字を結びつけよう。","ペアで単語を言う役と、最初の文字を大文字・小文字で書く役を交代しよう。"]];
 
 const extraCatalog = {
-  test: [
-    ["疑問文・否定文", "疑問文と否定文の語順を確かめ、テストで使えるようにしよう。", "Check word order in questions and negatives.", ["Do you play tennis?", "I don’t play tennis."], "play | する, tennis | テニス, study | 勉強する, English | 英語, music | 音楽", "肯定文を疑問文と否定文に書き換え、ペアで do と don’t の位置を説明しよう。", ["「あなたはテニスをしますか。」 | Do you play tennis?", "「私はテニスをしません。」 | I don’t play tennis.", "（you / English / study / do）を並べ替えよう。 | Do you study English?", "I like music. を否定文にしよう。 | I don’t like music.", "クラスメートに聞きたい質問を1文書こう。 | 例 Do you like music?"]],
-    ["短い読解", "短い英文から、いつ・どこで・何をしたか読み取ろう。", "Find when, where, and what in a short text.", ["On Sunday, I went to the park with Mia.", "We played soccer there."], "Sunday | 日曜日, park | 公園, played | した, went | 行った, with | 〜と一緒に", "2つの英文を読み、「いつ・どこ・だれと・何を」の答えと根拠をメモしよう。", ["何曜日の出来事ですか。英語で書こう。 | Sunday", "どこへ行きましたか。 | The park.", "だれと行きましたか。 | Mia.", "何をしましたか。 | They played soccer.", "自分が週末にしたことを英語で1文書こう。 | 例 I watched a movie."]]
+  "test": [
+    {
+      "title": "個人でテスト対策",
+      "goal": "自分の苦手なところを選び、テストに向けて復習しよう。",
+      "english": "Choose what you need to practice for the test.",
+      "plan": {
+        "start": 5,
+        "independent": 40,
+        "reflection": 5
+      },
+      "steps": {
+        "independent": "テスト範囲を確認し、優先する内容を決めよう。教科書・ノート・ワークを使って自分のペースで復習し、最後に答え合わせや解き直しをしよう。"
+      },
+      "fields": {
+        "independent": [
+          "最初に復習すること",
+          "使う教材・ページ",
+          "解き直して分かったこと"
+        ],
+        "reflection": [
+          "できるようになったこと",
+          "テストまでにもう一度確認すること"
+        ]
+      }
+    }
   ],
-  review: [
-    ["自己紹介", "名前・好きなこと・できることを英語で伝えよう。", "Introduce yourself in three sentences.", ["I like music.", "I can swim."], "name | 名前, music | 音楽, swim | 泳ぐ, draw | 絵を描く, soccer | サッカー", "自己紹介を3文で書いて伝え合い、相手についてわかったことを1つメモしよう。", ["自分の名前を書こう。 | 例 I’m Sora.", "好きなことを書こう。 | 例 I like music.", "できることを書こう。 | 例 I can swim.", "好きなことをたずねる文を書こう。 | What do you like?", "相手の答えを聞いて、使えそうな表現を1つ書こう。 | 例 I like soccer."]],
-    ["過去の出来事", "したことと感想を英語で伝えよう。", "Talk about a past event and how it was.", ["I visited my grandma.", "It was fun."], "visited | 訪ねた, watched | 見た, played | した, fun | 楽しい, yesterday | 昨日", "昨日したことを1つ選び、出来事と感想をペアで伝え合おう。", ["play の過去形を書こう。 | played", "watch の過去形を書こう。 | watched", "「私は祖母を訪ねました。」 | I visited my grandma.", "「楽しかったです。」 | It was fun.", "昨日したことを1文書こう。 | 例 I watched a movie."]]
+  "review": [
+    {
+      "title": "これまでの学習を自分でまとめる",
+      "goal": "これまでに学んだ英語を選び、自分の言葉で整理しよう。",
+      "english": "Organize what you have learned in your own words.",
+      "plan": {
+        "start": 5,
+        "independent": 40,
+        "reflection": 5
+      },
+      "steps": {
+        "independent": "教科書やノートを見返し、まとめたい項目を選ぼう。分かったことを自分の言葉で書き、使い方が分かる例文を添えよう。表や図にしてもよい。"
+      },
+      "fields": {
+        "independent": [
+          "まとめたい内容",
+          "自分の言葉でまとめる",
+          "使い方が分かる例文",
+          "まだ分からないこと"
+        ],
+        "reflection": [
+          "整理できたこと",
+          "次に復習すること"
+        ]
+      }
+    }
   ],
-  game: [
-    ["英語で質問ビンゴ", "友達に英語で質問して、答えを聞き取ろう。", "Ask classmates questions and listen to their answers.", ["Do you like pizza?", "Can you swim?"], "pizza | ピザ, music | 音楽, swim | 泳ぐ, cook | 料理する, dance | 踊る", "3×3の表をノートに作り、好きなこと・できることの質問を9つ書こう。友達が Yes と答えたらそのマスに名前を書こう。", ["好きな食べ物を聞く質問を書こう。 | 例 Do you like pizza?", "好きな音楽についての質問を書こう。 | 例 Do you like pop music?", "泳げるか聞く質問を書こう。 | Can you swim?", "料理ができるか聞く質問を書こう。 | Can you cook?", "自分の答えを英語で1つ書こう。 | 例 Yes, I can."]],
-    ["単語ヒントクイズ", "英語のヒントで、ものの特徴を伝えよう。", "Give clues in English and guess the word.", ["It is yellow.", "You can eat it."], "yellow | 黄色い, round | 丸い, fruit | 果物, eat | 食べる, guess | 当てる", "身近なものを1つ選び、色・形・使い方からヒントを3つ考えよう。順に読み、相手は英語で答えよう。", ["色のヒントを書こう。 | 例 It is yellow.", "形のヒントを書こう。 | 例 It is round.", "できることのヒントを書こう。 | 例 You can eat it.", "答えの候補を質問にしよう。 | 例 Is it a banana?", "正解を英語で伝えよう。 | 例 It’s a banana."]]
+  "film": [
+    {
+      "title": "映画で見つけた英語を共有する",
+      "goal": "映画で聞こえた英語をメモし、みんなでフレーズのリストを作ろう。",
+      "english": "Collect phrases you hear and share them with the class.",
+      "plan": {
+        "start": 3,
+        "textbook": 32,
+        "practice": 15
+      },
+      "steps": {
+        "textbook": "先生が選んだ場面を見よう。聞こえたフレーズや、前に聞いたことのあるフレーズをメモしよう。全部聞き取れなくても、分かったところだけでよい。余裕があれば場面も一言書こう。",
+        "practice": "メモを班で照らし合わせ、同じフレーズは一つにまとめよう。フレーズと場面・意味の予想をリストにして、先生が指定したOneNoteの共有ページやTeamsでクラスに共有しよう。"
+      },
+      "tables": {
+        "textbook": {
+          "caption": "視聴中のフレーズメモ",
+          "headers": [
+            "聞こえた／聞いたことがあるフレーズ",
+            "場面・意味のメモ"
+          ],
+          "rows": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        "practice": {
+          "caption": "クラスで共有するフレーズリスト",
+          "headers": [
+            "英語フレーズ",
+            "場面・意味の予想"
+          ],
+          "rows": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    }
   ],
-  film: [
-    ["短い場面の聞き取り", "短い場面から、聞こえた表現と登場人物の気持ちをつかもう。", "Catch a phrase and infer how a character feels.", ["Are you OK?", "I’m fine, thanks."], "scene | 場面, character | 登場人物, worried | 心配した, happy | うれしい, surprised | 驚いた", "先生が選んだ短い場面を2回見よう。1回目は状況、2回目は聞き取れた表現をメモしよう。例文は聞き取り練習用です。", ["聞き取れた英単語を1つ書こう。 | 自由解答", "聞こえた英語の表現を書こう。 | 自由解答", "登場人物の気持ちを英語で1語書こう。 | 例 worried", "登場人物にかける言葉を書こう。 | 例 Are you OK?", "別の返事を考えて書こう。 | 例 I’m tired."]],
-    ["場面の紹介と感想", "場面のあらすじと自分の感想を英語で伝えよう。", "Describe a scene and share your opinion.", ["My favorite scene is the last one.", "I like it because it is funny."], "favorite | お気に入りの, scene | 場面, funny | おもしろい, exciting | わくわくする, because | 〜だから", "先生が選んだ場面を見て、だれが何をしたかを整理しよう。感想とその理由をペアで伝えよう。", ["登場人物の名前を英語で書こう。 | 自由解答", "何をしたかを英語で1文書こう。 | 例 She opened the door.", "場面の印象を表す語を書こう。 | 例 exciting", "好きな場面を英語で1文書こう。 | 例 My favorite scene is the last one.", "理由を英語で書こう。 | 例 I like it because it is funny."]]
+  "game": [
+    {
+      "title": "班で英語カードゲーム",
+      "goal": "班でカードゲームをしながら、英語で質問して答えよう。",
+      "english": "Ask and answer questions in a group card game.",
+      "plan": {
+        "start": 5,
+        "textbook": 5,
+        "practice": 35,
+        "reflection": 5
+      },
+      "steps": {
+        "textbook": "3〜4人の班を作り、下の質問カードを切り分けて裏向きに置こう。カードを引く順番を決めよう。",
+        "practice": "カードを引いた人が質問を読み、次の人が英語で答えよう。困ったら班でヒントを出し、答えた人が次のカードを引こう。1周したら、班で新しい質問を1枚作って加えよう。"
+      },
+      "tables": {
+        "textbook": {
+          "caption": "質問カード",
+          "headers": [
+            "カード",
+            "カード"
+          ],
+          "rows": [
+            [
+              "What food do you like?",
+              "What sport do you like?"
+            ],
+            [
+              "Can you swim?",
+              "Can you cook?"
+            ],
+            [
+              "Do you like music?",
+              "What is your favorite color?"
+            ],
+            [
+              "What do you do after school?",
+              "What do you want to do this weekend?"
+            ]
+          ]
+        }
+      },
+      "fields": {
+        "reflection": [
+          "班で使えた英語",
+          "次に言ってみたい英語"
+        ]
+      }
+    },
+    {
+      "title": "班で英語すごろく",
+      "goal": "班ですごろくをしながら、マスに合った英語を使おう。",
+      "english": "Use English as you play a board game in groups.",
+      "plan": {
+        "start": 5,
+        "textbook": 5,
+        "practice": 35,
+        "reflection": 5
+      },
+      "steps": {
+        "textbook": "3〜4人の班を作り、さいころ1個と人数分のこまを用意しよう。STARTから番号順に進むよ。",
+        "practice": "順番にさいころを振って進み、止まったマスのお題に英語で答えよう。班の人は答えを聞いて、必要ならヒントを出そう。ゴールを過ぎる目が出たらゴールに進もう。"
+      },
+      "tables": {
+        "textbook": {
+          "caption": "英語すごろく",
+          "headers": [
+            "1列目",
+            "2列目",
+            "3列目"
+          ],
+          "rows": [
+            [
+              "START",
+              "1 好きな食べ物を言う",
+              "2 できることを言う"
+            ],
+            [
+              "3 好きな色をたずねる",
+              "4 学校で好きな教科を言う",
+              "5 好きなスポーツをたずねる"
+            ],
+            [
+              "6 今日の気分を言う",
+              "7 放課後にすることを言う",
+              "8 友達に英語で質問する"
+            ],
+            [
+              "9 週末にしたいことを言う",
+              "10 好きな動物を言う",
+              "GOAL"
+            ]
+          ]
+        }
+      },
+      "fields": {
+        "reflection": [
+          "班で使えた英語",
+          "次に言ってみたい英語"
+        ]
+      }
+    }
   ]
 };
 
@@ -250,7 +469,7 @@ function selection() {
   const mode = byId("lessonMode").value;
   const index = Number(byId("unit").value);
   const unit = mode === "textbook" ? courseCatalog[grade - 1][index] :
-    {title: extraCatalog[mode]?.[index]?.[0] ?? "自由作成", sections: ["全体"]};
+    {title: extraCatalog[mode]?.[index]?.title ?? "自由作成", sections: ["全体"]};
   const sections = sectionControls().filter(control => control.value !== "")
     .map(control => Number(control.value)).sort((first, second) => first - second);
   return {grade, unit, sections, mode, index};
@@ -266,19 +485,14 @@ function currentTitle() {
 function currentMaterial() {
   const {grade, unit, sections, mode, index} = selection();
   const preset = extraCatalog[mode]?.[index];
-  if (preset) {
-    const [, goal, goalEnglish, examples, vocabulary, task, questions] = preset;
-    const words = vocabulary.split(", ");
-    return {
-      lesson: {
-        pages: "", goal, goalEnglish, words: words.map(word => word.split(" | ")[0]).join(", "),
-        grammar: ["Key Expressions｜今日の表現", ...examples, "活動のポイント", task].join("\n"),
-        textbook: task, practice: task, review: questions.map(question => question.split(" | ")[0]).join("\n"),
-        summary: "今日の活動で使った英語を一つ書こう。"
-      },
-      sheet: {words, questions}
-    };
-  }
+  if (preset) return {
+    lesson: {
+      pages: "", goal: preset.goal, goalEnglish: preset.english, words: "", grammar: "",
+      textbook: preset.steps.textbook ?? "", practice: preset.steps.practice ?? "",
+      review: "", summary: ""
+    },
+    sheet: {words: [], questions: []}, preset
+  };
   if (mode === "none") return sectionMaterial(0, unit, 0);
   const materials = sections.map(section => sectionMaterial(grade, unit, section));
   if (materials.length === 1) return materials[0];
@@ -421,7 +635,7 @@ function setUnits() {
   const grade = Number(byId("grade").value);
   const mode = byId("lessonMode").value;
   const textbook = mode === "textbook";
-  const titles = textbook ? courseCatalog[grade - 1].map(unit => unit.title) : (extraCatalog[mode] ?? [["自由作成"]]).map(item => item[0]);
+  const titles = textbook ? courseCatalog[grade - 1].map(unit => unit.title) : (extraCatalog[mode] ?? [{title: "自由作成"}]).map(item => item.title);
   byId("gradeFields").hidden = byId("publisherFields").hidden = !textbook;
   byId("unitLabel").textContent = textbook ? "教科書の教材" : "教材";
   byId("unit").replaceChildren(...titles.map((title, index) => new Option(title, index)));
@@ -546,9 +760,12 @@ function activityTitle(id) {
     return "Warm-up: " + warmupLabels[type] + "｜帯活動：" + type;
   }
   const mode = byId("lessonMode").value;
-  if (id === "textbook" && mode !== "textbook" && mode !== "none") {
-    return {test: "解き方を確認する", review: "既習表現を確認する", game: "ゲームの進め方", film: "映像を見る"}[mode];
-  }
+  if (mode === "test" && id === "independent") return "自分でテスト勉強";
+  if (mode === "review" && id === "independent") return "自分で学習をまとめる";
+  if (mode === "film" && id === "textbook") return "映画を見てフレーズをメモ";
+  if (mode === "film" && id === "practice") return "フレーズをリストにして共有";
+  if (mode === "game" && id === "textbook") return "班で準備・ルール確認";
+  if (mode === "game" && id === "practice") return "班でゲーム";
   if (activityOptions[id]) return activityOptions[id][Number(byId("type-" + id).value)][0];
   return activityLabels[id];
 }
@@ -615,6 +832,7 @@ for (const [id, title, minutes] of activities) {
     });
     setting.addEventListener("input", update);
     const heading = document.createElement("label");
+    heading.id = "heading-" + id;
     heading.htmlFor = setting.id;
     heading.textContent = title;
     field.prepend(heading, setting);
@@ -645,8 +863,34 @@ function updateWarmup() {
   const type = byId("warmupType").value;
   if (type !== "none") byId("text-warmup").value = warmups[type];
 }
+const independentPrompt = "今日の表現をもう一度練習しよう。早く終わった人はEnglish Arcadeへ。時間になったら全員で「今日のまとめ」に進もう。";
+let generalSchedule;
+
+function configureSchedule(preset) {
+  if (preset && !generalSchedule) {
+    generalSchedule = {
+      warmup: byId("warmupType").value,
+      activities: activities.map(([id]) => [byId("enabled-" + id)?.value, byId("time-" + id).value])
+    };
+  }
+  if (!preset && !generalSchedule) return;
+
+  byId("warmupType").value = preset ? "none" : generalSchedule.warmup;
+  activities.forEach(([id, , defaultMinutes], index) => {
+    const enabled = byId("enabled-" + id);
+    const minutes = byId("time-" + id);
+    if (enabled) {
+      enabled.value = preset ? (preset.plan[id] ? "yes" : "none") : generalSchedule.activities[index][0];
+      enabled.dispatchEvent(new Event("input"));
+    }
+    minutes.value = preset ? (preset.plan[id] ?? defaultMinutes) : generalSchedule.activities[index][1];
+  });
+  if (!preset) generalSchedule = undefined;
+  updateWarmup();
+}
+
 function applyPart() {
-  const {lesson, sheet, draft} = currentMaterial();
+  const {lesson, sheet, draft, preset} = currentMaterial();
   byId("materialStatus").textContent = draft ? "授業のひな形。めあて・語句・復習問題を入力して使えます。" : "教材収録済み";
   const {unit, mode} = selection();
   const isIntroduction = unit.intro;
@@ -663,6 +907,14 @@ function applyPart() {
   for (const id of ["textbook", "practice"]) updateActivity(id);
   byId("text-review").value = lesson.review;
   byId("text-summary").value = summaryPrompt;
+  byId("text-independent").value = preset ? (preset.steps.independent ?? "") : independentPrompt;
+  byId("sheetFields").hidden = byId("showSheet").hidden = Boolean(preset);
+  if (preset) showPreview(false);
+  configureSchedule(preset);
+  for (const [id, title] of activities) {
+    const heading = byId("heading-" + id);
+    if (heading) heading.textContent = preset && preset.plan[id] ? activityTitle(id).split("｜").at(-1) : title;
+  }
 }
 function append(parent, tag, text) {
   const element = document.createElement(tag);
@@ -898,6 +1150,22 @@ function showPreview(showSheet) {
   byId("showNote").setAttribute("aria-pressed", String(!showSheet));
   byId("showSheet").setAttribute("aria-pressed", String(showSheet));
 }
+function addActivityTable(parent, {caption, headers, rows}) {
+  const table = append(parent, "table", "");
+  table.className = "activityTable";
+  append(table, "caption", caption);
+  const header = append(append(table, "thead", ""), "tr", "");
+  headers.forEach(text => append(header, "th", text).scope = "col");
+  const body = append(table, "tbody", "");
+  rows.forEach(row => {
+    const tr = append(body, "tr", "");
+    row.forEach(text => {
+      const cell = append(tr, "td", text || "\u00a0");
+      if (!text) cell.style.backgroundColor = "#edf2f7";
+    });
+  });
+}
+
 function render() {
   const warmup = byId("warmupType").value;
   const hasWarmup = warmup !== "none";
@@ -913,7 +1181,7 @@ function render() {
   const key = byId("songKey");
   key.hidden = !isSong;
   key.textContent = "先生用の答え　" + song.answers.map((answer, index) => (index + 1) + ". " + answer).join(" ／ ");
-  const {lesson} = currentMaterial();
+  const {lesson, preset} = currentMaterial();
   const note = byId("note");
   note.replaceChildren();
   append(note, "h2", currentTitle());
@@ -975,14 +1243,16 @@ function render() {
       }
       if (!isSong && safeUrl) appendLink(note, "帯活動の教材", url);
     }
-    if (id === "independent") appendLink(note, "English Arcade", new URL("../english-arcade/", location.href).href);
-    if (id === "textbook") addNoteFields(note, [byId("lessonMode").value === "textbook" ? "教科書を読んで分かったこと" : "活動で分かったこと"]);
-    if (id === "practice") addNoteFields(note, ["My English｜自分の英文 1", "My English｜自分の英文 2"]);
+    if (id === "independent" && !preset) appendLink(note, "English Arcade", new URL("../english-arcade/", location.href).href);
+    if (preset?.tables?.[id]) addActivityTable(note, preset.tables[id]);
+    if (preset?.fields?.[id]) addNoteFields(note, preset.fields[id]);
+    if (id === "textbook" && !preset) addNoteFields(note, [byId("lessonMode").value === "textbook" ? "教科書を読んで分かったこと" : "活動で分かったこと"]);
+    if (id === "practice" && !preset) addNoteFields(note, ["My English｜自分の英文 1", "My English｜自分の英文 2"]);
     if (id === "review") reviewQuestions.forEach((question, index) => {
       append(note, "p", (index + 1) + ". " + question);
       addNoteFields(note, ["Answer｜答え"]);
     });
-    if (id === "independent") addNoteFields(note, ["練習したこと"]);
+    if (id === "independent" && !preset) addNoteFields(note, ["練習したこと"]);
     if (id === "summary") addNoteFields(note, [
       "What I learned｜今日学んだ表現",
       "How to use it｜使い方・気をつけること",
@@ -992,7 +1262,7 @@ function render() {
   if (active("reflection")) {
   append(note, "h3", activityTitle("reflection"));
   append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
-  addNoteFields(note, ["分かったこと・できたこと", "次に挑戦したいこと"]);
+  addNoteFields(note, preset?.fields?.reflection ?? ["分かったこと・できたこと", "次に挑戦したいこと"]);
   }
   const message = active("review") && reviewQuestions.length < 5 ? "復習問題を1行に1問ずつ、5問以上入力してください。" :
     active("summary") && !byId("text-summary").value.trim() ? "「今日のまとめ」で生徒が取り組む内容を入力してください。" :
@@ -1038,7 +1308,10 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status") 
     if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + [...li.childNodes].map(node => node.nodeType === 1 ? "\n" + node.textContent : node.textContent).join("")).join("\n");
     if (element.classList.contains("noteFieldHelp")) return "各見出しの下に入力しよう。";
     if (element.classList.contains("noteField")) return element.getAttribute("aria-label") + "　";
-    if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ ")).join("\n");
+    if (element.tagName === "TABLE") {
+      const rows = [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ "));
+      return [element.caption?.textContent, ...rows].filter(Boolean).join("\n");
+    }
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;
   }).join("\n\n");
@@ -1109,10 +1382,7 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status") 
     status.textContent = copied ? success : "コピーする範囲を選択しました。端末のコピー操作を使ってください。";
   }
 }
-byId("lessonMode").addEventListener("input", () => {
-  if (byId("lessonMode").value !== "textbook") byId("warmupType").value = "none";
-  setUnits();
-});
+byId("lessonMode").addEventListener("input", setUnits);
 byId("grade").addEventListener("input", setUnits);
 byId("unit").addEventListener("input", setSections);
 byId("part").addEventListener("input", updateSections);
@@ -1132,7 +1402,6 @@ byId("printSheet").addEventListener("click", () => printWorksheet("problems"));
 byId("printAnswers").addEventListener("click", () => printWorksheet("answers"));
 window.addEventListener("afterprint", () => delete document.body.dataset.print);
 byId("copySheet").addEventListener("click", () => copyMaterial(true, "sheetPreview", "sheetStatus"));
-byId("text-independent").value = "今日の表現をもう一度練習しよう。早く終わった人はEnglish Arcadeへ。時間になったら全員で「今日のまとめ」に進もう。";
 updateWarmup();
 setUnits();
 </script>

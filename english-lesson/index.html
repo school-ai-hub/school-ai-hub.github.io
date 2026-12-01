@@ -50,7 +50,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 #note h3 { margin-top: 1rem; }
 #note table { width: 100%; table-layout: fixed; margin: .75rem 0; }
 #note td { overflow-wrap: anywhere; }
-#note .noteField { margin: 0 0 .65rem; border-collapse: collapse; }
+#note .noteField { margin: 0 0 .65rem; border-collapse: separate; border-spacing: 4px 0; }
 #note .noteField td { padding: .3rem .5rem; vertical-align: top; }
 #note .noteFieldShort { max-width: 20rem; }
 #sheetPreview li { margin: .35rem 0; }
@@ -425,10 +425,11 @@ function addNoteFields(parent, labels, short = false) {
     const table = append(parent, "table", "");
     table.className = short ? "noteField noteFieldShort" : "noteField";
     table.setAttribute("aria-label", label);
+    table.style.cssText = "border-collapse:separate;border-spacing:4px 0";
     const row = append(append(table, "tbody", ""), "tr", "");
     const heading = append(row, "th", label);
     heading.scope = "row";
-    heading.style.cssText = "border:1px solid #62768c;width:34%;padding:4pt;text-align:left;vertical-align:middle;font-weight:bold;overflow-wrap:anywhere";
+    heading.style.cssText = "border:2px solid #243f61;width:34%;padding:4pt;text-align:left;vertical-align:middle;font-weight:bold;background-color:#fff;overflow-wrap:anywhere";
     const response = append(row, "td", "\u00a0");
     response.style.cssText = "border:1px solid #62768c;width:66%;height:26pt;text-align:left;vertical-align:top;background-color:#edf2f7";
   }
@@ -746,9 +747,9 @@ function render() {
 }
 function clipboardTable(table) {
   table.setAttribute("border", "1");
-  table.setAttribute("cellspacing", "0");
-  table.setAttribute("cellpadding", "4");
   const isNoteField = table.classList.contains("noteField");
+  table.setAttribute("cellspacing", isNoteField ? "4" : "0");
+  table.setAttribute("cellpadding", "4");
   const isBingo = table.classList.contains("bingoGrid");
   table.setAttribute("width", isBingo ? "480" : table.classList.contains("noteFieldShort") ? "320" : "100%");
   if (isBingo) table.style.width = "480px";
@@ -761,7 +762,7 @@ function clipboardTable(table) {
       cell.setAttribute("align", startAligned ? "left" : "center");
       cell.setAttribute("valign", startAligned ? "top" : "middle");
       if (isBingo) cell.style.width = "96px";
-      if (isNoteField && cell.tagName === "TD") cell.setAttribute("bgcolor", "#edf2f7");
+      if (isNoteField) cell.setAttribute("bgcolor", cell.tagName === "TH" ? "#ffffff" : "#edf2f7");
       else if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
       // Keep an editable, nonempty cell even when the receiving app trims whitespace.
       if (!cell.textContent.trim()) cell.innerHTML = "&nbsp;";

@@ -50,7 +50,10 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 #note h3 { margin-top: 1rem; }
 #note table { width: 100%; table-layout: fixed; margin: .75rem 0; }
 #note td { overflow-wrap: anywhere; }
-#note .answer { margin: .6rem 0; }
+#note .noteFieldLabel { margin: .6rem 0 .15rem; font-weight: 700; }
+#note .noteField { margin: 0 0 .65rem; border-collapse: collapse; }
+#note .noteField td { padding: .3rem .5rem; vertical-align: top; }
+#note .noteFieldShort { max-width: 20rem; }
 #sheetPreview li { margin: .35rem 0; }
 .status { min-height: 1.6em; color: var(--muted); font-size: .88rem; }
 .status:empty { min-height: 0; margin: 0; }
@@ -78,6 +81,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .sheetWord strong { max-width: 45%; }
 .sheetBox { display: block; min-height: 1.5rem; min-width: 0; }
 .sheetMeta .sheetBox { display: inline-block; width: 5em; vertical-align: middle; }
+.sheetMeta .sheetName { display: flex; flex: 0 0 100%; align-items: center; gap: .5em; }
+.sheetMeta .sheetName .sheetBox { width: min(100%, 110mm); min-height: 10mm; }
 .sheetWord .sheetBox, .sheetBoxes .sheetBox { flex: 1; }
 .sheetBoxes { margin-top: .15rem; align-items: stretch; }
 .sheetBoxes .sheetBox { padding-left: .2em; }
@@ -98,6 +103,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   #sheetPreview li, #answerPreview li { margin: 0 0 1.2mm; }
   .sheetMeta { margin: 1mm 0; }
   .sheetMeta .sheetBox, .sheetWord .sheetBox { min-height: 6mm; }
+  .sheetMeta .sheetName .sheetBox { min-height: 10mm; }
   .sheetBoxes .sheetBox { min-height: 10mm; }
   .sheetGrammarBox { min-height: 11mm; }
   .sheetLongBox { min-height: 17mm; }
@@ -379,13 +385,13 @@ const warmups = {
 const songs = {
   star: {
     title: "Twinkle, Twinkle, Little Star",
-    lines: ["Twinkle, twinkle, little ①＿＿＿＿,", "How I ②＿＿＿＿ what you are!", "Up above the world so ③＿＿＿＿,"],
+    lines: ["Twinkle, twinkle, little ［①］,", "How I ［②］ what you are!", "Up above the world so ［③］,"],
     answers: ["star", "wonder", "high"],
     source: "https://commons.wikimedia.org/wiki/File:Twinkle_Twinkle_Little_Star_-_sung_with_full_lyrics.ogg"
   },
   lamb: {
     title: "Mary Had a Little Lamb",
-    lines: ["Mary had a little ①＿＿＿＿,", "Little lamb, little lamb,", "Mary had a little lamb,", "Its fleece was ②＿＿＿＿ as ③＿＿＿＿."],
+    lines: ["Mary had a little ［①］,", "Little lamb, little lamb,", "Mary had a little lamb,", "Its fleece was ［②］ as ［③］."],
     answers: ["lamb", "white", "snow"],
     source: "https://commons.wikimedia.org/wiki/File:Mary_Had_a_Little_Lamb.ogg"
   }
@@ -415,11 +421,17 @@ function appendLink(parent, title, url) {
   const link = append(append(parent, "p", ""), "a", title);
   link.href = url;
 }
-function addAnswerLines(parent, labels) {
+function addNoteFields(parent, labels, short = false) {
   for (const label of labels) {
-    const line = append(parent, "p", label + "　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
-    line.className = "answer";
-    line.style.margin = "10pt 0";
+    const heading = append(parent, "p", label);
+    heading.className = "noteFieldLabel";
+    heading.style.margin = "8pt 0 2pt";
+    const table = append(parent, "table", "");
+    table.className = short ? "noteField noteFieldShort" : "noteField";
+    table.setAttribute("aria-label", label);
+    const row = append(append(table, "tbody", ""), "tr", "");
+    const cell = append(row, "td", "\u00a0");
+    cell.style.cssText = "border:1px solid #62768c;height:26pt;text-align:left;vertical-align:top";
   }
 }
 function addBingo(parent) {
@@ -552,13 +564,16 @@ function renderWorksheet(partIndex, lesson) {
   append(front, "p", unit + "　表");
   const meta = append(front, "div", "");
   meta.className = "sheetMeta";
-  for (const label of ["日付", "組", "名前"]) writingBox(append(meta, "span", label + " "));
+  for (const label of ["日付", "組"]) writingBox(append(meta, "span", label + " "));
   const due = byId("sheetDue").value;
   const deadline = append(meta, "span", "提出日 ");
   if (due) {
     const [y, m, d] = due.split("-");
     deadline.append(y + "年" + Number(m) + "月" + Number(d) + "日");
   } else writingBox(deadline);
+  const name = append(meta, "span", "名前");
+  name.className = "sheetName";
+  writingBox(name);
   append(front, "p", "授業中に終わらなかった問題は、家庭学習で取り組もう。");
   append(front, "h3", "A. Vocabulary｜語句");
   append(front, "p", "意味を日本語で書こう。つづりを確かめ、英語を5回書こう。");
@@ -643,7 +658,8 @@ function render() {
   note.replaceChildren();
   append(note, "h2", "Here We Go! 1 · Unit 1 · Part " + (Number(byId("part").value) + 1));
   append(note, "p", "教科書 pp. " + lesson.pages);
-  append(note, "p", "Date｜日付　＿＿＿＿＿＿＿＿　　Day｜曜日　＿＿＿＿＿＿＿＿\nName｜名前　＿＿＿＿＿＿＿＿");
+  append(note, "p", "OneNoteでは、各見出しの下にある枠をクリックして入力しよう。").className = "noteFieldHelp";
+  addNoteFields(note, ["Date｜日付", "Day｜曜日", "Name｜名前"], true);
   append(note, "p", "Write the date and the day in English.｜日付と曜日を英語で書こう。\n例  Date: November 30  /  Day: Monday");
   append(note, "h3", "Today’s Plan｜今日の流れ");
   const flow = append(note, "ol", "");
@@ -683,7 +699,7 @@ function render() {
       } else if (isSong) {
         appendLink(note, song.title + "（音声）", url && safeUrl ? url : song.source);
         append(note, "p", song.lines.join("\n"));
-        addAnswerLines(note, ["①", "②", "③"]);
+        addNoteFields(note, ["①", "②", "③"]);
       } else if (search && search.selected.length) {
         append(note, "p", "探す語　" + search.selected.join(" ／ "));
         addPuzzleGrid(note, search.grid, "ワードサーチ");
@@ -695,14 +711,14 @@ function render() {
       if (!isSong && safeUrl) appendLink(note, "帯活動の教材", url);
     }
     if (id === "independent") appendLink(note, "English Arcade", new URL("../english-arcade/", location.href).href);
-    if (id === "textbook") addAnswerLines(note, ["教科書を読んで分かったこと"]);
-    if (id === "practice") addAnswerLines(note, ["My English｜自分の英文 1", "My English｜自分の英文 2"]);
+    if (id === "textbook") addNoteFields(note, ["教科書を読んで分かったこと"]);
+    if (id === "practice") addNoteFields(note, ["My English｜自分の英文 1", "My English｜自分の英文 2"]);
     if (id === "review") reviewQuestions.forEach((question, index) => {
       append(note, "p", (index + 1) + ". " + question);
-      addAnswerLines(note, ["Answer｜答え"]);
+      addNoteFields(note, ["Answer｜答え"]);
     });
-    if (id === "independent") addAnswerLines(note, ["練習したこと"]);
-    if (id === "summary") addAnswerLines(note, [
+    if (id === "independent") addNoteFields(note, ["練習したこと"]);
+    if (id === "summary") addNoteFields(note, [
       "What I learned｜今日学んだ表現",
       "How to use it｜使い方・気をつけること",
       "My example｜自分で作った英文"
@@ -710,7 +726,7 @@ function render() {
   }
   append(note, "h3", activityTitle("reflection"));
   append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
-  append(note, "p", "分かったこと・できたこと　＿＿＿＿＿＿＿＿\n次に挑戦したいこと　＿＿＿＿＿＿＿＿");
+  addNoteFields(note, ["分かったこと・できたこと", "次に挑戦したいこと"]);
   const message = reviewQuestions.length < 5 ? "復習問題を1行に1問ずつ、5問以上入力してください。" :
     !byId("text-summary").value.trim() ? "「今日のまとめ」で生徒が取り組む内容を入力してください。" :
     (!byId("goal").value.trim() || !byId("goalEnglish").value.trim()) ? "めあてを日本語と英語で入力してください。" :
@@ -720,7 +736,7 @@ function render() {
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);
-  byId("copyTable").hidden = !note.querySelector("table");
+  byId("copyTable").hidden = !note.querySelector("table:not(.noteField)");
   byId("status").textContent = message;
   renderWorksheet(Number(byId("part").value), lesson);
 }
@@ -728,13 +744,14 @@ function clipboardTable(table) {
   table.setAttribute("border", "1");
   table.setAttribute("cellspacing", "0");
   table.setAttribute("cellpadding", "4");
-  table.setAttribute("width", "100%");
+  const isNoteField = table.classList.contains("noteField");
+  table.setAttribute("width", table.classList.contains("noteFieldShort") ? "320" : "100%");
   for (const row of table.rows) {
     for (const cell of row.cells) {
       cell.setAttribute("width", (100 / row.cells.length) + "%");
       cell.setAttribute("height", table.getAttribute("aria-label") === "ビンゴ 5×5" ? "53" : "31");
-      cell.setAttribute("align", "center");
-      cell.setAttribute("valign", "middle");
+      cell.setAttribute("align", isNoteField ? "left" : "center");
+      cell.setAttribute("valign", isNoteField ? "top" : "middle");
       if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
       // Keep an editable, nonempty cell even when the receiving app trims whitespace.
       if (!cell.textContent.trim()) cell.innerHTML = "&nbsp;";
@@ -743,10 +760,13 @@ function clipboardTable(table) {
 }
 async function copyMaterial(formatted, contentId = "note", statusId = "status", tableOnly = false) {
   const content = byId(contentId);
-  const elements = tableOnly ? [...content.querySelectorAll("table")] : [...content.children];
+  const elements = tableOnly ? [...content.querySelectorAll("table:not(.noteField)")] : [...content.children];
   if (!elements.length) return;
   const plain = elements.map(element => {
     if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + [...li.childNodes].map(node => node.nodeType === 1 ? "\n" + node.textContent : node.textContent).join("")).join("\n");
+    if (element.classList.contains("noteFieldHelp")) return "各見出しの下に入力しよう。";
+    if (element.classList.contains("noteField")) return "";
+    if (element.classList.contains("noteFieldLabel")) return element.textContent + "　";
     if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ ")).join("\n");
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;

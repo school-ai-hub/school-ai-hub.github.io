@@ -69,7 +69,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .activity { grid-template-columns: minmax(0, 1fr) 4.2rem; }
   .masthead, main { width: calc(100% - 1.25rem); }
 }
-@page { size: A4 portrait; margin: 14mm; }
+@page { size: A4 portrait; margin: 0; }
 
 .sheetPage + .sheetPage, #answerPreview { margin-top: 1.25rem; }
 #answerPreview { padding: 1rem; border: 1px solid var(--line); }
@@ -100,6 +100,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   #sheetPane { display: block !important; }
   body[data-print="answers"] #sheetPreview,
   body:not([data-print="answers"]) #answerPreview { display: none !important; }
+  /* Keep the writing area inset while leaving no page margin for browser-added text. */
+  #sheetPreview > .sheetPage, #answerPreview { padding: 14mm; }
   .sheetPage + .sheetPage { break-before: page; margin: 0; }
   .sheetPage h2, #answerPreview h2 { font-size: 16pt; }
   .sheetPage h3, #answerPreview h3 { font-size: 12pt; }
@@ -167,7 +169,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 <div id="sheetPane" hidden>
   <div class="sheetControls">
     <div class="actions"><button id="printSheet" type="button">問題を印刷（A4両面）</button><button id="printAnswers" type="button">解答を印刷（A4片面）</button><button id="copySheet" type="button">書式付きでコピー</button></div>
-    <p class="status">印刷設定で、問題はA4・両面・長辺とじ、解答はA4・片面を選んでください。</p>
+    <p class="status">印刷設定で、問題はA4・両面・長辺とじ、解答はA4・片面を選んでください。日付やURLが表示される場合は「ヘッダーとフッター」をオフにしてください。</p>
     <p id="sheetStatus" class="status" role="status"></p>
   </div>
   <p id="answerStatus" class="status sheetControls" role="status"></p>

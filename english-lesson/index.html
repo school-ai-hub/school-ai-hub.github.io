@@ -175,11 +175,11 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   <legend>復習プリントの問題</legend>
   <label for="sheetDue">提出日</label>
   <input id="sheetDue" type="date">
-  <label for="sheetWords">復習する語句（1〜10語）</label>
+  <label for="sheetWords">復習する語句（10語）</label>
   <textarea id="sheetWords" rows="5" aria-describedby="sheetWordsHelp"></textarea>
   <p id="sheetWordsHelp">1行に1語句。意味を指定するときは「語句 | 日本語の意味」と入力します。</p>
-  <button id="useWords" type="button">今日の語句から10語を入れる</button>
-  <label for="sheetGrammar">文法問題（5〜10問）</label>
+  <button id="useWords" type="button">今日と前に学習した語句から10語を入れる</button>
+  <label for="sheetGrammar">復習問題（10問）</label>
   <textarea id="sheetGrammar" rows="6" aria-describedby="grammarHelp"></textarea>
   <p id="grammarHelp">1行に1問。問題を追加・変更するときは「問題 | 解答」と入力します。自由英作文には解答例を書けます。</p>
 </fieldset>
@@ -1172,7 +1172,7 @@ for (const [id, title, minutes] of activities) {
   byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
 }
 const warmups = {
-  "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。番号の横に語句を書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
+  "単語ビンゴ": "語句一覧から24語を、重ならないように好きなマスに書こう。番号の横に語句を書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
   "英語の曲で空欄補充": "音声を聞いて、空欄①〜③に入る語句を下の解答欄に書こう。もう一度聞いて、自分の答えを確かめよう。",
   "ワードサーチ": "一覧の語をマスの中から探し、見つけた語をノートのペンやマーカーで囲もう。語は左から右か、上から下に並んでいるよ。",
   "クロスワード": "ヒントの文字を並べ替えて語を作ろう。番号のマスから、たて・よこの向きに1マス1文字ずつ書こう。"
@@ -1221,32 +1221,98 @@ function configureSchedule(preset) {
   updateWarmup();
 }
 
+
+const elementaryReviewWords = ["hello | こんにちは","thank you | ありがとう","good morning | おはよう","goodbye | さようなら","blue | 青","red | 赤","green | 緑","white | 白","one | 1","two | 2","three | 3","five | 5","ten | 10","cat | ネコ","dog | イヌ","bird | 鳥","apple | リンゴ","banana | バナナ","water | 水","milk | 牛乳","school | 学校","friend | 友達","teacher | 先生","book | 本","pencil | 鉛筆","music | 音楽","soccer | サッカー","swim | 泳ぐ"];
+
+function wordKeyForReview(word) {
+  return word.trim().toLowerCase().replace(/'/g, "’");
+}
+
+function previousMaterials() {
+  const {grade, index, sections} = selection();
+  const prior = [];
+  for (let year = grade; year >= 1; year--) {
+    const units = courseCatalog[year - 1];
+    const end = year === grade ? index : units.length - 1;
+    for (let i = end; i >= 0; i--) {
+      const unit = units[i];
+      const cutoff = year === grade && i === index ? sections[0] : unit.sections.length;
+      const entries = [];
+      for (let section = cutoff - 1; section >= 0; section--) {
+        entries.push(sectionMaterial(year, unit, section).sheet);
+      }
+      if (entries.length) prior.push(entries);
+    }
+  }
+  return prior;
+}
+
+function completeReviewWords(today, prior, count) {
+  const vocabulary = new Map();
+  const add = line => {
+    if (!line) return;
+    const [{prompt, answer}] = worksheetEntries(line, word => vocabularyMeanings.get(wordKeyForReview(word)));
+    const key = wordKeyForReview(prompt);
+    if (!key || prompt.length > 42) return;
+    if (!vocabulary.has(key) && vocabulary.size < count) vocabulary.set(key, {prompt, answer});
+    else if (vocabulary.has(key) && answer && !vocabulary.get(key).answer) vocabulary.get(key).answer = answer;
+  };
+  today.forEach(add);
+  const banks = prior.map(sheets => sheets.flatMap(sheet => sheet.words));
+  // Round-robin across earlier units, including older vocabulary.
+  for (let i = 0; i < Math.max(0, ...banks.map(bank => bank.length)); i++) {
+    banks.forEach(bank => add(bank[i]));
+  }
+  elementaryReviewWords.forEach(word => add(word));
+  return [...vocabulary.values()].map(({prompt, answer}) => answer ? prompt + " | " + answer : prompt);
+}
+
+function cumulativeReview(sheet) {
+  const prior = previousMaterials();
+  const words = completeReviewWords(sheet.words, prior, 10);
+  const questions = new Map();
+  let long = 0;
+  const add = line => {
+    if (!line || questions.size >= 10) return;
+    const [{prompt, answer}] = worksheetEntries(line, question => answersByQuestion.get(question));
+    if (!answer || prompt.length > 90 || answer.length > 120 || questions.has(prompt)) return;
+    const isLong = needsTwoLines(prompt);
+    if (isLong && long >= 2) return;
+    if (isLong) long++;
+    questions.set(prompt, prompt + " | " + answer);
+  };
+  sheet.questions.slice(0, 8).forEach(add);
+  const reviewQuestions = prior.flatMap(unit => unit.flatMap(previous => previous.questions));
+  for (const line of reviewQuestions) {
+    if (!/今日|聞こえた|授業で|例文の最初|別の場面/.test(line.split(" | ")[0])) add(line);
+    if (questions.size >= 10) break;
+  }
+  sheet.questions.slice(8).forEach(add);
+  for (const [index, {prompt, answer}] of worksheetEntries(words.join("\n"), () => "").entries()) {
+    if (answer) add("復習語句" + (index + 1) + "「" + answer + "」を英語で書こう。 | " + prompt);
+  }
+  return {words, questions: [...questions.values()]};
+}
+
 function applyPart() {
   const {lesson, sheet, draft, preset} = currentMaterial();
   byId("materialStatus").textContent = draft ? "授業のひな形。めあて・語句・復習問題を入力して使えます。" : "教材収録済み";
   const {unit, mode} = selection();
   const isIntroduction = unit.intro;
   byId("type-textbook").value = draft || isIntroduction || mode !== "textbook" ? "1" : "0";
-  if (isIntroduction && byId("warmupType").value === "単語ビンゴ") {
-    byId("warmupType").value = "ワードサーチ";
-    updateWarmup();
-  }
-  byId("sheetWords").value = sheet.words.join("\n");
-  byId("sheetGrammar").value = sheet.questions.join("\n");
+  const review = mode === "textbook" ? cumulativeReview(sheet) : sheet;
+  byId("sheetWords").value = review.words.join("\n");
+  byId("sheetGrammar").value = review.questions.join("\n");
   byId("goal").value = lesson.goal;
   byId("words").value = lesson.words;
   byId("goalEnglish").value = lesson.goalEnglish;
   for (const id of ["textbook", "practice"]) updateActivity(id);
-  byId("text-review").value = lesson.review;
+  byId("text-review").value = mode === "textbook" ? review.questions.map(line => line.split(" | ")[0]).join("\n") : lesson.review;
   byId("text-summary").value = summaryPrompt;
   byId("text-independent").value = preset ? (preset.steps.independent ?? "") : independentPrompt;
   byId("sheetFields").hidden = byId("showSheet").hidden = Boolean(preset);
   if (preset) showPreview(false);
   configureSchedule(preset);
-  if (!preset && !draft && mode === "textbook" && byId("warmupType").value === "単語ビンゴ" &&
-      splitWords(lesson.words).length < 24) {
-    byId("warmupType").value = "none";
-  }
   for (const [id, title] of activities) {
     const heading = byId("heading-" + id);
     if (heading) heading.textContent = preset && preset.plan[id] ? activityTitle(id).split("｜").at(-1) : title;
@@ -1462,8 +1528,8 @@ function renderWorksheet(lesson) {
   grammarKey.className = "sheetList";
   for (const {answer} of questions) append(grammarKey, "li", answer || "（未入力）");
 
-  const problemMessage = words.length < 1 || words.length > 10 ? "語句は1〜10語にしてください。" :
-    questions.length < 5 || questions.length > 10 ? "文法問題は5〜10問にしてください。" :
+  const problemMessage = words.length !== 10 || new Set(words.map(({prompt}) => wordKeyForReview(prompt))).size !== 10 ? "異なる語句を10語入れてください。" :
+    questions.length !== 10 ? "復習問題を10問入れてください。" :
     words.some(({prompt}) => prompt.length > 42) ? "語句は1件42文字以内にしてください。" :
     questions.some(({prompt}) => prompt.length > 90) ? "文法問題は1問90文字以内にしてください。" :
     questions.filter(({prompt}) => needsTwoLines(prompt)).length > 2 ? "2文分の解答欄が必要な問題は2問までにしてください。" : "";
@@ -1549,7 +1615,10 @@ function render() {
   const isSong = warmup === "英語の曲で空欄補充";
   const isBingo = warmup === "単語ビンゴ";
   const song = songs[byId("song").value];
-  const words = splitWords(byId("words").value);
+  const selectedWords = splitWords(byId("words").value);
+  const words = isBingo && selection().mode === "textbook"
+    ? completeReviewWords(selectedWords, previousMaterials(), 24).map(line => line.split(" | ")[0])
+    : selectedWords;
   const search = warmup === "ワードサーチ" ? wordSearch(puzzleWords(words, 10)) : null;
   const cross = warmup === "クロスワード" ? crossword(puzzleWords(words, 7)) : null;
   byId("songFields").hidden = !isSong;
@@ -1770,7 +1839,8 @@ byId("plain").addEventListener("click", () => copyMaterial(false));
 byId("showNote").addEventListener("click", () => showPreview(false));
 byId("showSheet").addEventListener("click", () => showPreview(true));
 byId("useWords").addEventListener("click", () => {
-  byId("sheetWords").value = splitWords(byId("words").value).slice(0, 10).join("\n");
+  const words = splitWords(byId("words").value);
+  byId("sheetWords").value = (selection().mode === "textbook" ? completeReviewWords(words, previousMaterials(), 10) : words.slice(0, 10)).join("\n");
   render();
   showPreview(true);
 });

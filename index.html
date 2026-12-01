@@ -18,12 +18,12 @@
     main { border-top: 1px solid var(--ink); padding-block: 1rem 4rem; }
     h2 { font-size: .9rem; margin: 0 0 1rem; }
     ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-    li a { height: 100%; min-height: 9rem; padding: 1.1rem; border: 1px solid var(--ink); color: inherit; background: var(--paper); text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: space-between; gap: .7rem; }
+    li a { height: 100%; min-height: 9rem; padding: 1.1rem; border: 1px solid var(--ink); color: inherit; background: var(--paper); text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(2.4em, auto) auto; align-content: start; gap: .55rem .7rem; font-size: clamp(1.2rem, 2.1vw, 1.6rem); }
     li a:hover { background: var(--ink); color: var(--paper); }
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    li h3 { margin: 0; font-size: clamp(1.2rem, 2.1vw, 1.6rem); font-weight: 750; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; }
-    li p { grid-column: 1 / -1; margin: 0; font-size: .88rem; }
-    .arrow { grid-column: 2; grid-row: 1; font-size: 1.25rem; line-height: 1; }
+    li h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: inherit; font-weight: 750; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    li p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: .88rem; }
+    .arrow { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; font-size: 1.25rem; line-height: 1; }
     @media (max-width: 740px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 480px) { ul { grid-template-columns: minmax(0, 1fr); gap: .75rem; } li a { min-height: 6.5rem; } }
   </style>

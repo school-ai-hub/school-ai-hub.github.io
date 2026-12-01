@@ -65,16 +65,44 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .masthead, main { width: calc(100% - 1.25rem); }
 }
 @page { size: A4 portrait; margin: 14mm; }
+
+.sheetPage + .sheetPage, #answerPreview { margin-top: 1.25rem; }
+#answerPreview { padding: 1rem; border: 1px solid var(--line); }
+.sheetPage h2, #answerPreview h2 { margin: 0; }
+.sheetPage h3, #answerPreview h3 { margin: .4rem 0 .2rem; }
+.sheetPage p, #answerPreview p { margin: 0 0 .25rem; }
+.sheetList { padding-left: 1.6em; margin: .3rem 0 0; }
+.sheetList li { break-inside: avoid; overflow-wrap: anywhere; }
+.sheetMeta, .sheetWord, .sheetBoxes { display: flex; align-items: center; gap: .3em; }
+.sheetMeta { flex-wrap: wrap; gap: .4rem 1rem; }
+.sheetMeta span, .sheetWord strong { overflow-wrap: anywhere; }
+.sheetWord strong { max-width: 45%; }
+.sheetBox { display: block; min-height: 1.5rem; min-width: 0; }
+.sheetMeta .sheetBox { display: inline-block; width: 5em; vertical-align: middle; }
+.sheetWord .sheetBox, .sheetBoxes .sheetBox { flex: 1; }
+.sheetBoxes { margin-top: .15rem; align-items: stretch; }
+.sheetBoxes .sheetBox { padding-left: .2em; }
+.sheetGrammarBox { margin-top: .12rem; min-height: 2.3rem; }
+.sheetLongBox { min-height: 3rem; }
+@media screen and (min-width: 520px) { .answerWords { columns: 2; } }
 @media print {
-  body { background: #fff; color: #000; font: 11pt/1.35 Arial, "Yu Gothic", sans-serif; }
+  body { background: #fff; color: #000; font: 10pt/1.25 Arial, "Yu Gothic", Meiryo, sans-serif; }
   body > header, main > section:first-child, #preview-title, .previewTabs, #notePane, .sheetControls { display: none !important; }
   main { display: block; width: auto; padding: 0; margin: 0; }
-  main > .panel, #sheetPreview { background: #fff; border: 0; padding: 0; margin: 0; }
-  #sheetPane, #sheetPreview { display: block !important; }
-  #sheetPreview h2 { font-size: 16pt; }
-  #sheetPreview h3 { margin-top: 10pt; }
-  #sheetPreview li { break-inside: avoid; }
-  #sheetPreview .sheetGrammarHeading { break-before: page; }
+  main > .panel, #sheetPreview, #answerPreview { background: #fff; border: 0; padding: 0; margin: 0; }
+  #sheetPane { display: block !important; }
+  body[data-print="answers"] #sheetPreview,
+  body:not([data-print="answers"]) #answerPreview { display: none !important; }
+  .sheetPage + .sheetPage { break-before: page; margin: 0; }
+  .sheetPage h2, #answerPreview h2 { font-size: 16pt; }
+  .sheetPage h3, #answerPreview h3 { font-size: 12pt; }
+  #sheetPreview li, #answerPreview li { margin: 0 0 1.2mm; }
+  .sheetMeta { margin: 1mm 0; }
+  .sheetMeta .sheetBox, .sheetWord .sheetBox { min-height: 6mm; }
+  .sheetBoxes .sheetBox { min-height: 10mm; }
+  .sheetGrammarBox { min-height: 11mm; }
+  .sheetLongBox { min-height: 17mm; }
+  .answerWords { columns: 2; }
 }
 </style>
 <header>
@@ -107,12 +135,13 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   <legend>復習プリントの問題</legend>
   <label for="sheetDue">提出日</label>
   <input id="sheetDue" type="date">
-  <label for="sheetWords">復習する語句（1行に1語句）</label>
+  <label for="sheetWords">復習する語句（1〜10語）</label>
   <textarea id="sheetWords" rows="5" aria-describedby="sheetWordsHelp"></textarea>
-  <p id="sheetWordsHelp">「今日の語句」から選んで入力できます。</p>
+  <p id="sheetWordsHelp">1行に1語句。意味を指定するときは「語句 | 日本語の意味」と入力します。</p>
   <button id="useWords" type="button">今日の語句から10語を入れる</button>
-  <label for="sheetGrammar">文法問題（1行に1問、5問以上）</label>
-  <textarea id="sheetGrammar" rows="6"></textarea>
+  <label for="sheetGrammar">文法問題（5〜10問）</label>
+  <textarea id="sheetGrammar" rows="6" aria-describedby="grammarHelp"></textarea>
+  <p id="grammarHelp">1行に1問。問題を追加・変更するときは「問題 | 解答」と入力します。自由英作文には解答例を書けます。</p>
 </fieldset>
 <p id="duration" class="status" aria-live="polite"></p>
 <p><a href="https://assets.mitsumura-tosho.co.jp/3717/4290/3787/07ce_nenkei1.pdf">光村図書の年間指導計画・評価計画例</a></p>
@@ -130,10 +159,13 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 </div>
 <div id="sheetPane" hidden>
   <div class="sheetControls">
-    <div class="actions"><button id="printSheet" type="button">復習プリントを印刷</button><button id="copySheet" type="button">書式付きでコピー</button></div>
+    <div class="actions"><button id="printSheet" type="button">問題を印刷（A4両面）</button><button id="printAnswers" type="button">解答を印刷（A4片面）</button><button id="copySheet" type="button">書式付きでコピー</button></div>
+    <p class="status">印刷設定で、問題はA4・両面・長辺とじ、解答はA4・片面を選んでください。</p>
     <p id="sheetStatus" class="status" role="status"></p>
   </div>
+  <p id="answerStatus" class="status sheetControls" role="status"></p>
   <article id="sheetPreview"></article>
+  <article id="answerPreview" aria-label="自己採点用の解答"></article>
 </div>
 </section>
 </main>
@@ -217,6 +249,41 @@ const homework = [
     ]
   }
 ];
+const homeworkKeys = [
+  {
+    meanings: ["こんにちは", "名前", "生徒", "〜から、〜出身で", "友だち", "日本", "学校", "先生", "英語", "私の"],
+    answers: ["am", "I’m Riku.", "I’m from Kyoto.", "私は日本出身です。", "例 I’m from Fukuoka.", "am", "I am from Sapporo.", "I am a student.", "I’m from Hokkaido.", "例 I’m Aoi. I’m from Fukuoka."]
+  },
+  {
+    meanings: ["春", "冬", "サッカー", "音楽", "リンゴ（複数）", "夏", "ネコ（複数）", "本（複数）", "ピザ", "テニス"],
+    answers: ["like", "I don’t like cats.", "I don’t like baseball.", "私は夏が好きです。", "例 I like music.", "don’t", "I like dogs.", "I like books.", "I don’t like pizza.", "例 I like spring. I don’t like pizza."]
+  },
+  {
+    meanings: ["泳ぐ", "踊る", "料理をする", "絵を描く", "自転車に乗る", "走る", "歌う", "サッカーをする", "ピアノを弾く", "英語を話す"],
+    answers: ["dance", "I can’t swim.", "I can play soccer.", "私は料理ができません。", "例 I can draw.", "can", "I can sing.", "I can ride a bike.", "I can’t play the piano.", "例 I can swim. I can’t play the piano."]
+  }
+];
+const vocabularyMeanings = new Map(homework.flatMap((part, i) =>
+  part.words.map((word, n) => [word.toLowerCase(), homeworkKeys[i].meanings[n]])
+));
+for (const [word, meaning] of [
+  ["hi", "やあ"], ["i’m", "私は〜です"], ["you", "あなた、あなたたち"], ["nice", "すてきな"],
+  ["fall", "秋"], ["dogs", "イヌ（複数）"], ["bananas", "バナナ（複数）"], ["oranges", "オレンジ（複数）"],
+  ["good morning", "おはようございます"], ["good afternoon", "こんにちは"], ["goodbye", "さようなら"],
+  ["see you", "またね"], ["thank you", "ありがとう"], ["welcome", "ようこそ"], ["class", "学級、授業"],
+  ["i am", "私は〜です"], ["how", "どのように"], ["meet", "会う"], ["your", "あなたの"],
+  ["rice", "米、ご飯"], ["milk", "牛乳"], ["tea", "お茶、紅茶"], ["baseball", "野球"],
+  ["basketball", "バスケットボール"], ["movies", "映画（複数）"], ["games", "ゲーム（複数）"],
+  ["art", "美術"], ["math", "数学"], ["flowers", "花（複数）"],
+  ["jump", "跳ぶ"], ["walk", "歩く"], ["skate", "スケートをする"], ["ski", "スキーをする"],
+  ["read", "読む"], ["write", "書く"], ["play tennis", "テニスをする"], ["play baseball", "野球をする"],
+  ["play basketball", "バスケットボールをする"], ["play the guitar", "ギターを弾く"],
+  ["make a cake", "ケーキを作る"], ["take photos", "写真を撮る"], ["play chess", "チェスをする"],
+  ["use a computer", "コンピューターを使う"], ["climb", "登る"]
+]) vocabularyMeanings.set(word, meaning);
+const answersByQuestion = new Map(homework.flatMap((part, i) =>
+  part.questions.map((question, n) => [question, homeworkKeys[i].answers[n]])
+));
 const activityLabels = {
   start: "Today’s Plan & Lesson Goal｜今日の流れ・めあて",
   warmup: "Warm-up｜帯活動",
@@ -455,37 +522,104 @@ function splitWords(value) {
 function questionLines(value) {
   return value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 }
+function worksheetEntries(value, findAnswer) {
+  return questionLines(value).map(line => {
+    // A spaced separator leaves punctuation inside the question or answer intact.
+    const separator = /\s+[|｜]\s*/.exec(line);
+    if (!separator) return { prompt: line, answer: findAnswer(line) || "" };
+    return { prompt: line.slice(0, separator.index).trim(), answer: line.slice(separator.index + separator[0].length).trim() };
+  });
+}
+function writingBox(parent, label = "", extraClass = "") {
+  const box = append(parent, "span", label || "\u00a0");
+  box.className = "sheetBox " + extraClass;
+  box.style.border = "1px solid #333";
+}
+function needsTwoLines(prompt) {
+  return /[12１２]文ずつ|[2２]文/.test(prompt);
+}
 function renderWorksheet(partIndex, lesson) {
   const sheet = byId("sheetPreview");
-  const words = splitWords(byId("sheetWords").value);
-  const questions = questionLines(byId("sheetGrammar").value);
+  const key = byId("answerPreview");
+  const words = worksheetEntries(byId("sheetWords").value, word =>
+    vocabularyMeanings.get(word.toLowerCase().replace(/'/g, "’")));
+  const questions = worksheetEntries(byId("sheetGrammar").value, question => answersByQuestion.get(question));
+  const unit = "Here We Go! 1 · Unit 1 · Part " + (partIndex + 1) + " · pp. " + lesson.pages;
   sheet.replaceChildren();
-  append(sheet, "h2", "Review Worksheet｜復習プリント");
-  append(sheet, "p", "Here We Go! 1 · Unit 1 · Part " + (partIndex + 1) + " · pp. " + lesson.pages);
-  append(sheet, "p", "Date｜日付 ＿＿＿＿＿＿　Class｜組 ＿＿＿＿　Name｜名前 ＿＿＿＿＿＿＿＿");
-  const due = byId("sheetDue").value.split("-");
-  const formattedDue = due.length === 3 ? due[0] + "年" + Number(due[1]) + "月" + Number(due[2]) + "日" : "＿＿年＿＿月＿＿日";
-  append(sheet, "p", "Due Date｜提出日　" + formattedDue);
-  append(sheet, "p", "授業中にできるところまで取り組もう。残った問題は家庭学習で取り組もう。");
-  append(sheet, "h3", "A. Vocabulary｜語句");
-  append(sheet, "p", "語句の意味を日本語で書こう。読み方とつづりを確かめ、英語を5回書こう。");
-  const vocab = append(sheet, "ol", "");
-  words.forEach(word => {
-    const item = append(vocab, "li", word + "　意味：＿＿＿＿＿＿");
-    const writing = append(item, "div", "①＿＿＿＿＿＿＿＿　②＿＿＿＿＿＿＿＿　③＿＿＿＿＿＿＿＿");
-    writing.style.marginTop = "3pt";
-    append(item, "div", "④＿＿＿＿＿＿＿＿　⑤＿＿＿＿＿＿＿＿");
-  });
-  append(sheet, "h3", "B. Grammar｜文法").className = "sheetGrammarHeading";
-  const grammar = append(sheet, "ol", "");
-  questions.forEach(question => {
-    const item = append(grammar, "li", question);
-    append(item, "div", "Answer｜答え　＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
-  });
-  const message = !words.length ? "復習する語句を1語以上入力してください。" :
-    questions.length < 5 ? "プリントの文法問題を5問以上入力してください。" : "";
-  byId("printSheet").disabled = byId("copySheet").disabled = Boolean(message);
-  byId("sheetStatus").textContent = message;
+  key.replaceChildren();
+
+  const front = append(sheet, "section", "");
+  front.className = "sheetPage";
+  append(front, "h2", "復習プリント");
+  append(front, "p", unit + "　表");
+  const meta = append(front, "div", "");
+  meta.className = "sheetMeta";
+  for (const label of ["日付", "組", "名前"]) writingBox(append(meta, "span", label + " "));
+  const due = byId("sheetDue").value;
+  const deadline = append(meta, "span", "提出日 ");
+  if (due) {
+    const [y, m, d] = due.split("-");
+    deadline.append(y + "年" + Number(m) + "月" + Number(d) + "日");
+  } else writingBox(deadline);
+  append(front, "p", "授業中に終わらなかった問題は、家庭学習で取り組もう。");
+  append(front, "h3", "A. Vocabulary｜語句");
+  append(front, "p", "意味を日本語で書こう。つづりを確かめ、英語を5回書こう。");
+  const vocab = append(front, "ol", "");
+  vocab.className = "sheetList";
+  for (const {prompt} of words) {
+    const item = append(vocab, "li", "");
+    const heading = append(item, "div", "");
+    heading.className = "sheetWord";
+    append(heading, "strong", prompt);
+    append(heading, "span", "意味");
+    writingBox(heading);
+    const boxes = append(item, "div", "");
+    boxes.className = "sheetBoxes";
+    for (const number of ["①", "②", "③", "④", "⑤"]) writingBox(boxes, number);
+  }
+
+  const back = append(sheet, "section", "");
+  back.className = "sheetPage";
+  append(back, "h2", "復習プリント");
+  append(back, "p", unit + "　裏");
+  append(back, "h3", "B. Grammar｜文法");
+  const grammar = append(back, "ol", "");
+  grammar.className = "sheetList";
+  for (const {prompt} of questions) {
+    const item = append(grammar, "li", prompt);
+    writingBox(item, "", needsTwoLines(prompt) ? "sheetGrammarBox sheetLongBox" : "sheetGrammarBox");
+  }
+
+  append(key, "h2", "復習プリントの解答");
+  append(key, "p", unit);
+  append(key, "p", "自分の答えと比べよう。間違えた問題は、どこが違ったか確かめて書き直そう。");
+  append(key, "p", "「例」の問題は、習った表現を使って課題に合う文が書けていれば、例と内容が違っても正解です。");
+  append(key, "h3", "A. Vocabulary｜語句");
+  const wordKey = append(key, "ol", "");
+  wordKey.className = "sheetList answerWords";
+  for (const {prompt, answer} of words) append(wordKey, "li", prompt + "　" + (answer || "（未入力）"));
+  append(key, "h3", "B. Grammar｜文法");
+  const grammarKey = append(key, "ol", "");
+  grammarKey.className = "sheetList";
+  for (const {answer} of questions) append(grammarKey, "li", answer || "（未入力）");
+
+  const problemMessage = words.length < 1 || words.length > 10 ? "語句は1〜10語にしてください。" :
+    questions.length < 5 || questions.length > 10 ? "文法問題は5〜10問にしてください。" :
+    words.some(({prompt}) => prompt.length > 42) ? "語句は1件42文字以内にしてください。" :
+    questions.some(({prompt}) => prompt.length > 90) ? "文法問題は1問90文字以内にしてください。" :
+    questions.filter(({prompt}) => needsTwoLines(prompt)).length > 2 ? "2文分の解答欄が必要な問題は2問までにしてください。" : "";
+  const answerMessage = [...words, ...questions].some(({answer}) => !answer) ?
+    "解答を印刷するには、未入力の意味・解答を「 | 」の後に入力してください。" :
+    words.some(({answer}) => answer.length > 55) || questions.some(({answer}) => answer.length > 120) ?
+      "語句の意味は55文字以内、文法の解答は120文字以内にしてください。" : "";
+  byId("printSheet").disabled = byId("copySheet").disabled = Boolean(problemMessage);
+  byId("printAnswers").disabled = Boolean(problemMessage || answerMessage);
+  byId("sheetStatus").textContent = problemMessage;
+  byId("answerStatus").textContent = answerMessage;
+}
+function printWorksheet(kind) {
+  document.body.dataset.print = kind;
+  window.print();
 }
 function showPreview(showSheet) {
   byId("notePane").hidden = showSheet;
@@ -622,6 +756,18 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status", 
   const markup = document.createElement("div");
   for (const element of elements) markup.append(element.cloneNode(true));
   markup.querySelectorAll("table").forEach(clipboardTable);
+  if (contentId === "sheetPreview") {
+    for (const box of markup.querySelectorAll(".sheetBox")) {
+      box.style.display = "inline-block";
+      box.style.width = "6em";
+      box.style.minHeight = "1.6em";
+      if (box.classList.contains("sheetGrammarBox")) {
+        box.style.display = "block";
+        box.style.width = "95%";
+        box.style.minHeight = "2.5em";
+      }
+    }
+  }
   markup.querySelectorAll("p").forEach(p => {
     if (p.childElementCount || !p.textContent.includes("\n")) return;
     const lines = p.textContent.split("\n");
@@ -687,7 +833,9 @@ byId("useWords").addEventListener("click", () => {
   render();
   showPreview(true);
 });
-byId("printSheet").addEventListener("click", () => window.print());
+byId("printSheet").addEventListener("click", () => printWorksheet("problems"));
+byId("printAnswers").addEventListener("click", () => printWorksheet("answers"));
+window.addEventListener("afterprint", () => delete document.body.dataset.print);
 byId("copySheet").addEventListener("click", () => copyMaterial(true, "sheetPreview", "sheetStatus"));
 byId("text-independent").value = "今日の表現をもう一度練習しよう。早く終わった人はEnglish Arcadeへ。時間になったら全員で「今日のまとめ」に進もう。";
 applyPart();

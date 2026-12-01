@@ -4,44 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="英語の授業で使えるクイズボード、すごろく、ルーレット。">
-<title>English Classroom Tools｜英語の授業ツール</title>
-<link rel="stylesheet" href="./style.css">
-<script defer src="./app.js"></script>
+<title>英語の授業ツール｜English Classroom Tools</title>
+<link rel="stylesheet" href="./style.css?v=2">
+
 </head>
-<body>
-<div class="wrap">
-<a class="back" href="../">← School AI Hub</a>
-<header><h1 lang="en">English Classroom <span>Tools.</span></h1><p>英語の授業ツール</p></header>
-<nav class="tools" aria-label="ツールを選ぶ">
-<a href="#quiz">クイズボード <span aria-hidden="true">↘</span></a>
-<a href="#board">英語すごろく <span aria-hidden="true">↘</span></a>
-<a href="#topics">会話お題ルーレット <span aria-hidden="true">↘</span></a>
-<a href="#presenters">発表者ルーレット <span aria-hidden="true">↘</span></a>
-</nav>
-<main>
-<section id="quiz"><h2>クイズボード</h2><p>分野と点数を選び、班で答えよう。正解した班に点を入れられるよ。</p>
-<div class="controls"><label>解答する班 <select id="quiz-team"></select></label><button id="quiz-reset" type="button">クイズをリセット</button></div>
-<dl class="scores" id="scores" aria-live="polite"></dl>
-<div class="table-wrap"><table id="quiz-board"><caption class="sr-only">分野別の問題</caption><thead></thead><tbody></tbody></table></div>
-<div id="question" class="panel" hidden><h3 id="question-title" tabindex="-1"></h3><p id="question-text"></p><button id="reveal" type="button">答えを見る</button><p id="quiz-answer" lang="en" aria-live="polite" hidden></p><div class="controls" id="grade-quiz" hidden><button id="quiz-correct" type="button">正解・得点を入れる</button><button id="quiz-pass" type="button">得点なしで終了</button></div></div>
-<p id="quiz-status" role="status"></p></section>
-<section id="board"><h2>英語すごろく</h2><p>さいころを振り、止まったマスのお題に英語で答えよう。班の友達がヒントを出してもOK。</p>
-<div class="controls"><label>進む班 <select id="board-team"></select></label><button id="roll" type="button">さいころを振る</button><button id="board-reset" type="button">最初に戻す</button></div>
-<p id="board-status" role="status"></p><ol id="board-grid" class="board-grid" aria-label="すごろくのマス"></ol></section>
-<section id="topics"><h2>会話お題ルーレット</h2><p>出た質問をペアでたずね合おう。お題は1行ずつ編集できるよ。</p>
-<label for="topic-list">お題リスト</label><textarea id="topic-list" rows="7" lang="en">What do you like to do after school?
-What food do you like?
-Can you play a musical instrument?
-What did you do last weekend?
-Where would you like to go?
-What are you going to do this weekend?
-What is your favorite school subject? Why?
-What makes you happy?</textarea>
-<div class="controls"><button id="topic-draw" type="button">お題を引く</button></div><p class="result" id="topic-result" role="status" lang="en">—</p></section>
-<section id="presenters"><h2>発表者ルーレット</h2><p>名前や出席番号を1行ずつ入力。1周するまで同じ人は当たらないよ。入力はページを閉じると消える。</p>
-<label for="presenter-list">発表者リスト</label><textarea id="presenter-list" rows="5" placeholder="1&#10;2&#10;3"></textarea>
-<div class="controls"><button id="presenter-draw" type="button">発表者を引く</button><button id="presenter-reset" type="button">全員を戻す</button></div><p class="result" id="presenter-result" role="status">—</p><p id="presenter-count" role="status"></p></section>
-</main>
-</div>
-</body>
-</html>
+<body><div class="wrap"><a class="back" href="../">← School AI Hub</a><header><h1 lang="en">English Classroom <span>Tools.</span></h1><p>英語の授業ツール</p></header><nav class="tools tiles" aria-label="ツールを選ぶ"><a href="./quiz.html"><strong>クイズボード</strong><span aria-hidden="true">↗</span><small>学年別・6カテゴリ・班対抗</small></a><a href="./board.html"><strong>英語すごろく</strong><span aria-hidden="true">↗</span><small>さいころと英語のお題</small></a><a href="./topics.html"><strong>会話お題ルーレット</strong><span aria-hidden="true">↗</span><small>ペアで話すテーマを抽選</small></a><a href="./presenters.html"><strong>発表者ルーレット</strong><span aria-hidden="true">↗</span><small>重複なしで発表者を抽選</small></a></nav></div></body></html>

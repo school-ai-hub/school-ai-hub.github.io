@@ -253,7 +253,7 @@ function currentMaterial() {
       lesson: {
         pages, goal, goalEnglish, textbook, practice, words: words.join(", "),
         grammar: ["Key Expressions｜今日の表現", first, second, "使い方", "例を声に出し、ペアの活動で使ってみよう。"].join("\n"),
-        review: questions.slice(0, 3).map(question => question.split(" | ")[0]).join("\n"),
+        review: questions.map(question => question.split(" | ")[0]).join("\n"),
         summary: "今日の活動で使った表現と、次に使ってみたい場面を書こう。"
       },
       sheet: {words: entries.map(entry => entry.replace("｜", " | ")), questions}
@@ -484,7 +484,12 @@ function updateWarmup() {
 function applyPart() {
   const {lesson, sheet, draft} = currentMaterial();
   byId("materialStatus").textContent = draft ? "授業のひな形。めあて・語句・復習問題を入力して使えます。" : "教材収録済み";
-  byId("type-textbook").value = draft || selection().unit.intro ? "1" : "0";
+  const isIntroduction = selection().unit.intro;
+  byId("type-textbook").value = draft || isIntroduction ? "1" : "0";
+  if (isIntroduction && byId("warmupType").value === "単語ビンゴ") {
+    byId("warmupType").value = "ワードサーチ";
+    updateWarmup();
+  }
   byId("sheetWords").value = sheet.words.join("\n");
   byId("sheetGrammar").value = sheet.questions.join("\n");
   byId("goal").value = lesson.goal;
@@ -772,6 +777,7 @@ function render() {
   for (const [id] of activities.slice(1, -1)) {
     append(note, "h3", activityTitle(id));
     const instructions = byId("text-" + id).value.trim();
+    const shortBingo = id === "warmup" && isBingo && new Set(words.map(word => word.toLowerCase())).size < 24;
     if (id === "textbook") {
       const [keyTitle, first, second, pointTitle, ...points] = lesson.grammar.split("\n");
       append(note, "h4", keyTitle);
@@ -779,11 +785,11 @@ function render() {
       append(note, "h4", pointTitle);
       append(note, "p", points.join("\n"));
     }
-    if (id !== "review") append(note, "p", instructions);
+    if (id !== "review") append(note, "p", shortBingo ? "ビンゴには異なる語句が24個必要です。語句を追加するか、別の帯活動を選んでください。" : instructions);
     if (id === "warmup") {
       if (isBingo) {
         append(note, "p", "語句一覧　" + words.join(" ／ "));
-        addBingo(note);
+        if (!shortBingo) addBingo(note);
       } else if (isSong) {
         appendLink(note, song.title + "（音声）", url && safeUrl ? url : song.source);
         append(note, "p", song.lines.join("\n"));

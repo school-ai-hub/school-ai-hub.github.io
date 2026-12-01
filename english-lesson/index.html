@@ -5,6 +5,7 @@
 <title>Lesson Notes</title>
 <meta name="theme-color" content="#ffffff">
 <style>
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
 :root {
   color-scheme: light;
@@ -124,14 +125,17 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 <main>
 <section class="panel" aria-labelledby="edit-title">
 <h2 id="edit-title">授業を組み立てる</h2>
-<label for="grade">学年</label>
+<label for="lessonMode">教材の種類</label>
+<select id="lessonMode"><option value="textbook">学年別・教科書</option><option value="test">テスト対策</option><option value="review">復習</option><option value="game">ゲーム</option><option value="film">映画</option><option value="none">なし（自由作成）</option></select>
+<div id="gradeFields"><label for="grade">学年</label>
 <select id="grade"><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option></select>
-<label for="unit">教科書の教材</label><select id="unit"></select>
+</div>
+<label for="unit" id="unitLabel">教科書の教材</label><select id="unit"></select>
 <label for="part">学習する箇所</label><select id="part" class="lesson-section"></select>
 <div id="extraSections"></div>
 <button id="addSection" type="button">学習箇所を追加</button>
 <p id="materialStatus" aria-live="polite"></p>
-<p><a id="publisherMaterials" href="https://www.mitsumura-tosho.co.jp/kyokasho/c-eigo/material1nen">光村図書の教材別資料・音声</a></p>
+<p id="publisherFields"><a id="publisherMaterials" href="https://www.mitsumura-tosho.co.jp/kyokasho/c-eigo/material1nen">光村図書の教材別資料・音声</a></p>
 <label for="goal">めあて（日本語）</label><input id="goal" required>
 <label for="goalEnglish">Lesson Goal（英語）</label><input id="goalEnglish" required>
 <div id="wordFields"><label for="words">今日の語句</label><textarea id="words" rows="4"></textarea></div>
@@ -222,22 +226,60 @@ const lessons = [
 const courseCatalog = [[{"title":"ICTを活用しよう","sections":["詳しいICT活用方法"]},{"title":"Let’s Be Friends!","intro":true,"sections":["第1時 · 友達のことを知ろう","第2時 · 言葉で人とつながろう","第3時 · 誕生日や好きなものをたずね合おう","第4時 · 春休みの出来事を発表しよう","第5時 · 中学校でしたいことを伝え合おう","第6時 · 数字を使って交流しよう","第7時 · 自己紹介をしよう","第8時 · アルファベットを確かめよう"]},{"title":"Sounds and Letters","sections":["1 子音字","2 母音字","3 母音字の異なる読み方","4 2文字の子音字"]},{"title":"Unit 1 Here We Go!","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Unit 2 School Activities","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"World Tour 1","sections":["世界の中学生 1"]},{"title":"Unit 3 Enjoy the Summer","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Let's Read 1","sections":["What Am I?"]},{"title":"Active Grammar 1","sections":["am, are / 一般動詞 / can"]},{"title":"You Can Do It! 1","sections":["友達の新しい一面を見つけよう"]},{"title":"Unit 4 Our New Friend","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 1","sections":["落とし物"]},{"title":"Active Grammar 2","sections":["代名詞"]},{"title":"Unit 5 Hi, David!","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 2","sections":["注文"]},{"title":"Unit 6 Cheer Up, Tina","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 3","sections":["バス停"]},{"title":"Active Grammar 3","sections":["is / ３人称単数現在形"]},{"title":"Daily Life 4","sections":["道案内"]},{"title":"Active Grammar 4","sections":["疑問詞"]},{"title":"You Can Do It! 2","sections":["ゲストの魅力を伝えるMCになろう"]},{"title":"Unit 7 The New Year in Japan","sections":["扉","Part 1","Part 2","Part 3","Part 4","Goal"]},{"title":"Active Grammar 5","sections":["動詞の過去形"]},{"title":"Daily Life 5","sections":["イベントの案内"]},{"title":"Unit 8 Getting Ready for the Party","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"World Tour 2","sections":["世界の中学生 2"]},{"title":"Active Grammar 6","sections":["現在進行形 / 過去進行形"]},{"title":"Let's Read 2","sections":["The Lion and the Mouse"]},{"title":"You Can Do It! 3","sections":["動画で学校の魅力を紹介しよう"]},{"title":"Let's Read More","sections":["My Japanese Lessons"]},{"title":"Story Retelling","sections":["Retelling 活動モデル"]},{"title":"Let’s Talk","sections":["Let’s Talk"]},{"title":"英語の学び方ガイド","sections":["発音のしかた"]},{"title":"基本文のまとめ","sections":["基本文のまとめ"]},{"title":"ワーク","sections":["ワーク（本文） / ワーク（語句）"]}],[{"title":"ICTを活用しよう","sections":["詳しいICT活用方法"]},{"title":"Play Back the Story","sections":["Play Back the Story"]},{"title":"Unit 1 Hajin's Diary","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 1","sections":["電話"]},{"title":"Unit 2 Basketball Tournament","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 2","sections":["ラジオのニュース"]},{"title":"Active Grammar 1","sections":["動名詞 / 不定詞＜名詞的用法＞"]},{"title":"Unit 3 Plans for the Summer","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 3","sections":["アナウンス"]},{"title":"Active Grammar 2","sections":["be going to / will"]},{"title":"Let's Read 1","sections":["The Cookies"]},{"title":"Daily Life 4","sections":["レストラン"]},{"title":"You Can Do It! 1","sections":["「わが町観光プラン」をおすすめしよう"]},{"title":"World Tour 1","sections":["English Around The World"]},{"title":"Unit 4 Tour in Singapore","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Active Grammar 3","sections":["目的語"]},{"title":"Unit 5 How Do We Stay Safe?","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 5","sections":["電車の乗り換え"]},{"title":"Daily Life 6","sections":["体調不良"]},{"title":"Active Grammar 4","sections":["助動詞"]},{"title":"Unit 6 Guide Dogs","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Active Grammar 5","sections":["不定詞＜形容詞的用法・副詞的用法＞"]},{"title":"Active Grammar 6","sections":["接続詞"]},{"title":"Let's Read 2","sections":["Meet Hanyu Yuzuru"]},{"title":"You Can Do It! 2","sections":["誰もが楽しめるイベントを提案しよう"]},{"title":"Daily Life 7","sections":["オンラインツアー"]},{"title":"Unit 7 Working Together","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Active Grammar 7","sections":["比較表現"]},{"title":"Unit 8 Performing a Play","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Active Grammar 8","sections":["受け身の文"]},{"title":"World Tour 3","sections":["New Seven Wonders of the World"]},{"title":"Let's Read 3","sections":["Emojis ー From Japan to the World"]},{"title":"You Can Do It! 3","sections":["かるたで地域のPRをしよう"]},{"title":"Let's Read More 1","sections":["Plastic Food Samples"]},{"title":"Let's Read More 2","sections":["Ainu, My Voice"]},{"title":"Story Retelling","sections":["Retelling 活動モデル"]},{"title":"Let’s Talk","sections":["Let’s Talk"]},{"title":"音声のまとめ","sections":["1 つづりと発音 / 2 発音のポイント"]},{"title":"基本文のまとめ","sections":["基本文のまとめ"]},{"title":"ワーク","sections":["ワーク（本文） / ワーク（語句）"]}],[{"title":"ICTを活用しよう","sections":["詳しいICT活用方法"]},{"title":"Play Back the Story","sections":["Play Back the Story"]},{"title":"Unit 1 Virtual Safari Tour","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 1","sections":["計画を立てよう"]},{"title":"Unit 2 Our School Trip","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 2","sections":["留守番電話"]},{"title":"Unit 3 Lessons From Hiroshima","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Active Grammar 1","sections":["現在完了形 / 現在完了進行形"]},{"title":"Let's Read 1","sections":["Visas for 6,000 Lives"]},{"title":"You Can Do It! 1","sections":["学校生活について意見をまとめよう"]},{"title":"World Tour 1","sections":["Speak Up!"]},{"title":"Unit 4 AI Technology and Language","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Let's Read 2","sections":["Living with Robots"]},{"title":"Daily Life 3","sections":["レシピ"]},{"title":"Unit 5 My Dreams for the Future","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Daily Life 4","sections":["講演"]},{"title":"Unit 6 The Chorus Contest","sections":["扉","Part 1","Part 2","Part 3","Goal"]},{"title":"Active Grammar 2","sections":["後置修飾"]},{"title":"You Can Do It! 2","sections":["持続可能な社会に向けリポートしよう"]},{"title":"World Tour 2","sections":["If the World Were a Village of 100 People"]},{"title":"Unit 7 Tina's Speech","sections":["扉","Part 1","Part 2","Goal"]},{"title":"Let's Read 3","sections":["Changing the World"]},{"title":"Active Grammar 3","sections":["仮定法"]},{"title":"Unit 8 Goodbye, Tina","sections":["扉","Part 1","Part 2","Goal"]},{"title":"You Can Do It! 3","sections":["自分たちのこれからに言葉を贈ろう"]},{"title":"Let's Read More 1","sections":["Elections in Norway"]},{"title":"Let's Read More 2","sections":["Fight for Equality"]},{"title":"Let's Read More 3","sections":["The Adventures of Tom Sawyer"]},{"title":"Story Retelling","sections":["Retelling 活動モデル"]},{"title":"Extra Story","sections":["One Day, Five Years Later"]},{"title":"Let’s Talk","sections":["Let’s Talk"]},{"title":"音声のまとめ","sections":["1 つづりと発音 / 2 発音のポイント"]},{"title":"基本文のまとめ","sections":["基本文のまとめ"]},{"title":"ワーク","sections":["ワーク（本文） / ワーク（語句）"]}]];
 const introduction = [["6–7","自己紹介から住んでいる国・好きなもの・できることを聞き取ろう。","Listen for three details in an introduction.","I live in Fukuoka.","I can swim.","live in｜〜に住む, like｜好き, swim｜泳ぐ, cook｜料理する, draw｜絵を描く","音声を2回聞こう。1回目は国、2回目は好きなものとできることをメモしよう。","自分の住んでいる場所・好きなもの・できることをペアで伝え合おう。"],["8–9","あいさつをして、相手の気持ちをたずねよう。","Ask a classmate how they feel.","How are you?","I’m a little tired.","happy｜うれしい, tired｜疲れた, fine｜元気な, sleepy｜眠い, nervous｜緊張した","会話の場面と話し手の気持ちに注目して音声を聞こう。","ペアであいさつし、今の気持ちをたずね合おう。答えに相づちを返そう。"],["10–11","誕生日と好きな色をたずねて、友達との共通点を見つけよう。","Find something you have in common.","When is your birthday?","What color do you like?","birthday｜誕生日, January｜1月, May｜5月, blue｜青, green｜緑","音声から誕生日と好きな色を聞き取り、ペアで答えを比べよう。","2人に誕生日と好きな色をたずね、共通点をメモしよう。"],["12","春休みにしたこととその感想を伝えよう。","Talk about your spring break.","I went to the park.","It was fun.","park｜公園, zoo｜動物園, went｜行った, enjoyed｜楽しんだ, spring break｜春休み","音声を聞き、行った場所と感想をメモしよう。","行った場所やしたことを一つ選び、感想を添えてペアで伝えよう。"],["13","できることと中学校でしたいことを伝えよう。","Talk about what you can do and want to do.","I can draw.","I want to join the art club.","draw｜絵を描く, sing｜歌う, join｜入る, club｜部活動, play｜する・演奏する","音声を聞き、できることと今後したいことを分けてメモしよう。","I can と I want to を使い、自分のことを伝え合おう。"],["14–15","数字を聞いたり言ったりしながら、友達と質問し合おう。","Say numbers and ask questions.","What sport do you like?","I like tennis.","twelve｜12, thirteen｜13, twenty｜20, sport｜スポーツ, tennis｜テニス","教科書のマスと遊び方を確認し、数字と質問の言い方を練習しよう。","ペアで数字を言う役と聞いて書く役を交代し、最後に好きなものを質問し合おう。"],["16–17","伝えたいことを選び、自己紹介をしよう。","Introduce yourself to your classmates.","I like music.","I want to play the guitar.","music｜音楽, guitar｜ギター, favorite｜お気に入りの, hello｜こんにちは, thanks｜ありがとう","自己紹介に入れたい情報を3つ選び、聞き手に伝わる順に並べよう。","グループで自己紹介をし、友達の新しく知った一面を一つ記録しよう。"],["18–19","英語の音を聞き、単語の最初の文字を確かめよう。","Match beginning sounds to letters.","cat → C / c","dog → D / d","cat｜ネコ, dog｜イヌ, book｜本, fish｜魚, map｜地図","単語の音声を聞き、最初に聞こえる音と文字を結びつけよう。","ペアで単語を言う役と、最初の文字を大文字・小文字で書く役を交代しよう。"]];
 
+const extraCatalog = {
+  test: [
+    ["疑問文・否定文", "疑問文と否定文の語順を確かめ、テストで使えるようにしよう。", "Check word order in questions and negatives.", ["Do you play tennis?", "I don’t play tennis."], "play | する, tennis | テニス, study | 勉強する, English | 英語, music | 音楽", "肯定文を疑問文と否定文に書き換え、ペアで do と don’t の位置を説明しよう。", ["「あなたはテニスをしますか。」 | Do you play tennis?", "「私はテニスをしません。」 | I don’t play tennis.", "（you / English / study / do）を並べ替えよう。 | Do you study English?", "I like music. を否定文にしよう。 | I don’t like music.", "クラスメートに聞きたい質問を1文書こう。 | 例 Do you like music?"]],
+    ["短い読解", "短い英文から、いつ・どこで・何をしたか読み取ろう。", "Find when, where, and what in a short text.", ["On Sunday, I went to the park with Mia.", "We played soccer there."], "Sunday | 日曜日, park | 公園, played | した, went | 行った, with | 〜と一緒に", "2つの英文を読み、「いつ・どこ・だれと・何を」の答えと根拠をメモしよう。", ["何曜日の出来事ですか。英語で書こう。 | Sunday", "どこへ行きましたか。 | The park.", "だれと行きましたか。 | Mia.", "何をしましたか。 | They played soccer.", "自分が週末にしたことを英語で1文書こう。 | 例 I watched a movie."]]
+  ],
+  review: [
+    ["自己紹介", "名前・好きなこと・できることを英語で伝えよう。", "Introduce yourself in three sentences.", ["I like music.", "I can swim."], "name | 名前, music | 音楽, swim | 泳ぐ, draw | 絵を描く, soccer | サッカー", "自己紹介を3文で書いて伝え合い、相手についてわかったことを1つメモしよう。", ["自分の名前を書こう。 | 例 I’m Sora.", "好きなことを書こう。 | 例 I like music.", "できることを書こう。 | 例 I can swim.", "好きなことをたずねる文を書こう。 | What do you like?", "相手の答えを聞いて、使えそうな表現を1つ書こう。 | 例 I like soccer."]],
+    ["過去の出来事", "したことと感想を英語で伝えよう。", "Talk about a past event and how it was.", ["I visited my grandma.", "It was fun."], "visited | 訪ねた, watched | 見た, played | した, fun | 楽しい, yesterday | 昨日", "昨日したことを1つ選び、出来事と感想をペアで伝え合おう。", ["play の過去形を書こう。 | played", "watch の過去形を書こう。 | watched", "「私は祖母を訪ねました。」 | I visited my grandma.", "「楽しかったです。」 | It was fun.", "昨日したことを1文書こう。 | 例 I watched a movie."]]
+  ],
+  game: [
+    ["英語で質問ビンゴ", "友達に英語で質問して、答えを聞き取ろう。", "Ask classmates questions and listen to their answers.", ["Do you like pizza?", "Can you swim?"], "pizza | ピザ, music | 音楽, swim | 泳ぐ, cook | 料理する, dance | 踊る", "3×3の表をノートに作り、好きなこと・できることの質問を9つ書こう。友達が Yes と答えたらそのマスに名前を書こう。", ["好きな食べ物を聞く質問を書こう。 | 例 Do you like pizza?", "好きな音楽についての質問を書こう。 | 例 Do you like pop music?", "泳げるか聞く質問を書こう。 | Can you swim?", "料理ができるか聞く質問を書こう。 | Can you cook?", "自分の答えを英語で1つ書こう。 | 例 Yes, I can."]],
+    ["単語ヒントクイズ", "英語のヒントで、ものの特徴を伝えよう。", "Give clues in English and guess the word.", ["It is yellow.", "You can eat it."], "yellow | 黄色い, round | 丸い, fruit | 果物, eat | 食べる, guess | 当てる", "身近なものを1つ選び、色・形・使い方からヒントを3つ考えよう。順に読み、相手は英語で答えよう。", ["色のヒントを書こう。 | 例 It is yellow.", "形のヒントを書こう。 | 例 It is round.", "できることのヒントを書こう。 | 例 You can eat it.", "答えの候補を質問にしよう。 | 例 Is it a banana?", "正解を英語で伝えよう。 | 例 It’s a banana."]]
+  ],
+  film: [
+    ["短い場面の聞き取り", "短い場面から、聞こえた表現と登場人物の気持ちをつかもう。", "Catch a phrase and infer how a character feels.", ["Are you OK?", "I’m fine, thanks."], "scene | 場面, character | 登場人物, worried | 心配した, happy | うれしい, surprised | 驚いた", "先生が選んだ短い場面を2回見よう。1回目は状況、2回目は聞き取れた表現をメモしよう。例文は聞き取り練習用です。", ["聞き取れた英単語を1つ書こう。 | 自由解答", "聞こえた英語の表現を書こう。 | 自由解答", "登場人物の気持ちを英語で1語書こう。 | 例 worried", "登場人物にかける言葉を書こう。 | 例 Are you OK?", "別の返事を考えて書こう。 | 例 I’m tired."]],
+    ["場面の紹介と感想", "場面のあらすじと自分の感想を英語で伝えよう。", "Describe a scene and share your opinion.", ["My favorite scene is the last one.", "I like it because it is funny."], "favorite | お気に入りの, scene | 場面, funny | おもしろい, exciting | わくわくする, because | 〜だから", "先生が選んだ場面を見て、だれが何をしたかを整理しよう。感想とその理由をペアで伝えよう。", ["登場人物の名前を英語で書こう。 | 自由解答", "何をしたかを英語で1文書こう。 | 例 She opened the door.", "場面の印象を表す語を書こう。 | 例 exciting", "好きな場面を英語で1文書こう。 | 例 My favorite scene is the last one.", "理由を英語で書こう。 | 例 I like it because it is funny."]]
+  ]
+};
+
 function selection() {
   const grade = Number(byId("grade").value);
-  const unit = courseCatalog[grade - 1][Number(byId("unit").value)];
+  const mode = byId("lessonMode").value;
+  const index = Number(byId("unit").value);
+  const unit = mode === "textbook" ? courseCatalog[grade - 1][index] :
+    {title: extraCatalog[mode]?.[index]?.[0] ?? "自由作成", sections: ["全体"]};
   const sections = sectionControls().filter(control => control.value !== "")
     .map(control => Number(control.value)).sort((first, second) => first - second);
-  return {grade, unit, sections};
+  return {grade, unit, sections, mode, index};
 }
 
 function currentTitle() {
-  const {grade, unit, sections} = selection();
+  const {grade, unit, sections, mode} = selection();
+  if (mode !== "textbook") return unit.title;
   const names = sections.map(section => unit.sections[section]).filter(name => name !== unit.title);
   return ["Here We Go! " + grade, unit.title, names.join(" ＋ ")].filter(Boolean).join(" · ");
 }
 
 function currentMaterial() {
-  const {grade, unit, sections} = selection();
+  const {grade, unit, sections, mode, index} = selection();
+  const preset = extraCatalog[mode]?.[index];
+  if (preset) {
+    const [, goal, goalEnglish, examples, vocabulary, task, questions] = preset;
+    const words = vocabulary.split(", ");
+    return {
+      lesson: {
+        pages: "", goal, goalEnglish, words: words.map(word => word.split(" | ")[0]).join(", "),
+        grammar: ["Key Expressions｜今日の表現", ...examples, "活動のポイント", task].join("\n"),
+        textbook: task, practice: task, review: questions.map(question => question.split(" | ")[0]).join("\n"),
+        summary: "今日の活動で使った英語を一つ書こう。"
+      },
+      sheet: {words, questions}
+    };
+  }
+  if (mode === "none") return sectionMaterial(0, unit, 0);
   const materials = sections.map(section => sectionMaterial(grade, unit, section));
   if (materials.length === 1) return materials[0];
 
@@ -377,8 +419,12 @@ function addSection() {
 
 function setUnits() {
   const grade = Number(byId("grade").value);
-  const units = courseCatalog[grade - 1];
-  byId("unit").replaceChildren(...units.map(({title}, index) => new Option(title, index)));
+  const mode = byId("lessonMode").value;
+  const textbook = mode === "textbook";
+  const titles = textbook ? courseCatalog[grade - 1].map(unit => unit.title) : (extraCatalog[mode] ?? [["自由作成"]]).map(item => item[0]);
+  byId("gradeFields").hidden = byId("publisherFields").hidden = !textbook;
+  byId("unitLabel").textContent = textbook ? "教科書の教材" : "教材";
+  byId("unit").replaceChildren(...titles.map((title, index) => new Option(title, index)));
   byId("publisherMaterials").href = "https://www.mitsumura-tosho.co.jp/kyokasho/c-eigo/material" + grade + "nen";
   setSections();
 }
@@ -499,6 +545,10 @@ function activityTitle(id) {
     const type = byId("warmupType").value;
     return "Warm-up: " + warmupLabels[type] + "｜帯活動：" + type;
   }
+  const mode = byId("lessonMode").value;
+  if (id === "textbook" && mode !== "textbook" && mode !== "none") {
+    return {test: "解き方を確認する", review: "既習表現を確認する", game: "ゲームの進め方", film: "映像を見る"}[mode];
+  }
   if (activityOptions[id]) return activityOptions[id][Number(byId("type-" + id).value)][0];
   return activityLabels[id];
 }
@@ -514,7 +564,7 @@ const activities = [
   ["practice", "表現活動", 10],
   ["review", "復習問題", 5],
   ["independent", "自分で学習", 5],
-  ["summary", "今日のまとめ（必須）", 5],
+  ["summary", "今日のまとめ", 5],
   ["reflection", "振り返り", 5]
 ];
 const byId = id => document.getElementById(id);
@@ -552,6 +602,23 @@ for (const [id, title, minutes] of activities) {
     label.id = "label-" + id;
     time.setAttribute("aria-labelledby", label.id);
   }
+  if (id !== "warmup") {
+    const setting = document.createElement("select");
+    setting.id = "enabled-" + id;
+    setting.setAttribute("aria-label", title + "を入れるか選ぶ");
+    setting.style.gridColumn = "1 / -1";
+    setting.add(new Option("あり", "yes"));
+    setting.add(new Option("なし", "none"));
+    const details = [...field.children];
+    const update = () => details.forEach(element => {
+      element.hidden = setting.value === "none";
+    });
+    setting.addEventListener("input", update);
+    const heading = document.createElement("label");
+    heading.htmlFor = setting.id;
+    heading.textContent = title;
+    field.prepend(heading, setting);
+  }
   byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
 }
 const warmups = {
@@ -581,8 +648,9 @@ function updateWarmup() {
 function applyPart() {
   const {lesson, sheet, draft} = currentMaterial();
   byId("materialStatus").textContent = draft ? "授業のひな形。めあて・語句・復習問題を入力して使えます。" : "教材収録済み";
-  const isIntroduction = selection().unit.intro;
-  byId("type-textbook").value = draft || isIntroduction ? "1" : "0";
+  const {unit, mode} = selection();
+  const isIntroduction = unit.intro;
+  byId("type-textbook").value = draft || isIntroduction || mode !== "textbook" ? "1" : "0";
   if (isIntroduction && byId("warmupType").value === "単語ビンゴ") {
     byId("warmupType").value = "ワードサーチ";
     updateWarmup();
@@ -857,7 +925,8 @@ function render() {
   const flow = append(note, "ol", "");
   let total = 0;
   let valid = true;
-  const activeActivities = activities.filter(([id]) => hasWarmup || id !== "warmup");
+  const active = id => id === "warmup" ? hasWarmup : byId("enabled-" + id).value === "yes";
+  const activeActivities = activities.filter(([id]) => active(id));
   for (const [id] of activeActivities) {
     const time = byId("time-" + id);
     valid = valid && time.validity.valid;
@@ -868,13 +937,15 @@ function render() {
   duration.textContent = !valid ? "各活動の時間を1〜120分の整数で入力してください。" :
     total === 50 ? "合計50分" : "合計" + total + "分（50分より" + Math.abs(total - 50) + "分" + (total < 50 ? "短い" : "長い") + "）";
   duration.classList.toggle("warning", !valid || total !== 50);
-  append(note, "h3", "Lesson Goal｜めあて");
-  append(note, "p", byId("goalEnglish").value.trim());
-  append(note, "p", byId("goal").value.trim());
+  if (active("start")) {
+    append(note, "h3", "Lesson Goal｜めあて");
+    append(note, "p", byId("goalEnglish").value.trim());
+    append(note, "p", byId("goal").value.trim());
+  }
   const url = byId("resource").value.trim();
   const safeUrl = /^https?:\/\//i.test(url) && byId("resource").validity.valid;
   const reviewQuestions = byId("text-review").value.split(/\r?\n/).map(question => question.trim()).filter(Boolean);
-  for (const [id] of activeActivities.slice(1, -1)) {
+  for (const [id] of activeActivities.filter(([id]) => id !== "start" && id !== "reflection")) {
     append(note, "h3", activityTitle(id));
     const instructions = byId("text-" + id).value.trim();
     const shortBingo = id === "warmup" && isBingo && new Set(words.map(word => word.toLowerCase())).size < 24;
@@ -905,7 +976,7 @@ function render() {
       if (!isSong && safeUrl) appendLink(note, "帯活動の教材", url);
     }
     if (id === "independent") appendLink(note, "English Arcade", new URL("../english-arcade/", location.href).href);
-    if (id === "textbook") addNoteFields(note, ["教科書を読んで分かったこと"]);
+    if (id === "textbook") addNoteFields(note, [byId("lessonMode").value === "textbook" ? "教科書を読んで分かったこと" : "活動で分かったこと"]);
     if (id === "practice") addNoteFields(note, ["My English｜自分の英文 1", "My English｜自分の英文 2"]);
     if (id === "review") reviewQuestions.forEach((question, index) => {
       append(note, "p", (index + 1) + ". " + question);
@@ -918,13 +989,15 @@ function render() {
       "My example｜自分で作った英文"
     ]);
   }
+  if (active("reflection")) {
   append(note, "h3", activityTitle("reflection"));
   append(note, "p", "めあてにどれくらい近づいた？ 一つ選ぼう。\n□ できた　□ だいたいできた　□ 少しできた　□ もう一度練習したい");
   addNoteFields(note, ["分かったこと・できたこと", "次に挑戦したいこと"]);
-  const message = reviewQuestions.length < 5 ? "復習問題を1行に1問ずつ、5問以上入力してください。" :
-    !byId("text-summary").value.trim() ? "「今日のまとめ」で生徒が取り組む内容を入力してください。" :
-    (!byId("goal").value.trim() || !byId("goalEnglish").value.trim()) ? "めあてを日本語と英語で入力してください。" :
-    url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
+  }
+  const message = active("review") && reviewQuestions.length < 5 ? "復習問題を1行に1問ずつ、5問以上入力してください。" :
+    active("summary") && !byId("text-summary").value.trim() ? "「今日のまとめ」で生徒が取り組む内容を入力してください。" :
+    active("start") && (!byId("goal").value.trim() || !byId("goalEnglish").value.trim()) ? "めあてを日本語と英語で入力してください。" :
+    hasWarmup && url && !safeUrl ? "教材リンクは http:// または https:// で入力してください。" :
     search && search.selected.length < 3 ? "ワードサーチには3〜10文字の英単語を3個以上入れてください。" :
     warmup === "クロスワード" && !cross ? "交差できる単語が足りません。3〜7文字の英単語を追加してください。" :
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
@@ -1036,6 +1109,10 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status") 
     status.textContent = copied ? success : "コピーする範囲を選択しました。端末のコピー操作を使ってください。";
   }
 }
+byId("lessonMode").addEventListener("input", () => {
+  if (byId("lessonMode").value !== "textbook") byId("warmupType").value = "none";
+  setUnits();
+});
 byId("grade").addEventListener("input", setUnits);
 byId("unit").addEventListener("input", setSections);
 byId("part").addEventListener("input", updateSections);

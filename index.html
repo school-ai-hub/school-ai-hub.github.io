@@ -4,57 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="授業と校務に使えるWebサイトの一覧。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f5f5f1">
   <title>School AI Hub｜授業・校務ポータル</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #172d49;
-      --muted: #4b6078;
-      --line: #c7d2df;
-      --hover: #f2f6fa;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #fff;
-      color: var(--ink);
-      font: 1rem/1.6 Arial, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-    }
-    .wrap {
-      width: min(100% - clamp(2.5rem, 10vw, 8rem), 52rem);
-      margin-inline: auto;
-    }
-    header { padding-block: clamp(3rem, 10vw, 8rem) clamp(2.25rem, 6vw, 4rem); }
-    h1 {
-      margin: 0;
-      font-family: Arial, "Helvetica Neue", sans-serif;
-      font-size: clamp(3rem, 9vw, 7rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.07em;
-      text-wrap: balance;
-    }
-    header p { margin: 1rem 0 0; color: var(--muted); }
-    main { padding-bottom: 3rem; }
-    h2 { margin: 0 0 .65rem; color: var(--muted); font-size: .875rem; font-weight: 650; }
-    ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    li { border-bottom: 1px solid var(--line); }
-    li a {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: .2rem 1rem;
-      padding: 1.15rem .35rem;
-      color: inherit;
-      text-decoration: none;
-    }
-    li a:hover, li a:focus-visible { background: var(--hover); }
-    a:focus-visible { outline: 2px solid #31577f; outline-offset: 2px; }
-    li h3 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.65rem); line-height: 1.3; letter-spacing: -.025em; }
-    li p { grid-column: 1; margin: 0; color: var(--muted); font-size: .9rem; }
-    .arrow { grid-area: 1 / 2 / span 2 / 3; padding-inline: .35rem; color: #31577f; font-size: 1.4rem; }
+:root { color-scheme:light; --ink:#161719; --paper:#f5f5f1; --accent:#283bd0; --lime:#ddfa58; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.65 "BIZ UDPGothic","Yu Gothic",Meiryo,system-ui,sans-serif; }
+.wrap { width:min(100% - 2rem,72rem); margin-inline:auto; }
+header { padding-block:clamp(2.7rem,8vw,6rem) clamp(1.6rem,5vw,3.5rem); }
+h1 { margin:0; font:800 clamp(3.75rem,12vw,10rem)/.85 "Barlow Condensed","Arial Narrow",Impact,system-ui,sans-serif; letter-spacing:-.035em; text-transform:uppercase; }
+h1 span { color:var(--accent); }
+header p { font-weight:700; margin:1rem 0 0; }
+main { border-top:1px solid var(--ink); padding-block:1rem 4rem; }
+h2 { font-size:1rem; margin:0 0 .8rem; }
+ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.8rem; }
+li a { height:100%; min-height:8.4rem; padding:1rem; border:1px solid var(--ink); background:#fff; color:inherit; text-decoration:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; gap:.4rem .65rem; }
+li a:hover { background:var(--lime); }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+li h3 { margin:0; font:750 clamp(1.8rem,4vw,2.4rem)/1 "Barlow Condensed","Arial Narrow",Impact,system-ui,sans-serif; color:var(--accent); }
+li p { grid-column:1; margin:.35rem 0 0; color:#4c4f57; font-size:.9rem; }
+.arrow { grid-column:2; grid-row:1; font-size:1.3rem; color:var(--accent); }
   </style>
   <script>
     // Preserve links teachers previously shared to sections of the AI portal.
@@ -72,7 +45,7 @@
 <body>
   <header>
     <div class="wrap">
-      <h1>School AI Hub</h1>
+      <h1 lang="en">School <span>AI Hub</span></h1>
       <p>授業・校務ポータル</p>
     </div>
   </header>
@@ -93,6 +66,11 @@
         <h3>Lesson Notes</h3>
         <p>Here We Go! に合わせた授業ノート作成</p>
         <span class="arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li><a href="./english-reference/">
+        <h3 lang="en">English Reference</h3>
+        <p>不規則動詞・文法・数字・英語圏の文化</p>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a></li>
       <li><a href="./english-arcade/">
         <h3>English Arcade</h3>

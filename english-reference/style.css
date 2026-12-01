@@ -1,4 +1,4 @@
-:root { color-scheme:light; --paper:#f5f5f1; --ink:#161719; --line:#25262a; --muted:#51545c; --accent:#283bd0; --lime:#ddfa58; --display:"Barlow Condensed","Arial Narrow",Impact,system-ui,sans-serif; }
+:root { color-scheme:light; --paper:#fff; --ink:#161719; --line:#25262a; --muted:#51545c; --accent:#283bd0; --lime:#ddfa58; --display:"Barlow Condensed","Arial Narrow",Impact,system-ui,sans-serif; }
 * { box-sizing:border-box; }
 body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.7 "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif; }
 a { color:var(--accent); text-underline-offset:.18em; }
@@ -41,3 +41,24 @@ details p { margin:0; padding:0 0 .65rem 1.15rem; color:var(--accent); }
 .foot { border-top:1px solid var(--line); padding-block:1rem 2.5rem; }
 @media(max-width:480px) { .hero h1 { font-size:clamp(2.85rem,15.5vw,5.3rem); } .site-bar .shell { gap:.25rem .8rem; } }
 @media print { body { background:white; } .site-bar,.foot { display:none; } .reading { width:100%; } }
+
+.practice-box { border:1px solid var(--line); padding:1rem; }
+.practice-box button, .practice-box select { font:inherit; padding:.35rem .7rem; }
+.practice-box button { cursor:pointer; background:#fff; color:var(--ink); border:1px solid var(--line); }
+.practice-box button:hover { background:var(--lime); }
+#random-number { font:800 clamp(2.2rem,8vw,4rem)/1 var(--display); color:var(--accent); margin:.5rem 0; }
+.halloween .reading header { border-bottom:3px solid #aa3e12; }
+.halloween .topic { color:#aa3e12; }
+.halloween .practice-box { background:#fff8ef; border-color:#aa3e12; }
+.puzzle-scroll { overflow:auto; padding:.3rem; }
+.word-grid { display:grid; grid-template-columns:repeat(10,1fr); width:min(100%,27rem); min-width:17rem; gap:.16rem; }
+.word-grid button { aspect-ratio:1; padding:0; font-size:clamp(.75rem,3vw,1rem); }
+.word-grid button[aria-pressed="true"], .word-grid button.found { background:#ffce80; }
+.cross-grid { width:min(100%,24rem); min-width:17rem; display:grid; grid-template-columns:repeat(9,1fr); gap:.14rem; }
+.cross-cell { position:relative; aspect-ratio:1; }
+.cross-cell input { width:100%; height:100%; border:1px solid #523725; background:#fff; color:#181818; font:700 1rem system-ui,sans-serif; text-align:center; text-transform:uppercase; padding:0; }
+.cross-cell small { position:absolute; left:2px; top:0; font-size:.5rem; pointer-events:none; }
+.cross-cell.correct input { background:#e5f8c4; }
+.cross-cell.incorrect input { background:#ffdad2; }
+.clue-list { padding-left:1.4rem; }
+.game-controls { display:flex; flex-wrap:wrap; gap:.5rem; }

@@ -127,21 +127,25 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 <label for="grade">学年</label>
 <select id="grade"><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option></select>
 <label for="unit">教科書の教材</label><select id="unit"></select>
-<label for="part">学習する箇所</label><select id="part"></select>
+<label for="part">学習する箇所</label><select id="part" class="lesson-section"></select>
+<div id="extraSections"></div>
+<button id="addSection" type="button">学習箇所を追加</button>
 <p id="materialStatus" aria-live="polite"></p>
 <p><a id="publisherMaterials" href="https://www.mitsumura-tosho.co.jp/kyokasho/c-eigo/material1nen">光村図書の教材別資料・音声</a></p>
 <label for="goal">めあて（日本語）</label><input id="goal" required>
 <label for="goalEnglish">Lesson Goal（英語）</label><input id="goalEnglish" required>
+<div id="wordFields"><label for="words">今日の語句</label><textarea id="words" rows="4"></textarea></div>
 <fieldset><legend>帯活動</legend>
 <label for="warmupType">活動を選ぶ</label>
-<select id="warmupType"><option>単語ビンゴ</option><option>英語の曲で空欄補充</option><option>ワードサーチ</option><option>クロスワード</option></select>
-<div id="wordFields"><label for="words">今日の語句</label><textarea id="words" rows="4"></textarea></div>
+<select id="warmupType"><option value="none">なし</option><option selected>単語ビンゴ</option><option>英語の曲で空欄補充</option><option>ワードサーチ</option><option>クロスワード</option></select>
+<div id="warmupSettings">
 <div id="songFields" hidden>
 <label for="song">曲を選ぶ</label>
 <select id="song"><option value="star">Twinkle, Twinkle, Little Star</option><option value="lamb">Mary Had a Little Lamb</option></select>
 </div>
 <label for="resource">帯活動の教材リンク（任意）</label><input id="resource" type="url" placeholder="https://…">
 <div id="warmupFields"></div><p id="songKey" hidden></p>
+</div>
 </fieldset>
 <div id="activityFields"></div>
 <fieldset>
@@ -221,18 +225,63 @@ const introduction = [["6–7","自己紹介から住んでいる国・好きな
 function selection() {
   const grade = Number(byId("grade").value);
   const unit = courseCatalog[grade - 1][Number(byId("unit").value)];
-  const section = Number(byId("part").value);
-  return {grade, unit, section};
+  const sections = sectionControls().filter(control => control.value !== "")
+    .map(control => Number(control.value)).sort((first, second) => first - second);
+  return {grade, unit, sections};
 }
 
 function currentTitle() {
-  const {grade, unit, section} = selection();
-  const name = unit.sections[section];
-  return ["Here We Go! " + grade, unit.title, name === unit.title ? "" : name].filter(Boolean).join(" · ");
+  const {grade, unit, sections} = selection();
+  const names = sections.map(section => unit.sections[section]).filter(name => name !== unit.title);
+  return ["Here We Go! " + grade, unit.title, names.join(" ＋ ")].filter(Boolean).join(" · ");
 }
 
 function currentMaterial() {
-  const {grade, unit, section} = selection();
+  const {grade, unit, sections} = selection();
+  const materials = sections.map(section => sectionMaterial(grade, unit, section));
+  if (materials.length === 1) return materials[0];
+
+  const lessons = materials.map(material => material.lesson);
+  const combined = key => [...new Set(lessons.map(lesson => lesson[key]).filter(Boolean))].join("\n");
+  const contextual = key => lessons.map((lesson, index) =>
+    "【" + unit.sections[sections[index]] + "】" + lesson[key]).join("\n");
+  const sheets = materials.map(material => material.sheet);
+  const words = new Map();
+  const questions = [];
+  let longQuestions = 0;
+  for (let index = 0; index < 10 && (words.size < 10 || questions.length < 10); index++) {
+    sheets.forEach((sheet, position) => {
+      const word = sheet.words[index];
+      if (word && words.size < 10) {
+        words.set(word.split(" | ")[0].toLowerCase(), word);
+      }
+      const question = sheet.questions[index];
+      if (!question || questions.length >= 10) return;
+      const {prompt, answer} = worksheetEntries(question, value => answersByQuestion.get(value))[0];
+      if (needsTwoLines(prompt) && longQuestions >= 2) return;
+      if (needsTwoLines(prompt)) longQuestions++;
+      const label = unit.sections[sections[position]].split(" · ")[0];
+      questions.push("【" + label + "】" + prompt + (answer ? " | " + answer : ""));
+    });
+  }
+  return {
+    draft: materials.some(material => material.draft),
+    lesson: {
+      pages: combined("pages").replaceAll("\n", "、"),
+      goal: combined("goal").replaceAll("\n", " ／ "),
+      goalEnglish: combined("goalEnglish").replaceAll("\n", " "),
+      words: splitWords(combined("words")).join(", "),
+      grammarBlocks: lessons.map(lesson => lesson.grammar).filter(Boolean),
+      textbook: contextual("textbook"),
+      practice: contextual("practice"),
+      review: questions.map(question => question.split(" | ")[0]).join("\n"),
+      summary: "学習した表現から一つ選んで、自分の英文を書こう。"
+    },
+    sheet: {words: [...words.values()], questions}
+  };
+}
+
+function sectionMaterial(grade, unit, section) {
   if (grade === 1 && unit.title.startsWith("Unit 1 ") && section >= 1 && section <= 3) {
     return {lesson: lessons[section - 1], sheet: homework[section - 1]};
   }
@@ -272,11 +321,58 @@ function currentMaterial() {
   };
 }
 
-function setSections() {
-  const {unit} = selection();
-  byId("part").replaceChildren(...unit.sections.map((name, index) => new Option(name, index)));
+function sectionControls() {
+  return [...document.querySelectorAll(".lesson-section")];
+}
+
+function refreshSectionControls() {
+  const controls = sectionControls();
+  const {unit, sections} = selection();
+  controls.forEach((control, index) => {
+    if (index) control.setAttribute("aria-label", "学習する箇所 " + (index + 1));
+    for (const option of control.options) {
+      option.disabled = option.value !== control.value && sections.includes(Number(option.value));
+    }
+  });
+  byId("addSection").disabled = sections.length >= unit.sections.length;
+}
+
+function updateSections() {
+  refreshSectionControls();
   applyPart();
   render();
+}
+
+function setSections() {
+  const {unit} = selection();
+  byId("extraSections").replaceChildren();
+  byId("part").replaceChildren(...unit.sections.map((name, index) => new Option(name, index)));
+  updateSections();
+}
+
+function addSection() {
+  const {unit, sections} = selection();
+  const next = unit.sections.findIndex((_, index) => index > sections.at(-1) && !sections.includes(index));
+  const available = next < 0 ? unit.sections.findIndex((_, index) => !sections.includes(index)) : next;
+  if (available < 0) return;
+  const row = document.createElement("div");
+  const control = document.createElement("select");
+  control.className = "lesson-section";
+  control.replaceChildren(...unit.sections.map((name, index) => new Option(name, index)));
+  control.value = String(available);
+  control.addEventListener("input", updateSections);
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "この箇所を削除";
+  remove.addEventListener("click", () => {
+    row.remove();
+    updateSections();
+    (byId("addSection").disabled ? byId("part") : byId("addSection")).focus();
+  });
+  row.append(control, remove);
+  byId("extraSections").append(row);
+  updateSections();
+  control.focus();
 }
 
 function setUnits() {
@@ -479,7 +575,8 @@ const songs = {
   }
 };
 function updateWarmup() {
-  byId("text-warmup").value = warmups[byId("warmupType").value];
+  const type = byId("warmupType").value;
+  if (type !== "none") byId("text-warmup").value = warmups[type];
 }
 function applyPart() {
   const {lesson, sheet, draft} = currentMaterial();
@@ -735,6 +832,8 @@ function showPreview(showSheet) {
 }
 function render() {
   const warmup = byId("warmupType").value;
+  const hasWarmup = warmup !== "none";
+  byId("warmupSettings").hidden = !hasWarmup;
   const isSong = warmup === "英語の曲で空欄補充";
   const isBingo = warmup === "単語ビンゴ";
   const song = songs[byId("song").value];
@@ -758,7 +857,8 @@ function render() {
   const flow = append(note, "ol", "");
   let total = 0;
   let valid = true;
-  for (const [id] of activities) {
+  const activeActivities = activities.filter(([id]) => hasWarmup || id !== "warmup");
+  for (const [id] of activeActivities) {
     const time = byId("time-" + id);
     valid = valid && time.validity.valid;
     total += Number(time.value);
@@ -774,12 +874,12 @@ function render() {
   const url = byId("resource").value.trim();
   const safeUrl = /^https?:\/\//i.test(url) && byId("resource").validity.valid;
   const reviewQuestions = byId("text-review").value.split(/\r?\n/).map(question => question.trim()).filter(Boolean);
-  for (const [id] of activities.slice(1, -1)) {
+  for (const [id] of activeActivities.slice(1, -1)) {
     append(note, "h3", activityTitle(id));
     const instructions = byId("text-" + id).value.trim();
     const shortBingo = id === "warmup" && isBingo && new Set(words.map(word => word.toLowerCase())).size < 24;
-    if (id === "textbook") {
-      const [keyTitle, first, second, pointTitle, ...points] = lesson.grammar.split("\n");
+    if (id === "textbook") for (const grammar of lesson.grammarBlocks ?? [lesson.grammar].filter(Boolean)) {
+      const [keyTitle, first, second, pointTitle, ...points] = grammar.split("\n");
       append(note, "h4", keyTitle);
       append(note, "p", [first, second].join("\n"));
       append(note, "h4", pointTitle);
@@ -938,7 +1038,8 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status") 
 }
 byId("grade").addEventListener("input", setUnits);
 byId("unit").addEventListener("input", setSections);
-byId("part").addEventListener("input", applyPart);
+byId("part").addEventListener("input", updateSections);
+byId("addSection").addEventListener("click", addSection);
 byId("warmupType").addEventListener("input", updateWarmup);
 document.querySelector("main").addEventListener("input", render);
 byId("rich").addEventListener("click", () => copyMaterial(true));

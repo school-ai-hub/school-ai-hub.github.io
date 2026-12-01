@@ -96,7 +96,23 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .sheetGrammarBox { margin-top: .12rem; min-height: 2.3rem; }
 .sheetLongBox { min-height: 3rem; }
 @media screen and (min-width: 520px) { .answerWords { columns: 2; } }
+#notePrint { position: fixed; top: 0; left: -10000px; width: 210mm; visibility: hidden; pointer-events: none; }
+.notePrintPage { box-sizing: border-box; width: 210mm; height: 297mm; padding: 12mm; overflow: hidden; }
+.notePrintContent { width: 100%; transform-origin: top left; color: #000; font: 10pt/1.3 Arial, "Yu Gothic", Meiryo, sans-serif; }
+.notePrintContent h2 { font-size: 15pt; margin: 0 0 2mm; }
+.notePrintContent h3 { font-size: 11pt; margin: 2.5mm 0 1mm; }
+.notePrintContent h4, .notePrintContent p, .notePrintContent ol { margin: 1mm 0; }
+.notePrintContent li { margin: 0; }
+.notePrintContent .noteField { margin: 1mm 0; }
+.notePrintContent .noteField td { min-width: 12mm; height: 6mm; }
+.notePrintContent table { max-width: 100%; }
+.notePrintContent p { white-space: pre-wrap; }
+.notePrintContent .noteField { width: 100%; table-layout: fixed; }
 @media print {
+  body[data-print="note"] main { display: none !important; }
+  body[data-print="note"] #notePrint { position: static; visibility: visible; }
+  .notePrintPage + .notePrintPage { break-before: page; }
+
   body { background: #fff; color: #000; font: 10pt/1.25 Arial, "Yu Gothic", Meiryo, sans-serif; }
   body > header, main > section:first-child, #preview-title, .previewTabs, #notePane, .sheetControls { display: none !important; }
   main { display: block; width: auto; padding: 0; margin: 0; }
@@ -177,8 +193,9 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   <button id="showSheet" type="button" aria-pressed="false" aria-controls="sheetPane">復習プリント</button>
 </div>
 <div id="notePane">
-<div class="actions"><button id="rich">書式付きでコピー</button><button id="plain">テキストでコピー</button></div>
+<div class="actions"><button id="rich">書式付きでコピー</button><button id="plain">テキストでコピー</button><button id="printNote" type="button">生徒用ノートを印刷（A4・2ページ）</button></div>
 <p id="status" class="status" role="status"></p>
+<p class="status notePrintHelp">印刷設定はA4・縦。1枚の裏表に印刷する場合は両面・長辺とじを選んでください。</p>
 <article id="note"></article>
 </div>
 <div id="sheetPane" hidden>
@@ -537,6 +554,315 @@ function currentMaterial() {
   };
 }
 
+
+const unitLessons = [
+  [
+    [
+      "自己紹介カードを書く",
+      "I am from Fukuoka.|私は福岡出身です。",
+      "I like science.|私は理科が好きです。",
+      "I can play tennis.|私はテニスができます。"
+    ],
+    [
+      "部活動への興味をたずねる",
+      "Are you a member of the art club?|あなたは美術部員ですか。",
+      "Do you play basketball?|あなたはバスケットボールをしますか。",
+      "Can you play the guitar?|あなたはギターを弾けますか。"
+    ],
+    [
+      "夏休みにしたいことを伝え合う",
+      "What do you do in summer?|夏には何をしますか。",
+      "I like swimming.|私は泳ぐことが好きです。",
+      "I want to visit my aunt.|私はおばを訪ねたいです。"
+    ],
+    [
+      "人物の特徴を紹介する",
+      "She is a soccer player.|彼女はサッカー選手です。",
+      "Who is that boy?|あの男の子はだれですか。",
+      "Is this your new friend?|こちらはあなたの新しい友達ですか。"
+    ],
+    [
+      "おすすめの場所をたずねて伝える",
+      "Look at this map.|この地図を見てください。",
+      "Where is the library?|図書館はどこですか。",
+      "When is the festival?|お祭りはいつですか。"
+    ],
+    [
+      "友達のすてきなところを紹介する",
+      "She plays the piano.|彼女はピアノを弾きます。",
+      "Does he like music?|彼は音楽が好きですか。",
+      "She does not play tennis.|彼女はテニスをしません。"
+    ],
+    [
+      "正月の出来事や気持ちをはがきに書く",
+      "I went to a shrine.|私は神社へ行きました。",
+      "Did you eat rice cakes?|あなたはおもちを食べましたか。",
+      "I didn’t eat rice cakes.|私はおもちを食べませんでした。",
+      "It was cold, but we were happy.|寒かったですが、私たちはうれしかったです。"
+    ],
+    [
+      "場面で起きていることを説明する",
+      "I am making sandwiches.|私はサンドイッチを作っています。",
+      "Are you cleaning the room?|あなたは部屋を掃除していますか。",
+      "I was talking on the phone.|私は電話で話しているところでした。"
+    ]
+  ],
+  [
+    [
+      "春休みの出来事と感想を日記に書く",
+      "I visited my uncle. It was fun.|私はおじを訪ねました。楽しかったです。",
+      "When I got home, I wrote in my diary.|家に帰ったとき、日記を書きました。",
+      "My friends looked tired.|友達は疲れているようでした。"
+    ],
+    [
+      "行事の企画について希望や意見を伝える",
+      "I like playing volleyball.|私はバレーボールをすることが好きです。",
+      "Mina wants to make a poster.|ミナはポスターを作りたいです。",
+      "I think that this plan is fun.|私はこの計画は楽しいと思います。"
+    ],
+    [
+      "夏休みの予定についてメールを返す",
+      "I am going to visit Nagasaki.|私は長崎を訪れる予定です。",
+      "It will be sunny tomorrow.|明日は晴れるでしょう。",
+      "If you have time, please come with us.|時間があれば、私たちと一緒に来てください。"
+    ],
+    [
+      "町の名物の魅力を説明する",
+      "There are two markets near the station.|駅の近くに市場が二つあります。",
+      "Show me your map.|あなたの地図を私に見せてください。",
+      "I want something to drink.|何か飲むものが欲しいです。"
+    ],
+    [
+      "防災に必要なものと理由を伝え合う",
+      "You must not use this elevator.|このエレベーターを使ってはいけません。",
+      "We have to bring some water.|私たちは水を持っていく必要があります。",
+      "It is important for us to check the map.|私たちが地図を確認することは大切です。"
+    ],
+    [
+      "人を支える仕事や活動を記事にまとめる",
+      "I came here to help my friend.|私は友達を手伝うためにここへ来ました。",
+      "I stayed home because I was sick.|具合が悪かったので家にいました。",
+      "I am happy to see you.|あなたに会えてうれしいです。"
+    ],
+    [
+      "案を比べて意見と理由を伝える",
+      "This poster is bigger than that one.|このポスターはあれより大きいです。",
+      "This design is more colorful than that one.|このデザインはあれより色鮮やかです。",
+      "This picture is as clear as that one.|この写真はあれと同じくらい鮮明です。"
+    ],
+    [
+      "相手の気持ちを受け止めて返事を書く",
+      "I want you to join us.|あなたに参加してほしいです。",
+      "This song makes me happy.|この曲は私を幸せな気持ちにします。",
+      "The letter was written by my friend.|その手紙は私の友達によって書かれました。"
+    ]
+  ],
+  [
+    [
+      "記事から読み取った事実と自分の考えを伝える",
+      "This park is visited by many people.|この公園は多くの人に訪れられています。",
+      "Let me show you a picture.|写真を見せましょう。",
+      "Our guide told us that the river was important.|ガイドはその川が大切だと私たちに話しました。"
+    ],
+    [
+      "旅行の計画について意見を伝え合う",
+      "We have finally reached the museum.|私たちはついに博物館に着きました。",
+      "Have you checked the schedule yet?|もう予定を確認しましたか。",
+      "Have you ever visited Kyoto?|京都を訪れたことがありますか。"
+    ],
+    [
+      "手記を読み、感想や考えをレポートに書く",
+      "How long have you lived here?|ここにどれくらい住んでいますか。",
+      "I have been reading this book since Monday.|月曜日からこの本を読み続けています。",
+      "Our teacher showed us how to find reliable sources.|先生は信頼できる情報源の探し方を教えてくれました。"
+    ],
+    [
+      "技術と言葉について自分の意見を書く",
+      "I use a dictionary app which reads words aloud.|私は単語を読み上げる辞書アプリを使います。",
+      "I know someone who speaks three languages.|私は三つの言語を話す人を知っています。",
+      "I want a tool that helps me practice speaking.|話す練習に役立つ道具が欲しいです。"
+    ],
+    [
+      "調べたことと将来の考えを順序立てて発表する",
+      "This is the photo which I took last year.|これは私が昨年撮った写真です。",
+      "The speech that you gave was helpful.|あなたがしたスピーチは参考になりました。",
+      "The book I read changed my ideas.|私が読んだ本は私の考えを変えました。"
+    ],
+    [
+      "おすすめの作品について詳しく伝え合う",
+      "I see two students playing the guitar.|ギターを弾いている二人の生徒が見えます。",
+      "These bags were designed by students. Look at the bags designed by Aya.|これらのバッグは生徒がデザインしました。アヤがデザインしたバッグを見てください。",
+      "Tell us why you like this song.|なぜこの曲が好きか私たちに教えてください。"
+    ],
+    [
+      "思いが伝わるスピーチをする",
+      "If I could fly, I would visit many countries.|もし飛べたら、多くの国を訪れるのに。",
+      "I wish I could speak more languages.|もっと多くの言語を話せたらいいのに。"
+    ],
+    [
+      "思い出や感謝を手紙で伝える",
+      "Thank you for helping me.|手伝ってくれてありがとう。",
+      "I will never forget our time together.|一緒に過ごした時間を忘れません。"
+    ]
+  ]
+];
+const languageFocus = [["be動詞 am","like と don’t like","can と can’t"],["Are you ～?","Do you ～?","Can you ～?"],["What do you ～?","like＋動詞のing形","want to＋動詞の原形"],["he・she と is","Who is ～?","Is this ～? と This isn’t ～."],["命令文","Where を使う疑問文","When を使う疑問文"],["三人称単数現在形","Does を使う疑問文","doesn’t を使う否定文"],["一般動詞の過去形","Did を使う疑問文","一般動詞の過去の否定文","be動詞の過去形 was / were"],["現在進行形","現在進行形の疑問文","過去進行形"],["一般動詞・be動詞の過去形","接続詞 when","look＋形容詞"],["動名詞","不定詞（名詞的用法）","I think (that) ～"],["be going to","will","接続詞 if"],["There is / are","動詞＋人＋物","名詞・代名詞を説明する不定詞"],["must / must not","have to / don’t have to","It is ～ (for 人) to …"],["目的を表す不定詞","接続詞 because","感情の理由を表す不定詞"],["比較級・最上級","more・most を使う比較","as ～ as"],["want＋人＋to …","make＋人＋形容詞","受け身（be動詞＋過去分詞）"],["受け身","let＋人＋動詞の原形","tell＋人＋that節"],["現在完了（完了）","現在完了の疑問文・否定文","現在完了（経験）"],["現在完了（継続）","現在完了進行形","疑問詞＋to＋動詞の原形"],["主格の関係代名詞 which","主格の関係代名詞 who","主格の関係代名詞 that"],["目的格の関係代名詞 which","目的格の関係代名詞 that","目的格の関係代名詞の省略"],["名詞を後ろから説明する現在分詞","名詞を後ろから説明する過去分詞","間接疑問文"],["仮定法過去（if）","I wish を使う仮定法"],["既習表現を使って感謝を伝える","既習表現を使って思い出を書く"]];
+const languageNotes = [["I の後ろでは am を使う。","否定は like の前に don’t を置く。","can と can’t の後ろは動詞の原形。"],["Are を you の前に置く。","一般動詞の疑問文は Do から始める。","Can の後ろに主語と動詞の原形を置く。"],["何をするか聞くときは What do you の後ろに動詞を置く。","like の後ろに動詞のing形を置くと、することの好みを表せる。","want to の後ろに動詞の原形を置く。"],["一人の人物を he または she で指すときは is を使う。","だれかをたずねるときは Who is ～? を使う。","疑問文では Is を先頭に置き、否定文では is の後ろに not を置く。"],["指示は動詞の原形から始める。","場所を聞くときは Where を文の先頭に置く。","時期を聞くときは When を文の先頭に置く。"],["he・she などが主語の肯定文では、動詞にふつう -s が付く。","Does で始め、動詞は原形に戻す。","doesn’t の後ろは動詞の原形。"],["規則動詞はふつう -ed。go のように形が変わる動詞もある。","Did の後ろは主語と動詞の原形。","didn’t の後ろは動詞の原形。","I・he・she・it などには was、you・we・they には were を使う。"],["am・is・are と動詞のing形で今していることを表す。","be動詞を主語の前に置く。","was・were と動詞のing形で過去の途中の動作を表す。"],["動作には動詞の過去形、状態には was・were などを使う。","when の後ろに主語と動詞を置き、いつのことか加える。","look の後ろの形容詞で、主語がどう見えるかを表す。"],["動詞のing形が「〜すること」を表す。","to＋動詞の原形が「〜すること」を表す。","I think の後ろに意見を表す文を続ける。"],["be going to の後ろに動詞の原形を置く。","will の後ろに動詞の原形を置く。","if の後ろに条件を表す文を続ける。"],["存在するものが単数なら is、複数なら are を使う。","動詞の後ろに「だれに」「何を」の順で置く。","to＋動詞の原形で、前の語が何のためのものか説明する。"],["must not は禁止を表す。","have to は必要、don’t have to は必要がないことを表す。","for＋人で、だれにとっての行動か示せる。"],["to＋動詞の原形で行動の目的を加える。","because の後ろに理由を表す文を続ける。","感情を表す形容詞の後ろに to＋動詞の原形を置ける。"],["比較級には than を添えられる。最上級にはふつう the を付ける。","colorful などでは more または most を形容詞の前に置く。","二つの as の間に形容詞などの原級を置く。"],["want と to の間に、行動してほしい人を置く。","make の後ろに「だれを」「どんな状態に」の順で置く。","be動詞＋過去分詞で「〜される」。動作主は by で示せる。"],["be動詞の時制を選び、過去分詞を続ける。","let の後ろに人を置き、次に動詞の原形を置く。","tell の後ろに相手を置き、伝えた内容を that節で続ける。"],["have・has＋過去分詞で、現在までに済んだことなどを表す。","疑問文は have・has を前に出し、否定文はその後ろに not を置く。","ever を加えると、これまでに経験があるかをたずねられる。"],["for は期間、since は始まった時点を示す。","have・has been＋動詞のing形で続いている動作を表す。","how・what などに to＋動詞の原形を続けられる。"],["which の後ろに動詞を置き、物を説明する。","who の後ろに動詞を置き、人を説明する。","that に続く情報を前の名詞の説明として読む。"],["which の後ろに主語と動詞を続け、前の名詞を説明する。","that の後ろに主語と動詞を続け、前の名詞を説明する。","関係代名詞が目的語になる場合は省略できる。"],["名詞の後ろに ing形から始まる説明を置く。","名詞の後ろに過去分詞から始まる説明を置く。","埋め込まれた疑問は疑問詞＋主語＋動詞の順。"],["if節には過去形など、結果を述べる部分には would などを使う。","I wish の後ろの過去形などで、今と異なる願いを表す。"],["Thank you for の後ろに、感謝することを置く。動作は ing形にできる。","一緒に過ごした場面を一つ選び、相手に伝えたい一言を加える。"]];
+const unitVocabulary = ["from=〜出身,science=理科,tennis=テニス","club=部活動,member=会員,guitar=ギター","summer=夏,swim=泳ぐ,visit=訪ねる","friend=友達,player=選手,who=だれ","map=地図,library=図書館,festival=祭り","piano=ピアノ,music=音楽,play=演奏する・する","shrine=神社,rice cake=もち,cousin=いとこ","room=部屋,clean=掃除する,sandwich=サンドイッチ","diary=日記,home=家,tired=疲れた","poster=ポスター,plan=計画,volleyball=バレーボール","summer=夏,visit=訪れる,tomorrow=明日","market=市場,station=駅,drink=飲む","water=水,elevator=エレベーター,check=確認する","help=助ける,sick=具合が悪い,because=〜なので","poster=ポスター,design=デザイン,clear=鮮明な","join=参加する,letter=手紙,write=書く","guide=案内人,river=川,picture=写真","museum=博物館,schedule=予定,ever=これまでに","since=〜以来,source=情報源,reliable=信頼できる","dictionary=辞書,language=言語,tool=道具","photo=写真,speech=スピーチ,helpful=参考になる","guitar=ギター,design=デザインする,song=曲","wish=願う,fly=飛ぶ,country=国","forget=忘れる,together=一緒に,memory=思い出"];
+const supplementaryLessons = [
+  {
+    "ICTを活用しよう": "音声教材を開き、聞き直し方を確認する|I can listen again.|もう一度聞けます。|audio=音声,again=もう一度",
+    "World Tour 1": "世界の中学生の学校生活を聞き、自分の学校と比べる|We have lunch at school.|私たちは学校で昼食を取ります。|lunch=昼食,school=学校",
+    "Let's Read 1": "英語のヒントをつなげてクイズの答えを考える|I have four legs.|私には足が4本あります。|clue=ヒント,leg=脚",
+    "Active Grammar 1": "am・are、一般動詞、can を使い分ける|Are you ready? I can help you.|準備はできていますか。私は手伝えます。|ready=準備ができた,help=助ける",
+    "You Can Do It! 1": "質問して友達の新しい一面を見つける|What sport do you like?|どんなスポーツが好きですか。|sport=スポーツ,friend=友達",
+    "Daily Life 1": "持ち主をたずね、落とし物を返す|Whose bag is this?|これはだれのかばんですか。|bag=かばん,whose=だれの",
+    "Active Grammar 2": "同じ名詞の繰り返しを代名詞で防ぐ|This is Aya. I know her.|こちらはアヤです。私は彼女を知っています。|she=彼女は,her=彼女を",
+    "Daily Life 2": "店で品物を注文し、値段をたずねる|Can I have two apples, please?|リンゴを2個ください。|apple=リンゴ,please=お願いします",
+    "Daily Life 3": "バスの時刻をたずねて確認する|What time is the next bus?|次のバスは何時ですか。|bus=バス,next=次の",
+    "Active Grammar 3": "人の特徴と日頃することを説明する|He is a student. He plays tennis.|彼は生徒です。彼はテニスをします。|student=生徒,play=する",
+    "Daily Life 4": "目的地への行き方をたずねて伝える|How can I get to the station?|駅へはどう行けばいいですか。|station=駅,turn=曲がる",
+    "Active Grammar 4": "知りたい情報に合う疑問詞を選ぶ|Where do you live?|どこに住んでいますか。|where=どこ,when=いつ",
+    "You Can Do It! 2": "ゲストに質問し、聞いた内容から紹介する|Our guest plays the guitar.|私たちのゲストはギターを弾きます。|guest=ゲスト,guitar=ギター",
+    "Active Grammar 5": "過去の出来事を動詞の過去形で伝える|I visited my aunt yesterday.|私は昨日おばを訪ねました。|visited=訪ねた,yesterday=昨日",
+    "Daily Life 5": "イベントの案内から日時と場所を見つける|The event starts at ten.|イベントは10時に始まります。|event=行事,start=始まる",
+    "World Tour 2": "世界の中学生の一日の流れを捉える|I get up at seven.|私は7時に起きます。|get up=起きる,breakfast=朝食",
+    "Active Grammar 6": "現在と過去で進行形を使い分ける|I was reading at eight.|私は8時に読書をしていました。|reading=読書をしている,now=今",
+    "Let's Read 2": "人物の行動をつなげ、物語のあらすじを捉える|The mouse helped the lion.|ネズミはライオンを助けました。|lion=ライオン,mouse=ネズミ",
+    "You Can Do It! 3": "学校の魅力を動画で紹介する台本を書く|This is our school library.|こちらは私たちの学校の図書館です。|library=図書館,school=学校",
+    "Let's Read More": "日本語学習について書かれたレポートの要点を読む|I practice Japanese after school.|私は放課後に日本語を練習します。|practice=練習する,lesson=授業",
+    "Story Retelling": "場面の順番を整理し、自分の言葉で語り直す|Then they worked together.|その後、彼らは協力しました。|then=その後,finally=最後に",
+    "Let’s Talk": "質問・答え・聞き返しを使い、会話を続ける|What about you?|あなたはどうですか。|question=質問,answer=答え",
+    "英語の学び方ガイド": "文字と音を結び付け、聞き比べる|Can you say it again?|もう一度言ってもらえますか。|sound=音,letter=文字",
+    "基本文のまとめ": "基本文を選び、語句を入れ替えて自分の文を作る|I can make a new sentence.|私は新しい文を作れます。|sentence=文,example=例",
+    "ワーク": "本文と語句を復習し、迷った問題を解き直す|I checked my answers.|私は自分の答えを確認しました。|check=確認する,answer=答え"
+  },
+  {
+    "ICTを活用しよう": "音声教材を開き、聞き直し方を確認する|I can listen again.|もう一度聞けます。|audio=音声,again=もう一度",
+    "Play Back the Story": "前の学年の物語を思い出し、出来事を順番に説明する|First, they met at school.|まず、彼らは学校で会いました。|first=最初に,next=次に",
+    "Daily Life 1": "電話で名乗り、用件を伝えて頼む|Hello, this is Mai. Can you call me later?|こんにちは、マイです。あとで電話してくれますか。|call=電話する,later=あとで",
+    "Daily Life 2": "ニュースから出来事と場所を聞き取る|The game was canceled yesterday.|試合は昨日中止されました。|news=ニュース,game=試合",
+    "Active Grammar 1": "動名詞と不定詞の名詞的用法で好みや希望を表す|I enjoy reading. I want to read this book.|私は読書を楽しみます。この本を読みたいです。|enjoy=楽しむ,read=読む",
+    "Daily Life 3": "アナウンスから時刻と必要な行動を聞き取る|The next train leaves at ten.|次の電車は10時に出ます。|train=電車,leave=出発する",
+    "Active Grammar 2": "be going to と will で予定や予想を話す|I am going to travel. It will be fun.|私は旅行する予定です。楽しいでしょう。|travel=旅行する,plan=予定",
+    "Let's Read 1": "物語の出来事と登場人物の気持ちを整理する|She looked at the cookies.|彼女はクッキーを見ました。|cookie=クッキー,feeling=気持ち",
+    "Daily Life 4": "レストランで丁寧に注文する|I’d like the soup, please.|スープをお願いします。|soup=スープ,menu=メニュー",
+    "You Can Do It! 1": "相手の希望に合う観光プランを提案する|You can visit the park in the morning.|朝は公園に行けます。|visit=訪れる,park=公園",
+    "World Tour 1": "世界で使われる英語の共通点と違いを知る|People use English in many places.|多くの場所で人々は英語を使います。|place=場所,language=言語",
+    "Active Grammar 3": "動詞の後ろの目的語を見つけて使う|My friend gave me a map.|友達は私に地図をくれました。|give=あげる,map=地図",
+    "Daily Life 5": "乗り換えの場所や方法をたずねる|Could you tell me how to get there?|そこへの行き方を教えてもらえますか。|transfer=乗り換える,station=駅",
+    "Daily Life 6": "体調を説明し、助言する|You should get some rest.|少し休んだほうがいいです。|rest=休み,headache=頭痛",
+    "Active Grammar 4": "助動詞を使って決まりや助言を伝える|You should bring water.|水を持ってくるとよいです。|bring=持ってくる,rule=決まり",
+    "Active Grammar 5": "to＋動詞の原形で名詞の説明や目的を表す|I need a book to read. I went there to study.|読む本が必要です。私は勉強するためにそこへ行きました。|need=必要とする,study=勉強する",
+    "Active Grammar 6": "接続詞で理由や条件を加える|I stayed home because it was raining.|雨が降っていたので家にいました。|because=〜なので,if=もし〜なら",
+    "Let's Read 2": "インタビューから人物の経験や思いを読み取る|He practices every day.|彼は毎日練習します。|interview=インタビュー,practice=練習する",
+    "You Can Do It! 2": "参加する人の立場を考えてイベントを提案する|Everyone can join this event.|だれでもこのイベントに参加できます。|everyone=だれでも,join=参加する",
+    "Daily Life 7": "オンラインツアーの案内から日時と参加方法を見つける|The online tour starts at three.|オンラインツアーは3時に始まります。|online=オンラインの,start=始まる",
+    "Active Grammar 7": "比較級・最上級・同等比較を使う|This bag is as light as that one.|このかばんはあれと同じくらい軽いです。|light=軽い,than=〜より",
+    "Active Grammar 8": "受け身の文で何が行われたかを説明する|This picture was taken in Kyoto.|この写真は京都で撮られました。|picture=写真,taken=撮られた",
+    "World Tour 3": "世界の名所の特徴を比べて紹介する|This building is famous for its design.|この建物は設計で有名です。|building=建物,design=設計",
+    "Let's Read 3": "絵文字についての説明文から要点を読み取る|I use emojis in my messages.|メッセージの中で絵文字を使います。|emoji=絵文字,message=メッセージ",
+    "You Can Do It! 3": "地域の魅力を紹介するかるた札を作る|You can see a beautiful river here.|ここではきれいな川が見られます。|river=川,beautiful=美しい",
+    "Let's Read More 1": "食品サンプルを紹介する記事の要点を読む|These samples look real.|これらのサンプルは本物のように見えます。|sample=見本,real=本物の",
+    "Let's Read More 2": "映像を紹介するブログから書き手の伝えたいことを読む|The film shows how people share their stories.|その映画は、人々が物語をどう伝え合うかを示します。|film=映画,share=共有する",
+    "Story Retelling": "場面の順番を整理し、自分の言葉で語り直す|Then they worked together.|その後、彼らは協力しました。|then=その後,finally=最後に",
+    "Let’s Talk": "質問・答え・聞き返しを使い、会話を続ける|What about you?|あなたはどうですか。|question=質問,answer=答え",
+    "音声のまとめ": "文字と音を結び付け、聞き比べる|Can you say it again?|もう一度言ってもらえますか。|sound=音,letter=文字",
+    "基本文のまとめ": "基本文を選び、語句を入れ替えて自分の文を作る|I can make a new sentence.|私は新しい文を作れます。|sentence=文,example=例",
+    "ワーク": "本文と語句を復習し、迷った問題を解き直す|I checked my answers.|私は自分の答えを確認しました。|check=確認する,answer=答え"
+  },
+  {
+    "ICTを活用しよう": "音声教材を開き、聞き直し方を確認する|I can listen again.|もう一度聞けます。|audio=音声,again=もう一度",
+    "Play Back the Story": "前の学年の物語を思い出し、出来事を順番に説明する|First, they met at school.|まず、彼らは学校で会いました。|first=最初に,next=次に",
+    "Daily Life 1": "会話で相手の希望を聞いて計画を立てる|Where would you like to go?|どこに行きたいですか。|plan=計画,decide=決める",
+    "Daily Life 2": "留守番電話から用件と取るべき行動を聞き取る|Please call me before six.|6時までに電話してください。|message=伝言,before=〜より前に",
+    "Active Grammar 1": "現在完了と現在完了進行形で過去から現在へのつながりを表す|I have known her for years. I have been waiting since noon.|彼女とは何年も知り合いです。正午からずっと待っています。|since=〜以来,wait=待つ",
+    "Let's Read 1": "伝記から人物の行動と功績を説明する|He helped many people.|彼は多くの人を助けました。|help=助ける,people=人々",
+    "You Can Do It! 1": "学校生活のテーマについて意見を整理する|I think we should work together.|協力したほうがよいと思います。|opinion=意見,together=一緒に",
+    "World Tour 1": "社会を変えようと行動する若者の考えを捉える|Young people can make a difference.|若者は変化を起こせます。|young=若い,change=変化",
+    "Let's Read 2": "ロボットについて説明文を読み、自分の考えを書く|Robots can help people at work.|ロボットは仕事で人を手伝えます。|robot=ロボット,work=仕事",
+    "Daily Life 3": "レシピから材料と手順を読み取る|Add two eggs and mix well.|卵を2個加え、よく混ぜます。|add=加える,mix=混ぜる",
+    "Daily Life 4": "講演の要点を聞き取り、感想を書く|I was interested in the speaker’s ideas.|私は講演者の考えに興味を持ちました。|speaker=話し手,idea=考え",
+    "Active Grammar 2": "名詞の後ろから詳しい説明を加える|The boy playing soccer is my brother.|サッカーをしている男の子は私の弟です。|playing=〜している,brother=兄・弟",
+    "You Can Do It! 2": "持続可能な社会に向けた提案を根拠とともに伝える|We can reduce waste at school.|学校でごみを減らすことができます。|reduce=減らす,waste=ごみ",
+    "World Tour 2": "人口の割合をもとに世界の多様性について考える|If our class were a village, what would it be like?|私たちのクラスが村なら、どんな村でしょうか。|village=村,population=人口",
+    "Let's Read 3": "スピーチの主張と根拠を読み、自分の意見を伝える|We can start with a small action.|私たちは小さな行動から始められます。|action=行動,speech=スピーチ",
+    "Active Grammar 3": "仮定法で現実とは異なる願いを表す|If I had more time, I would read more books.|もっと時間があれば、もっと本を読むのに。|wish=願う,would=〜するだろうに",
+    "You Can Do It! 3": "自分や大切な人に向け、未来への言葉を贈る|I hope you find something you love.|好きなことが見つかるといいですね。|hope=願う,future=未来",
+    "Let's Read More 1": "選挙についての記事の要点と事例を整理する|People vote for their representatives.|人々は代表者に投票します。|vote=投票する,election=選挙",
+    "Let's Read More 2": "平等を求めた人物について伝記の流れを捉える|She fought for equal rights.|彼女は平等な権利のために闘いました。|equal=平等な,right=権利",
+    "Let's Read More 3": "物語の抜粋を読み、出来事と人物の考えを整理する|Tom had an idea.|トムには考えがありました。|story=物語,idea=考え",
+    "Story Retelling": "場面の順番を整理し、自分の言葉で語り直す|Then they worked together.|その後、彼らは協力しました。|then=その後,finally=最後に",
+    "Extra Story": "後日談で人物がどう変わったかを読む|Five years later, they met again.|5年後、彼らは再会しました。|later=後で,again=再び",
+    "Let’s Talk": "質問・答え・聞き返しを使い、会話を続ける|What about you?|あなたはどうですか。|question=質問,answer=答え",
+    "音声のまとめ": "文字と音を結び付け、聞き比べる|Can you say it again?|もう一度言ってもらえますか。|sound=音,letter=文字",
+    "基本文のまとめ": "基本文を選び、語句を入れ替えて自分の文を作る|I can make a new sentence.|私は新しい文を作れます。|sentence=文,example=例",
+    "ワーク": "本文と語句を復習し、迷った問題を解き直す|I checked my answers.|私は自分の答えを確認しました。|check=確認する,answer=答え"
+  }
+];
+const soundsLessons = ["子音字と最初の音を聞き分ける|Cat starts with C.|cat はCで始まります。|cat=ネコ,dog=イヌ,fan=うちわ","母音字に注目して短い語を読む|Look at the middle letter.|真ん中の文字を見てください。|cat=ネコ,pen=ペン,sit=座る","同じ母音字でも音が違う語を比べる|Listen to cap and cape.|cap と cape を聞いてください。|cap=帽子,cape=マント,kit=用具一式,kite=たこ","二つの子音字で表す音を聞き比べる|Listen to the first sound in ship.|ship の最初の音を聞いてください。|ship=船,chair=いす,think=考える,whale=クジラ"];
+
+function publisherBasedMaterial(grade, unit, section) {
+  const sectionName = unit.sections[section];
+  const unitNumber = Number(/^Unit (\d+)/.exec(unit.title)?.[1]);
+  const part = /^Part (\d+)/.exec(sectionName);
+  let focus, example, meaning, vocabulary, task, followUp, explanation;
+  if (unitNumber) {
+    const [target, ...examples] = unitLessons[grade - 1][unitNumber - 1];
+    const number = (grade - 1) * 8 + unitNumber - 1;
+    vocabulary = unitVocabulary[number];
+    if (part) {
+      const i = Number(part[1]) - 1;
+      [example, meaning] = examples[i].split("|");
+      focus = languageFocus[number][i];
+      explanation = languageNotes[number][i];
+      task = "教科書の本文を読み、" + focus + "に注目しよう。使われている場面と、伝えていることをメモしよう。";
+      followUp = "例文を参考に、自分に関係のある語句に替えて文を作り、ペアで伝え合おう。";
+    } else if (sectionName === "扉") {
+      [example, meaning] = examples[0].split("|");
+      focus = "場面と登場人物をつかむ";
+      task = "扉の写真や題名から場面を予想しよう。教科書の音声を通して聞き、だれが何を話しているか確かめよう。";
+      followUp = "予想と聞き取れた情報を比べ、この単元でできるようになりたいことを一つ決めよう。";
+    } else {
+      [example, meaning] = examples.at(-1).split("|");
+      focus = target;
+      task = "単元のGoalの相手・目的・場面を確認しよう。伝えたいことと、そのために使う表現を選ぼう。";
+      followUp = target + "活動に取り組もう。相手の反応を聞き、伝わりにくかったところを一つ直そう。";
+    }
+  } else {
+    const data = unit.title === "Sounds and Letters" ? soundsLessons[section] : supplementaryLessons[grade - 1][unit.title];
+    [focus, example, meaning, vocabulary] = data.split("|");
+    task = "教科書の「" + sectionName + "」を開き、" + focus + "ことを意識して取り組もう。";
+    if (/^Daily Life/.test(unit.title)) followUp = "場面に合う表現を一つ選ぼう。必要な情報を聞き取ったり、役割を交代して伝え合ったりしよう。";
+    else if (/^You Can Do It/.test(unit.title)) followUp = "相手を決め、使う情報をメモしよう。原稿を作ってペアで伝え、相手の反応をもとに直そう。";
+    else if (/Read|Story|World Tour/.test(unit.title)) followUp = "大事だと思う情報を二つ抜き出し、選んだ理由をペアで説明しよう。";
+    else followUp = "今日のポイントを一つ選び、例を使って説明しよう。自分でも別の例を一つ試そう。";
+  }
+
+  const words = vocabulary.split(",").map(entry => entry.replace("=", " | "));
+  const shortWords = words.map(word => word.split(" | ")[0]);
+  const tokens = example.replace(/[.?!]$/, "").split(/\s+/);
+  const canReorder = tokens.length >= 3 && tokens.length <= 12 && !/[.?!]/.test(tokens.join(" "));
+  const questions = [
+    "「" + meaning + "」を英語で書こう。 | " + example,
+    canReorder ? "並べ替えよう。（" + [...tokens.slice(1), tokens[0]].join(" / ") + "） | " + example :
+      "例文の最初にある英語を見ずに書いてみよう。 | " + tokens.slice(0, 3).join(" "),
+    "「" + words[0].split(" | ")[1] + "」を表す英語を書こう。 | " + shortWords[0],
+    "「" + words[1].split(" | ")[1] + "」を表す英語を書こう。 | " + shortWords[1],
+    "今日の語句や表現から一つ選び、別の場面で使える英文を作ろう。 | 例 " + example
+  ];
+  return {
+    lesson: {
+      pages: "", goal: focus + "。", goalEnglish: part ? "Use today’s key expression in context." : "Find and use an expression from today’s lesson.",
+      words: shortWords.join(", "),
+      grammar: ["Key Expression｜今日の例文", example, meaning, "今日のポイント", explanation ? focus + "。 " + explanation : focus].join("\n"),
+      textbook: task, practice: followUp, review: questions.map(question => question.split(" | ")[0]).join("\n"),
+      summary: "今日のポイントを自分の言葉で説明し、別の例を一つ書こう。"
+    },
+    sheet: {words, questions}
+  };
+}
+
 function sectionMaterial(grade, unit, section) {
   if (grade === 1 && unit.title.startsWith("Unit 1 ") && section >= 1 && section <= 3) {
     return {lesson: lessons[section - 1], sheet: homework[section - 1]};
@@ -564,6 +890,8 @@ function sectionMaterial(grade, unit, section) {
       sheet: {words: entries.map(entry => entry.replace("｜", " | ")), questions}
     };
   }
+
+  if (grade > 0) return publisherBasedMaterial(grade, unit, section);
 
   return {
     draft: true,
@@ -911,6 +1239,10 @@ function applyPart() {
   byId("sheetFields").hidden = byId("showSheet").hidden = Boolean(preset);
   if (preset) showPreview(false);
   configureSchedule(preset);
+  if (!preset && !draft && mode === "textbook" && byId("warmupType").value === "単語ビンゴ" &&
+      splitWords(lesson.words).length < 24) {
+    byId("warmupType").value = "none";
+  }
   for (const [id, title] of activities) {
     const heading = byId("heading-" + id);
     if (heading) heading.textContent = preset && preset.plan[id] ? activityTitle(id).split("｜").at(-1) : title;
@@ -1140,6 +1472,50 @@ function renderWorksheet(lesson) {
   byId("sheetStatus").textContent = problemMessage;
   byId("answerStatus").textContent = answerMessage;
 }
+function printStudentNote() {
+  const printArea = append(document.body, "div", "");
+  printArea.id = "notePrint";
+  printArea.setAttribute("aria-hidden", "true");
+  const pages = [0, 1].map(() => {
+    const page = append(printArea, "section", "");
+    page.className = "notePrintPage";
+    const content = append(page, "div", "");
+    content.className = "notePrintContent";
+    return content;
+  });
+  const blocks = [];
+  for (const element of byId("note").children) {
+    if (!blocks.length || element.tagName === "H3") blocks.push([]);
+    blocks.at(-1).push(element.cloneNode(true));
+  }
+  const heading = document.createElement("h2");
+  heading.textContent = currentTitle() + "（続き）";
+  const availableHeight = pages[0].parentElement.clientHeight -
+    2 * parseFloat(getComputedStyle(pages[0].parentElement).paddingTop);
+  let bestSplit = blocks.length;
+  let bestHeight = Infinity;
+  for (let i = 1; i < blocks.length; i++) {
+    pages[0].replaceChildren(...blocks.slice(0, i).flat());
+    pages[1].replaceChildren(heading, ...blocks.slice(i).flat());
+    const height = Math.max(pages[0].scrollHeight, pages[1].scrollHeight);
+    if (height < bestHeight) {
+      bestHeight = height;
+      bestSplit = i;
+    }
+  }
+  pages[0].replaceChildren(...blocks.slice(0, bestSplit).flat());
+  pages[1].replaceChildren(heading, ...blocks.slice(bestSplit).flat());
+  if (bestSplit === blocks.length) addNoteFields(pages[1], ["Notes｜メモ"]);
+  const scale = Math.min(1, (availableHeight - 2) / Math.max(...pages.map(page => page.scrollHeight)));
+  pages.forEach(page => page.style.transform = "scale(" + scale + ")");
+  try {
+    printWorksheet("note");
+  } finally {
+    printArea.remove();
+    delete document.body.dataset.print;
+  }
+}
+
 function printWorksheet(kind) {
   document.body.dataset.print = kind;
   window.print();
@@ -1272,7 +1648,7 @@ function render() {
     warmup === "クロスワード" && !cross ? "交差できる単語が足りません。3〜7文字の英単語を追加してください。" :
     isBingo && words.length < 24 ? "ビンゴには異なる語句を24個以上入力してください（現在" + words.length + "個）。" :
     !valid ? "活動時間を確認してください。" : "";
-  byId("rich").disabled = byId("plain").disabled = Boolean(message);
+  byId("rich").disabled = byId("plain").disabled = byId("printNote").disabled = Boolean(message);
   byId("status").textContent = message;
   renderWorksheet(lesson);
 }
@@ -1398,6 +1774,7 @@ byId("useWords").addEventListener("click", () => {
   render();
   showPreview(true);
 });
+byId("printNote").addEventListener("click", printStudentNote);
 byId("printSheet").addEventListener("click", () => printWorksheet("problems"));
 byId("printAnswers").addEventListener("click", () => printWorksheet("answers"));
 window.addEventListener("afterprint", () => delete document.body.dataset.print);

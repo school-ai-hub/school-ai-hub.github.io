@@ -157,7 +157,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   <button id="showSheet" type="button" aria-pressed="false" aria-controls="sheetPane">復習プリント</button>
 </div>
 <div id="notePane">
-<div class="actions"><button id="rich">書式付きでコピー</button><button id="copyTable" type="button" hidden>表だけコピー</button><button id="plain">テキストでコピー</button></div>
+<div class="actions"><button id="rich">書式付きでコピー</button><button id="copyTable" type="button" hidden>表だけコピー</button><button id="copyBingoExcel" type="button" hidden>ビンゴをExcel用にコピー</button><button id="plain">テキストでコピー</button></div>
 <p id="status" class="status" role="status"></p>
 <article id="note"></article>
 </div>
@@ -377,7 +377,7 @@ for (const [id, title, minutes] of activities) {
   byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
 }
 const warmups = {
-  "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
+  "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。番号の横に語句を書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
   "英語の曲で空欄補充": "音声を聞いて、空欄①〜③に入る語句を下の解答欄に書こう。もう一度聞いて、自分の答えを確かめよう。",
   "ワードサーチ": "一覧の語をマスの中から探し、見つけた語をノートのペンやマーカーで囲もう。語は左から右か、上から下に並んでいるよ。",
   "クロスワード": "ヒントの文字を並べ替えて語を作ろう。番号のマスから、たて・よこの向きに1マス1文字ずつ書こう。"
@@ -437,13 +437,17 @@ function addNoteFields(parent, labels, short = false) {
 function addBingo(parent) {
   const table = append(parent, "table", "");
   table.setAttribute("aria-label", "ビンゴ 5×5");
+  table.className = "bingoGrid";
   table.style.cssText = "border-collapse:collapse;width:100%;table-layout:fixed";
   const body = append(table, "tbody", "");
+  let square = 1;
   for (let row = 0; row < 5; row++) {
     const tr = append(body, "tr", "");
     for (let column = 0; column < 5; column++) {
-      const cell = append(tr, "td", row === 2 && column === 2 ? "FREE" : "\u00a0");
-      cell.style.cssText = "border:1px solid #62768c;width:20%;height:40pt;padding:4pt;text-align:center;vertical-align:middle;overflow-wrap:anywhere";
+      const center = row === 2 && column === 2;
+      const cell = append(tr, "td", center ? "FREE" : String(square++).padStart(2, "0"));
+      cell.style.cssText = "border:1px solid #62768c;width:20%;height:40pt;padding:4pt;text-align:" +
+        (center ? "center;vertical-align:middle;font-weight:bold" : "left;vertical-align:top;color:#536579;font-size:9pt");
     }
   }
 }
@@ -737,6 +741,7 @@ function render() {
     !valid ? "活動時間を確認してください。" : "";
   byId("rich").disabled = byId("plain").disabled = Boolean(message);
   byId("copyTable").hidden = !note.querySelector("table:not(.noteField)");
+  byId("copyBingoExcel").hidden = !isBingo;
   byId("status").textContent = message;
   renderWorksheet(Number(byId("part").value), lesson);
 }
@@ -745,13 +750,17 @@ function clipboardTable(table) {
   table.setAttribute("cellspacing", "0");
   table.setAttribute("cellpadding", "4");
   const isNoteField = table.classList.contains("noteField");
-  table.setAttribute("width", table.classList.contains("noteFieldShort") ? "320" : "100%");
+  const isBingo = table.classList.contains("bingoGrid");
+  table.setAttribute("width", isBingo ? "480" : table.classList.contains("noteFieldShort") ? "320" : "100%");
+  if (isBingo) table.style.width = "480px";
   for (const row of table.rows) {
     for (const cell of row.cells) {
-      cell.setAttribute("width", (100 / row.cells.length) + "%");
-      cell.setAttribute("height", table.getAttribute("aria-label") === "ビンゴ 5×5" ? "53" : "31");
-      cell.setAttribute("align", isNoteField ? "left" : "center");
-      cell.setAttribute("valign", isNoteField ? "top" : "middle");
+      const startAligned = isNoteField || (isBingo && cell.textContent !== "FREE");
+      cell.setAttribute("width", isBingo ? "96" : (100 / row.cells.length) + "%");
+      cell.setAttribute("height", isBingo ? "53" : "31");
+      cell.setAttribute("align", startAligned ? "left" : "center");
+      cell.setAttribute("valign", startAligned ? "top" : "middle");
+      if (isBingo) cell.style.width = "96px";
       if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
       // Keep an editable, nonempty cell even when the receiving app trims whitespace.
       if (!cell.textContent.trim()) cell.innerHTML = "&nbsp;";
@@ -795,7 +804,8 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status", 
       p.append(line);
     });
   });
-  const html = "<html><body>" + markup.innerHTML + "</body></html>";
+  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><!--StartFragment-->' +
+    markup.innerHTML + "<!--EndFragment--></body></html>";
   const status = byId(statusId);
   const success = tableOnly ? "表をコピーしました。貼り付け先で元の書式を保持してください。" : "コピーしました。貼り付け先を開いてください。";
   try {
@@ -838,6 +848,21 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status", 
     status.textContent = copied ? success : "コピーする範囲を選択しました。端末のコピー操作を使ってください。";
   }
 }
+async function copyBingoForExcel() {
+  const table = byId("note").querySelector(".bingoGrid");
+  if (!table) return;
+  const cells = [...table.rows].map(row =>
+    [...row.cells].map(cell => cell.textContent).join("\t")
+  ).join("\r\n");
+  const status = byId("status");
+  try {
+    await navigator.clipboard.writeText(cells);
+    status.textContent = "ExcelのA1に貼り付け、A1:E5をコピーしてOneNoteに貼り付けてください。";
+  } catch {
+    status.textContent = "コピーできませんでした。ブラウザーのクリップボード設定を確認してください。";
+  }
+}
+byId("copyBingoExcel").addEventListener("click", copyBingoForExcel);
 byId("part").addEventListener("input", applyPart);
 byId("warmupType").addEventListener("input", updateWarmup);
 document.querySelector("main").addEventListener("input", render);

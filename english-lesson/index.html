@@ -50,7 +50,6 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 #note h3 { margin-top: 1rem; }
 #note table { width: 100%; table-layout: fixed; margin: .75rem 0; }
 #note td { overflow-wrap: anywhere; }
-#note .noteFieldLabel { margin: .6rem 0 .15rem; font-weight: 700; }
 #note .noteField { margin: 0 0 .65rem; border-collapse: collapse; }
 #note .noteField td { padding: .3rem .5rem; vertical-align: top; }
 #note .noteFieldShort { max-width: 20rem; }
@@ -423,15 +422,15 @@ function appendLink(parent, title, url) {
 }
 function addNoteFields(parent, labels, short = false) {
   for (const label of labels) {
-    const heading = append(parent, "p", label);
-    heading.className = "noteFieldLabel";
-    heading.style.margin = "8pt 0 2pt";
     const table = append(parent, "table", "");
     table.className = short ? "noteField noteFieldShort" : "noteField";
     table.setAttribute("aria-label", label);
     const row = append(append(table, "tbody", ""), "tr", "");
-    const cell = append(row, "td", "\u00a0");
-    cell.style.cssText = "border:1px solid #62768c;height:26pt;text-align:left;vertical-align:top;background-color:#edf2f7";
+    const heading = append(row, "th", label);
+    heading.scope = "row";
+    heading.style.cssText = "border:1px solid #62768c;width:34%;padding:4pt;text-align:left;vertical-align:middle;font-weight:bold;overflow-wrap:anywhere";
+    const response = append(row, "td", "\u00a0");
+    response.style.cssText = "border:1px solid #62768c;width:66%;height:26pt;text-align:left;vertical-align:top;background-color:#edf2f7";
   }
 }
 function addBingo(parent) {
@@ -662,7 +661,7 @@ function render() {
   note.replaceChildren();
   append(note, "h2", "Here We Go! 1 · Unit 1 · Part " + (Number(byId("part").value) + 1));
   append(note, "p", "教科書 pp. " + lesson.pages);
-  append(note, "p", "OneNoteでは、薄い青の枠をクリックして答えを入力しよう。").className = "noteFieldHelp";
+  append(note, "p", "OneNoteでは、項目名の右にある空欄をクリックして入力しよう。").className = "noteFieldHelp";
   addNoteFields(note, ["Date｜日付", "Day｜曜日", "Name｜名前"], true);
   append(note, "p", "Write the date and the day in English.｜日付と曜日を英語で書こう。\n例  Date: November 30  /  Day: Monday");
   append(note, "h3", "Today’s Plan｜今日の流れ");
@@ -756,12 +755,13 @@ function clipboardTable(table) {
   for (const row of table.rows) {
     for (const cell of row.cells) {
       const startAligned = isNoteField || (isBingo && cell.textContent !== "FREE");
-      cell.setAttribute("width", isBingo ? "96" : (100 / row.cells.length) + "%");
+      const width = isNoteField ? cell.style.width : isBingo ? "96" : (100 / row.cells.length) + "%";
+      cell.setAttribute("width", width);
       cell.setAttribute("height", isBingo ? "53" : "31");
       cell.setAttribute("align", startAligned ? "left" : "center");
       cell.setAttribute("valign", startAligned ? "top" : "middle");
       if (isBingo) cell.style.width = "96px";
-      if (isNoteField) cell.setAttribute("bgcolor", "#edf2f7");
+      if (isNoteField && cell.tagName === "TD") cell.setAttribute("bgcolor", "#edf2f7");
       else if (cell.style.backgroundColor) cell.setAttribute("bgcolor", "#dce4ec");
       // Keep an editable, nonempty cell even when the receiving app trims whitespace.
       if (!cell.textContent.trim()) cell.innerHTML = "&nbsp;";
@@ -775,8 +775,7 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status", 
   const plain = elements.map(element => {
     if (element.tagName === "OL") return [...element.children].map((li, i) => (i + 1) + ". " + [...li.childNodes].map(node => node.nodeType === 1 ? "\n" + node.textContent : node.textContent).join("")).join("\n");
     if (element.classList.contains("noteFieldHelp")) return "各見出しの下に入力しよう。";
-    if (element.classList.contains("noteField")) return "";
-    if (element.classList.contains("noteFieldLabel")) return element.textContent + "　";
+    if (element.classList.contains("noteField")) return element.getAttribute("aria-label") + "　";
     if (element.tagName === "TABLE") return [...element.rows].map(row => [...row.cells].map(cell => cell.textContent.trim() || "＿＿＿＿").join(" ｜ ")).join("\n");
     const link = element.querySelector("a");
     return link ? link.textContent + " " + link.href : element.textContent;

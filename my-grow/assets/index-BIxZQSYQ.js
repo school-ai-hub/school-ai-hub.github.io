@@ -42,8 +42,8 @@ Error generating stack: `+a.message+`
     const storedUnits = JSON.parse(localStorage.getItem(Qn) || "[]");
     const units = Array.isArray(storedUnits) ? storedUnits.filter(si) : [];
     const sameContent = (first, second) => {
-      const {id: firstId, ...firstContent} = first;
-      const {id: secondId, ...secondContent} = second;
+      const {id: firstId, updated: firstUpdated, ...firstContent} = first;
+      const {id: secondId, updated: secondUpdated, ...secondContent} = second;
       return JSON.stringify(firstContent) === JSON.stringify(secondContent);
     };
     const addUnit = unit => {

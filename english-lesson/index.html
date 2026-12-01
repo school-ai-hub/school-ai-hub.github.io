@@ -377,7 +377,7 @@ for (const [id, title, minutes] of activities) {
   byId(id === "warmup" ? "warmupFields" : "activityFields").append(field);
 }
 const warmups = {
-  "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。番号の横に語句を書こう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
+  "単語ビンゴ": "上の一覧から24個選び、同じ語句を使わずに好きなマスに書こう。各マスの「ここに入力」を単語や語句に置き換えよう。真ん中のFREEは最初から印がついたマスだよ。先生が読んだ語句に印をつけ、縦・横・斜めに5マスそろえばビンゴ！",
   "英語の曲で空欄補充": "音声を聞いて、空欄①〜③に入る語句を下の解答欄に書こう。もう一度聞いて、自分の答えを確かめよう。",
   "ワードサーチ": "一覧の語をマスの中から探し、見つけた語をノートのペンやマーカーで囲もう。語は左から右か、上から下に並んでいるよ。",
   "クロスワード": "ヒントの文字を並べ替えて語を作ろう。番号のマスから、たて・よこの向きに1マス1文字ずつ書こう。"
@@ -445,9 +445,15 @@ function addBingo(parent) {
     const tr = append(body, "tr", "");
     for (let column = 0; column < 5; column++) {
       const center = row === 2 && column === 2;
-      const cell = append(tr, "td", center ? "FREE" : String(square++).padStart(2, "0"));
+      const cell = append(tr, "td", center ? "FREE" : "");
       cell.style.cssText = "border:1px solid #62768c;width:20%;height:40pt;padding:4pt;text-align:" +
-        (center ? "center;vertical-align:middle;font-weight:bold" : "left;vertical-align:top;color:#536579;font-size:9pt");
+        (center ? "center;vertical-align:middle;font-weight:bold;background-color:#edf2f7" : "left;vertical-align:top");
+      if (!center) {
+        const number = append(cell, "p", String(square++).padStart(2, "0") + " ");
+        number.style.cssText = "margin:0;color:#536579;font-size:9pt";
+        const hint = append(cell, "p", "ここに入力");
+        hint.style.cssText = "margin:3pt 0 0;color:#3d526a;font-size:10pt;background-color:#edf2f7";
+      }
     }
   }
 }

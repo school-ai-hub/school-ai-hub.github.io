@@ -237,3 +237,12 @@ input[type="number"] {
 }
 
 #question:has(#reveal[hidden]) .whiteboard-instruction { display: none; }
+
+/* Give the quiz grid a fixed viewport budget while keeping shorter screens scrollable. */
+:is(:fullscreen, .presentation) .wrap:has(.quiz-layout) {
+  height: 100dvh;
+  overflow: auto;
+}
+:is(:fullscreen, .presentation) #quiz .table-wrap { min-height: 17rem; }
+:is(:fullscreen, .presentation) #quiz > .controls { margin-block: .35rem; }
+:is(:fullscreen, .presentation) #quiz > p { margin-bottom: .35rem; }

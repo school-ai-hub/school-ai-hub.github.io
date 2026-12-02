@@ -28,33 +28,30 @@ document.addEventListener("keydown", event => {
   }
 });
 const byId = id => document.getElementById(id);
-function randomIndex(length) { return Math.floor(Math.random() * length); }
-function readList(id) {
-  return [...new Set(byId(id).value.split(/\r?\n/).map(value => value.trim()).filter(Boolean))];
-}
+const size = byId("presenter-size");
+const result = byId("presenter-result");
 const drawn = new Set();
-function presenterCount() {
-  const remaining = readList("presenter-list").filter(name => !drawn.has(name));
-  byId("presenter-count").textContent = "残り " + remaining.length + " 人";
-  return remaining;
+function updateCount() {
+  const valid = size.validity.valid;
+  const remaining = valid ? size.valueAsNumber - drawn.size : 0;
+  byId("presenter-count").textContent = valid ? "残り " + remaining + " 人" : "";
+  byId("presenter-draw").disabled = valid && remaining === 0;
 }
-byId("presenter-list").addEventListener("input", presenterCount);
-byId("presenter-draw").addEventListener("click", () => {
-  const remaining = presenterCount();
-  if (!remaining.length) {
-    byId("presenter-result").textContent = readList("presenter-list").length
-      ? "全員の順番が終わりました。"
-      : "名前や出席番号を入力してください。";
-    return;
-  }
-  const name = remaining[randomIndex(remaining.length)];
-  drawn.add(name);
-  byId("presenter-result").textContent = name;
-  presenterCount();
-});
-byId("presenter-reset").addEventListener("click", () => {
+function resetDraw() {
   drawn.clear();
-  byId("presenter-result").textContent = "—";
-  presenterCount();
+  result.textContent = "—";
+  updateCount();
+}
+size.addEventListener("input", resetDraw);
+byId("presenter-reset").addEventListener("click", resetDraw);
+byId("presenter-draw").addEventListener("click", () => {
+  if (!size.reportValidity()) return;
+  const available = Array.from({length: size.valueAsNumber}, (_, i) => i + 1)
+    .filter(number => !drawn.has(number));
+  if (!available.length) return;
+  const number = available[Math.floor(Math.random() * available.length)];
+  drawn.add(number);
+  result.textContent = number + "番";
+  updateCount();
 });
-presenterCount();
+updateCount();

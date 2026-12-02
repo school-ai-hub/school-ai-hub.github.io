@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="英語の授業で使えるクイズボード、すごろく、ルーレット。">
 <title>発表者ルーレット｜English Classroom Tools</title>
-<link rel="stylesheet" href="./style.css?v=2">
-<script defer src="./presenters.js"></script>
+<link rel="stylesheet" href="./style.css?v=3">
+<script defer src="./presenters.js?v=3"></script>
 </head>
-<body><div class="wrap"><div class="tool-page"><div class="toolbar"><a class="back" href="./">← ツール一覧</a><button type="button" id="fullscreen" aria-pressed="false">全画面</button></div><h1>発表者ルーレット</h1><main><section id="presenters"><h2>発表者ルーレット</h2><p>名前や出席番号を1行ずつ入力。1周するまで同じ人は当たらないよ。入力はページを閉じると消える。</p>
-<label for="presenter-list">発表者リスト</label><textarea id="presenter-list" rows="5" placeholder="1&#10;2&#10;3"></textarea>
-<div class="controls"><button id="presenter-draw" type="button">発表者を引く</button><button id="presenter-reset" type="button">全員を戻す</button></div><p class="result" id="presenter-result" role="status">—</p><p id="presenter-count" role="status"></p></section></main></div></div></body></html>
+<body><div class="wrap"><div class="tool-page"><div class="toolbar"><a class="back" href="./">← ツール一覧</a><button type="button" id="fullscreen" aria-pressed="false">全画面</button></div><h1>発表者ルーレット</h1><main><section id="presenters"><h2>発表者ルーレット</h2><p>人数を入力すると、1番からその人数までの番号を重複なしで引けます。</p><label for="presenter-size">生徒の人数</label> <input type="number" id="presenter-size" min="1" max="999" step="1" inputmode="numeric" required>
+<div class="controls"><button id="presenter-draw" type="button">発表者を引く</button><button id="presenter-reset" type="button">全員を戻す</button></div><p class="result" id="presenter-result" role="status" aria-label="抽選結果">—</p><p id="presenter-count" role="status"></p></section></main></div></div></body></html>

@@ -36,6 +36,7 @@ const prompts = [
   "好きな教科をたずねる", "好きな歌手や曲を紹介する", "次の日曜日の予定を言う",
   "班の人に英語で質問する", "ゴール",
 ];
+const illustrations = ["🏁", "🎨", "😊", "🍎", "⭐", "🕒", "🎂", "📅", "📚", "🎵", "☀️", "💬", "🏆"];
 const positions = teams.map(() => 0);
 function renderBoard() {
   byId("board-grid").replaceChildren(...prompts.map((prompt, pos) => {
@@ -43,11 +44,19 @@ function renderBoard() {
     const number = document.createElement("span");
     number.className = "square";
     number.textContent = pos === 0 ? "START" : pos === prompts.length - 1 ? "GOAL" : pos;
-    item.append(number, prompt);
+    const icon = document.createElement("span");
+    icon.className = "board-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = illustrations[pos];
+    const instruction = document.createElement("span");
+    instruction.className = "board-prompt";
+    instruction.textContent = prompt;
+    item.append(number, icon, instruction);
     positions.forEach((place, team) => {
       if (place !== pos) return;
       const marker = document.createElement("span");
       marker.className = "piece";
+      marker.dataset.team = team + 1;
       marker.textContent = teams[team];
       item.append(marker);
     });

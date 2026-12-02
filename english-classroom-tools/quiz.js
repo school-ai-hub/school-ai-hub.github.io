@@ -446,10 +446,25 @@ let deadline = 0;
 let remaining = 0;
 let clock = null;
 
+function selectedTeams() {
+  return Array.from(team.querySelectorAll("input:checked"), input => Number(input.value));
+}
+function updateScoringButton() {
+  byId("quiz-correct").disabled = !selectedTeams().length;
+}
+team.addEventListener("change", updateScoringButton);
 function showScores() {
-  const selection = Math.min(Number(team.value), scores.length - 1);
-  team.replaceChildren(...scores.map((_, index) => new Option(index + 1 + "班", index)));
-  team.value = String(selection);
+  const checked = new Set(selectedTeams());
+  team.replaceChildren(...scores.map((_, index) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = index;
+    input.checked = checked.has(index);
+    label.append(input, (index + 1) + "班");
+    return label;
+  }));
+  updateScoringButton();
   byId("scores").replaceChildren(...scores.map((score, index) => {
     const entry = document.createElement("div");
     const label = document.createElement("dt");
@@ -549,6 +564,8 @@ function openQuestion(category, level, key, point) {
   }
   const [prompt, answer] = questions[Number(grade.value)][category][level];
   active = {key, point};
+  team.querySelectorAll("input").forEach(input => { input.checked = false; });
+  updateScoringButton();
   byId("quiz-status").textContent = "";
   byId("question-title").textContent = names[category] + " / " + point + "点";
   byId("question-text").textContent = prompt;
@@ -564,13 +581,16 @@ byId("reveal").addEventListener("click", () => {
   byId("quiz-answer").hidden = byId("grade-quiz").hidden = false;
   byId("reveal").hidden = true;
   showClock();
-  team.focus();
+  team.querySelector('input')?.focus();
 });
 function finish(correct) {
   if (!active) return;
-  const index = Number(team.value);
-  if (correct) scores[index] += active.point;
-  byId("quiz-status").textContent = correct ? index + 1 + "班に " + active.point + "点。" : "得点なし。";
+  const selected = correct ? selectedTeams() : [];
+  if (correct && !selected.length) return;
+  selected.forEach(index => { scores[index] += active.point; });
+  byId("quiz-status").textContent = selected.length
+    ? selected.map(index => (index + 1) + "班").join("・") + "に " + active.point + "点ずつ。"
+    : "得点なし。";
   used.add(active.key);
   active = null;
   byId("question").hidden = true;

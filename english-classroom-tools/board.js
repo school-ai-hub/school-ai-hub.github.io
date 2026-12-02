@@ -34,13 +34,35 @@ const prompts = [
   "スタート", "好きな色を言う", "今日の気分を言う", "好きな食べ物をたずねる",
   "できることを一つ言う", "今の時刻を言う", "誕生月を言う", "昨日したことを言う",
   "好きな教科をたずねる", "好きな歌手や曲を紹介する", "次の日曜日の予定を言う",
-  "班の人に英語で質問する", "ゴール",
+  "班の人に英語で質問する",
+  "好きな動物を言う",
+  "朝ごはんに食べたものを言う",
+  "好きなスポーツをたずねる",
+  "家にあるものを一つ言う",
+  "英語で天気を伝える",
+  "放課後にすることを言う",
+  "好きな季節と理由を言う",
+  "行ってみたい場所を言う",
+  "友達に好きな果物をたずねる",
+  "今ほしいものを言う",
+  "週末にしたことを言う",
+  "英語で道をたずねる",
+  "自分の町のおすすめを紹介する",
+  "将来してみたいことを言う",
+  "友達を遊びに誘う",
+  "今日の授業の感想を言う",
+  "英語で友達をほめる",
+  "ゴール",
 ];
-const illustrations = ["🏁", "🎨", "😊", "🍎", "⭐", "🕒", "🎂", "📅", "📚", "🎵", "☀️", "💬", "🏆"];
+const illustrations = ["🏁", "🎨", "😊", "🍎", "⭐", "🕒", "🎂", "📅", "📚", "🎵", "☀️", "💬", "🐱", "🍞", "⚽", "🏠", "🌦️", "🎒", "🍁", "🗺️", "🍇", "🎁", "🚲", "🧭", "🏙️", "🚀", "🤝", "✏️", "👏", "🏆"];
 const positions = teams.map(() => 0);
 function renderBoard() {
   byId("board-grid").replaceChildren(...prompts.map((prompt, pos) => {
     const item = document.createElement("li");
+    const row = Math.floor(pos / 6);
+    const offset = pos % 6;
+    item.style.setProperty("--board-row", row + 1);
+    item.style.setProperty("--board-column", row % 2 === 0 ? offset + 1 : 6 - offset);
     const number = document.createElement("span");
     number.className = "square";
     number.textContent = pos === 0 ? "START" : pos === prompts.length - 1 ? "GOAL" : pos;

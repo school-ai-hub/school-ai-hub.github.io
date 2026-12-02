@@ -28,8 +28,21 @@ document.addEventListener("keydown", event => {
   }
 });
 const byId = id => document.getElementById(id);
-const teams = ["1班", "2班", "3班", "4班"];
-teams.forEach((name, i) => byId("board-team").add(new Option(name, i)));
+const playerSelect = byId("board-team");
+const sizeInput = byId("board-size");
+const playerLabel = index => (index + 1) + "番";
+let positions = [];
+function registerPlayers() {
+  positions = Array(sizeInput.valueAsNumber).fill(0);
+  playerSelect.replaceChildren(...positions.map((_, index) => new Option(playerLabel(index), index)));
+  renderBoard();
+}
+byId("board-players").addEventListener("submit", event => {
+  event.preventDefault();
+  registerPlayers();
+  byId("board-status").textContent = positions.length + "人でスタート！";
+});
+playerSelect.addEventListener("change", renderBoard);
 const prompts = [
   "スタート", "好きな色を言う", "今日の気分を言う", "好きな食べ物をたずねる",
   "できることを一つ言う", "今の時刻を言う", "誕生月を言う", "昨日したことを言う",
@@ -55,7 +68,6 @@ const prompts = [
   "ゴール",
 ];
 const illustrations = ["🏁", "🎨", "😊", "🍎", "⭐", "🕒", "🎂", "📅", "📚", "🎵", "☀️", "💬", "🐱", "🍞", "⚽", "🏠", "🌦️", "🎒", "🍁", "🗺️", "🍇", "🎁", "🚲", "🧭", "🏙️", "🚀", "🤝", "✏️", "👏", "🏆"];
-const positions = teams.map(() => 0);
 function renderBoard() {
   byId("board-grid").replaceChildren(...prompts.map((prompt, pos) => {
     const item = document.createElement("li");
@@ -74,14 +86,24 @@ function renderBoard() {
     instruction.className = "board-prompt";
     instruction.textContent = prompt;
     item.append(number, icon, instruction);
-    positions.forEach((place, team) => {
-      if (place !== pos) return;
+    const players = positions.flatMap((place, index) => place === pos ? [index] : []);
+    const selected = Number(playerSelect.value);
+    const visible = players.length > 4
+      ? [...players.filter(index => index === selected), ...players.filter(index => index !== selected)].slice(0, 3)
+      : players;
+    visible.forEach(index => {
       const marker = document.createElement("span");
       marker.className = "piece";
-      marker.dataset.team = team + 1;
-      marker.textContent = teams[team];
+      marker.dataset.team = index % 4 + 1;
+      marker.textContent = playerLabel(index);
       item.append(marker);
     });
+    if (players.length > visible.length) {
+      const others = document.createElement("span");
+      others.className = "piece";
+      others.textContent = "ほか" + (players.length - visible.length) + "人";
+      item.append(others);
+    }
     return item;
   }));
 }
@@ -90,20 +112,19 @@ byId("roll").addEventListener("click", () => {
   const team = Number(byId("board-team").value);
   const goal = prompts.length - 1;
   if (positions[team] === goal) {
-    byId("board-status").textContent = teams[team] + "はゴール済みです。";
+    byId("board-status").textContent = playerLabel(team) + "はゴール済みです。";
     return;
   }
   const roll = 1 + randomIndex(6);
   positions[team] = Math.min(goal, positions[team] + roll);
   const place = positions[team];
-  byId("board-status").textContent = teams[team] + "・出た目 " + roll + "　" +
+  byId("board-status").textContent = playerLabel(team) + "・出た目 " + roll + "　" +
     (place === goal ? "ゴール！" : place + "マス目。「" + prompts[place] + "」");
   renderBoard();
 });
 byId("board-reset").addEventListener("click", () => {
   positions.fill(0);
-  byId("board-status").textContent = "全班をスタートに戻しました。";
+  byId("board-status").textContent = "全員をスタートに戻しました。";
   renderBoard();
 });
-renderBoard();
-
+registerPlayers();

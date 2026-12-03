@@ -3,6 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson Notes</title>
+<link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
+<link rel="icon" href="./favicon-32.png?v=20261203" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="./favicon.ico?v=20261203">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261203" sizes="180x180">
 <meta name="theme-color" content="#ffffff">
 <style>
 .activityTable { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
@@ -1784,11 +1788,7 @@ async function copyMaterial(formatted, contentId = "note", statusId = "status") 
       p.append(line);
     });
   });
-  const html = '<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
-<link rel="icon" href="./favicon-32.png?v=20261203" type="image/png" sizes="32x32">
-<link rel="shortcut icon" href="./favicon.ico?v=20261203">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261203" sizes="180x180">
-</head><body><!--StartFragment-->' +
+  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><!--StartFragment-->' +
     markup.innerHTML + "<!--EndFragment--></body></html>";
   const status = byId(statusId);
   const success = "コピーしました。貼り付け先を開いてください。";

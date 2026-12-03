@@ -28,7 +28,7 @@ document.addEventListener("keydown", event => {
   }
 });
 const byId = id => document.getElementById(id);
-const names = ["Words","Grammar","Speaking","Numbers & Dates","Word Order","Writing"];
+const names = ["Words","Grammar","Speaking","Numbers & Dates","Word Order","Writing","Kanji Challenge"];
 const questions = [
   [
     [
@@ -433,10 +433,40 @@ const questions = [
     ]
   ]
 ];
+const kanjiQuestions = [
+  [
+    ["仏蘭西","フランス","国名"],
+    ["海月","クラゲ","海の生き物"],
+    ["蒲公英","タンポポ","植物"],
+    ["瑞西","スイス","国名"],
+    ["百日紅","サルスベリ","樹木"]
+  ],
+  [
+    ["伊太利","イタリア","国名"],
+    ["海豚","イルカ","海の哺乳類"],
+    ["紫陽花","アジサイ","植物"],
+    ["西班牙","スペイン","国名"],
+    ["樹懶","ナマケモノ","動物"]
+  ],
+  [
+    ["海豹","アザラシ","海の哺乳類"],
+    ["山茶花","サザンカ","樹木"],
+    ["葡萄牙","ポルトガル","国名"],
+    ["躑躅","ツツジ","植物"],
+    ["膃肭臍","オットセイ","海の哺乳類"]
+  ]
+];
+questions.forEach((categories, gradeIndex) => {
+  categories.push(kanjiQuestions[gradeIndex].map(([word, answer, hint]) => [
+    "How do you read 「" + word + "」?", answer, hint
+  ]));
+});
 const values = [10, 20, 30, 40, 50];
 const scores = [0, 0, 0, 0];
 const team = byId("quiz-team");
 const grade = byId("quiz-grade");
+const levelFilter = byId("quiz-level");
+const hintText = byId("question-hint");
 const limit = byId("time-limit");
 const timerToggle = byId("timer-toggle");
 const timerReset = byId("timer-reset");
@@ -542,6 +572,7 @@ function renderBoard() {
   const body = board.tBodies[0];
   body.replaceChildren();
   values.forEach((point, level) => {
+    if (levelFilter.value !== "all" && Number(levelFilter.value) !== level) return;
     const questionRow = body.insertRow();
     names.forEach((name, category) => {
       const key = category + "-" + level;
@@ -562,12 +593,13 @@ function openQuestion(category, level, key, point) {
     byId("quiz-status").textContent = "Finish this question first.";
     return;
   }
-  const [prompt, answer] = questions[Number(grade.value)][category][level];
+  const [prompt, answer, hint] = questions[Number(grade.value)][category][level];
   active = {key, point};
+  levelFilter.disabled = true;
   team.querySelectorAll("input").forEach(input => { input.checked = false; });
   updateScoringButton();
   byId("quiz-status").textContent = "";
-  byId("question-title").textContent = names[category] + " / " + point + " points";
+  byId("question-title").textContent = names[category] + " / Level " + (level + 1) + " / " + point + " points";
   const questionText = byId("question-text");
   questionText.replaceChildren(...prompt.split(/(「[^」]+」)/u).map(part => {
     if (!part.startsWith("「")) return document.createTextNode(part);
@@ -576,6 +608,9 @@ function openQuestion(category, level, key, point) {
     sourceText.textContent = part;
     return sourceText;
   }));
+  hintText.textContent = hint ? "ヒント： " + hint : "";
+  hintText.hidden = !hint;
+  byId("quiz-answer").lang = hint ? "ja" : "en";
   byId("quiz-answer").textContent = answer;
   byId("quiz-answer").hidden = byId("grade-quiz").hidden = true;
   byId("reveal").hidden = false;
@@ -600,6 +635,7 @@ function finish(correct) {
     : "No points.";
   used.add(active.key);
   active = null;
+  levelFilter.disabled = false;
   byId("question").hidden = true;
   renderBoard();
   showScores();
@@ -610,6 +646,7 @@ byId("quiz-correct").addEventListener("click", () => finish(true));
 byId("quiz-pass").addEventListener("click", () => finish(false));
 function resetGame() {
   active = null;
+  levelFilter.disabled = false;
   used.clear();
   scores.fill(0);
   byId("question").hidden = true;
@@ -618,6 +655,7 @@ function resetGame() {
   showScores();
   resetClock();
 }
+levelFilter.addEventListener("change", renderBoard);
 let previousGrade = grade.value;
 grade.addEventListener("change", () => {
   if ((active || used.size) && !window.confirm("Changing the grade resets the quiz and scores. Continue?")) {

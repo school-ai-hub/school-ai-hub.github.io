@@ -1,12 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Play a quiz, roll the dice, pick a talk topic, or choose a presenter.">
-<title>Presenter Picker｜English Classroom Tools</title>
-<link rel="stylesheet" href="./style.css?v=3">
-<script defer src="./presenters.js?v=20261203-en"></script>
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pick a student number at random for a classroom presentation."><title>Presenter Picker｜English Classroom Tools</title>
+<link rel="stylesheet" href="./style.css?v=3"><link rel="stylesheet" href="./theme.css?v=20261203"><script defer src="./presenters.js?v=20261203-en"></script></head>
 <body><div class="wrap"><div class="tool-page"><div class="toolbar"><a class="back" href="./">← All Tools</a><button type="button" id="fullscreen" aria-pressed="false">Full Screen</button></div><h1>Presenter Picker</h1><main><section id="presenters"><h2>Presenter Picker</h2><p>Enter the number of students. Each number is picked only once.</p><label for="presenter-size">Number of students</label> <input type="number" id="presenter-size" min="1" max="999" step="1" inputmode="numeric" required>
 <div class="controls"><button id="presenter-draw" type="button">Pick a Presenter</button><button id="presenter-reset" type="button">Reset Numbers</button></div><p class="result" id="presenter-result" role="status" aria-label="Picked number">—</p><p id="presenter-count" role="status"></p></section></main></div></div></body></html>

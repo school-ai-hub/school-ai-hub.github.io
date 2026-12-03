@@ -2,7 +2,7 @@ const screenToggle = document.querySelector("#fullscreen");
 const screenRoot = document.documentElement;
 function syncScreen() {
   const active = Boolean(document.fullscreenElement) || screenRoot.classList.contains("presentation");
-  screenToggle.textContent = active ? "全画面を終了" : "全画面";
+  screenToggle.textContent = active ? "Exit Full Screen" : "Full Screen";
   screenToggle.setAttribute("aria-pressed", String(active));
 }
 screenToggle.addEventListener("click", async () => {
@@ -34,7 +34,7 @@ const drawn = new Set();
 function updateCount() {
   const valid = size.validity.valid;
   const remaining = valid ? size.valueAsNumber - drawn.size : 0;
-  byId("presenter-count").textContent = valid ? "残り " + remaining + " 人" : "";
+  byId("presenter-count").textContent = valid ? remaining + " left" : "";
   byId("presenter-draw").disabled = valid && remaining === 0;
 }
 function resetDraw() {
@@ -51,7 +51,7 @@ byId("presenter-draw").addEventListener("click", () => {
   if (!available.length) return;
   const number = available[Math.floor(Math.random() * available.length)];
   drawn.add(number);
-  result.textContent = number + "番";
+  result.textContent = String(number);
   updateCount();
 });
 updateCount();

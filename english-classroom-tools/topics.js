@@ -2,7 +2,7 @@ const screenToggle = document.querySelector("#fullscreen");
 const screenRoot = document.documentElement;
 function syncScreen() {
   const active = Boolean(document.fullscreenElement) || screenRoot.classList.contains("presentation");
-  screenToggle.textContent = active ? "全画面を終了" : "全画面";
+  screenToggle.textContent = active ? "Exit Full Screen" : "Full Screen";
   screenToggle.setAttribute("aria-pressed", String(active));
 }
 screenToggle.addEventListener("click", async () => {
@@ -37,7 +37,6 @@ byId("topic-draw").addEventListener("click", () => {
   const list = readList("topic-list");
   const candidates = list.length > 1 ? list.filter(topic => topic !== lastTopic) : list;
   lastTopic = candidates[randomIndex(candidates.length)] ?? "";
-  byId("topic-result").textContent = lastTopic || "お題を1つ以上入力してください。";
-  byId("topic-result").lang = lastTopic ? "" : "ja";
+  byId("topic-result").textContent = lastTopic || "Add at least one question.";
 });
 

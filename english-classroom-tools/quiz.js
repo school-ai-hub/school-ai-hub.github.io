@@ -2,7 +2,7 @@ const screenToggle = document.querySelector("#fullscreen");
 const screenRoot = document.documentElement;
 function syncScreen() {
   const active = Boolean(document.fullscreenElement) || screenRoot.classList.contains("presentation");
-  screenToggle.textContent = active ? "全画面を終了" : "全画面";
+  screenToggle.textContent = active ? "Exit Full Screen" : "Full Screen";
   screenToggle.setAttribute("aria-pressed", String(active));
 }
 screenToggle.addEventListener("click", async () => {
@@ -28,138 +28,138 @@ document.addEventListener("keydown", event => {
   }
 });
 const byId = id => document.getElementById(id);
-const names = ["語句","文法","会話","数字・日付","並べ替え","英作文"];
+const names = ["Words","Grammar","Speaking","Numbers & Dates","Word Order","Writing"];
 const questions = [
   [
     [
       [
-        "「木曜日」は英語で？",
+        "What is the English word for 「木曜日」?",
         "Thursday"
       ],
       [
-        "「借りる」は英語で？",
+        "What is the English word for 「借りる」?",
         "borrow"
       ],
       [
-        "「図書館」は英語で？",
+        "What is the English word for 「図書館」?",
         "library"
       ],
       [
-        "「朝食」は英語で？",
+        "What is the English word for 「朝食」?",
         "breakfast"
       ],
       [
-        "「たいてい」は英語で？",
+        "What is the English word for 「たいてい」?",
         "usually"
       ]
     ],
     [
       [
-        "She ( play ) tennis. を完成させよう。",
+        "Complete the sentence: She (play) tennis.",
         "She plays tennis."
       ],
       [
-        "He ( be ) my friend. を完成させよう。",
+        "Complete the sentence: He (be) my friend.",
         "He is my friend."
       ],
       [
-        "go の過去形は？",
+        "What is the past tense of “go”?",
         "went"
       ],
       [
-        "She likes cats. を疑問文に。",
+        "Make a question: She likes cats.",
         "Does she like cats?"
       ],
       [
-        "They ( play ) soccer now. を進行形に。",
+        "Use the -ing form: They (play) soccer now.",
         "They are playing soccer now."
       ]
     ],
     [
       [
-        "相手の名前を聞こう。",
+        "Ask your partner’s name.",
         "What’s your name?"
       ],
       [
-        "好きな色を聞こう。",
+        "Ask your partner what color they like best.",
         "What color do you like?"
       ],
       [
-        "もう一度言ってもらおう。",
+        "Ask your partner to say it again.",
         "Could you say that again?"
       ],
       [
-        "相手に泳げるか聞こう。",
+        "Ask your partner if they can swim.",
         "Can you swim?"
       ],
       [
-        "相手が昨日何をしたか聞こう。",
+        "Ask your partner what they did yesterday.",
         "What did you do yesterday?"
       ]
     ],
     [
       [
-        "26 を英語で。",
+        "Write 26 in English.",
         "twenty-six"
       ],
       [
-        "80 を英語で。",
+        "Write 80 in English.",
         "eighty"
       ],
       [
-        "7月4日を英語で読もう。",
+        "Say this date in English: July 4.",
         "July fourth"
       ],
       [
-        "3:45 を英語で言おう。",
+        "Say this time in English: 3:45.",
         "three forty-five"
       ],
       [
-        "「木曜日に」を英語で。",
+        "Write this in English: 「木曜日に」.",
         "on Thursday"
       ]
     ],
     [
       [
-        "( am / I / happy )",
+        "Put the words in order: am / I / happy",
         "I am happy."
       ],
       [
-        "( likes / he / music )",
+        "Put the words in order: likes / he / music",
         "He likes music."
       ],
       [
-        "( from / she / is / Japan )",
+        "Put the words in order: from / she / is / Japan",
         "She is from Japan."
       ],
       [
-        "( yesterday / go / did / you / where )",
+        "Put the words in order: yesterday / go / did / you / where",
         "Where did you go yesterday?"
       ],
       [
-        "( they / doing / are / what )",
+        "Put the words in order: they / doing / are / what",
         "What are they doing?"
       ]
     ],
     [
       [
-        "「私はサッカーが好きです。」",
+        "Write this in English: 「私はサッカーが好きです。」",
         "I like soccer."
       ],
       [
-        "「私は泳げません。」",
+        "Write this in English: 「私は泳げません。」",
         "I can’t swim."
       ],
       [
-        "「彼女は英語を話します。」",
+        "Write this in English: 「彼女は英語を話します。」",
         "She speaks English."
       ],
       [
-        "「昨日、私は公園に行きました。」",
+        "Write this in English: 「昨日、私は公園に行きました。」",
         "I went to the park yesterday."
       ],
       [
-        "「兄は今、テレビを見ています。」（兄は my brother とする）",
+        "Write this in English. Use “my brother”: 「兄は今、テレビを見ています。」",
         "My brother is watching TV now."
       ]
     ]
@@ -167,133 +167,133 @@ const questions = [
   [
     [
       [
-        "「到着する」は英語で？",
+        "What is the English word for 「到着する」?",
         "arrive"
       ],
       [
-        "「大切な」は英語で？",
+        "What is the English word for 「大切な」?",
         "important"
       ],
       [
-        "「招待する」は英語で？",
+        "What is the English word for 「招待する」?",
         "invite"
       ],
       [
-        "「理由」は英語で？",
+        "What is the English word for 「理由」?",
         "reason"
       ],
       [
-        "「経験」を表す名詞は？",
+        "Write the English noun for 「経験」.",
         "experience"
       ]
     ],
     [
       [
-        "I want ( visit ) Kyoto. を完成させよう。",
+        "Complete the sentence: I want (visit) Kyoto.",
         "I want to visit Kyoto."
       ],
       [
-        "big の比較級は？",
+        "What is the comparative form of “big”?",
         "bigger"
       ],
       [
-        "I enjoy ( play ) soccer. を完成させよう。",
+        "Complete the sentence: I enjoy (play) soccer.",
         "I enjoy playing soccer."
       ],
       [
-        "This picture ( take ) yesterday. を受け身に。",
+        "Use the passive form: This picture (take) yesterday.",
         "This picture was taken yesterday."
       ],
       [
-        "You have to go. を「行く必要がない」に変えよう。",
+        "Change “You have to go” to mean that going is not necessary.",
         "You don’t have to go."
       ]
     ],
     [
       [
-        "相手にゆっくり話してもらおう。",
+        "Ask your partner to speak more slowly.",
         "Could you speak more slowly?"
       ],
       [
-        "相手の週末の予定を聞こう。",
+        "Ask your partner about their weekend plans.",
         "What are you going to do this weekend?"
       ],
       [
-        "相手に手伝いを申し出よう。",
+        "Offer to help your partner.",
         "Can I help you?"
       ],
       [
-        "レストランで水を頼もう。",
+        "Ask for water at a restaurant.",
         "Could I have some water, please?"
       ],
       [
-        "具合の悪い友達に休むよう助言しよう。",
+        "Your friend feels sick. Suggest that they rest.",
         "You should get some rest."
       ]
     ],
     [
       [
-        "153 を英語で。",
+        "Write 153 in English.",
         "one hundred fifty-three"
       ],
       [
-        "1,200 を英語で。",
+        "Write 1,200 in English.",
         "one thousand two hundred"
       ],
       [
-        "6月21日を英語で読もう。",
+        "Say this date in English: June 21.",
         "June twenty-first"
       ],
       [
-        "12.5 を英語で読もう。",
+        "Say this number in English: 12.5.",
         "twelve point five"
       ],
       [
-        "8:15 を quarter を使って。",
+        "Say 8:15 using the word “quarter.”",
         "a quarter past eight"
       ]
     ],
     [
       [
-        "( I / read / to / want / it )",
+        "Put the words in order: I / read / to / want / it",
         "I want to read it."
       ],
       [
-        "( was / it / yesterday / sunny )",
+        "Put the words in order: was / it / yesterday / sunny",
         "It was sunny yesterday."
       ],
       [
-        "( three / there / books / are )",
+        "Put the words in order: three / there / books / are",
         "There are three books."
       ],
       [
-        "( than / is / this / that one / bigger )",
+        "Put the words in order: than / is / this / that one / bigger",
         "This is bigger than that one."
       ],
       [
-        "( was / written / by / this letter / Aya )",
+        "Put the words in order: was / written / by / this letter / Aya",
         "This letter was written by Aya."
       ]
     ],
     [
       [
-        "「私は明日、奈良を訪れる予定です。」",
+        "Write this in English: 「私は明日、奈良を訪れる予定です。」",
         "I’m going to visit Nara tomorrow."
       ],
       [
-        "「私は本を読むことを楽しみます。」",
+        "Write this in English: 「私は本を読むことを楽しみます。」",
         "I enjoy reading books."
       ],
       [
-        "「この犬はあの犬より大きいです。」",
+        "Write this in English: 「この犬はあの犬より大きいです。」",
         "This dog is bigger than that one."
       ],
       [
-        "「雨だったので、私は家にいました。」",
+        "Write this in English: 「雨だったので、私は家にいました。」",
         "I stayed home because it was raining."
       ],
       [
-        "「この本は多くの人に読まれています。」",
+        "Write this in English: 「この本は多くの人に読まれています。」",
         "This book is read by many people."
       ]
     ]
@@ -301,133 +301,133 @@ const questions = [
   [
     [
       [
-        "「環境」は英語で？",
+        "What is the English word for 「環境」?",
         "environment"
       ],
       [
-        "「文化」は英語で？",
+        "What is the English word for 「文化」?",
         "culture"
       ],
       [
-        "「減らす」は英語で？",
+        "What is the English word for 「減らす」?",
         "reduce"
       ],
       [
-        "「機会」は英語で？",
+        "What is the English word for 「機会」?",
         "opportunity"
       ],
       [
-        "「持続可能な」は英語で？",
+        "What is the English word for 「持続可能な」?",
         "sustainable"
       ]
     ],
     [
       [
-        "write の過去分詞は？",
+        "What is the past participle of “write”?",
         "written"
       ],
       [
-        "I have ( see ) it before. を完成させよう。",
+        "Complete the sentence: I have (see) it before.",
         "I have seen it before."
       ],
       [
-        "I know a girl (　) speaks French. に入る関係代名詞を一つ。",
+        "Fill in the blank: I know a girl ___ speaks French.",
         "who / that"
       ],
       [
-        "「昨日からずっと待っています」を現在完了進行形で。",
+        "Use “have been” + -ing: 「昨日からずっと待っています」.",
         "I have been waiting since yesterday."
       ],
       [
-        "If I ( be ) you, I would try again. を仮定法で。",
+        "Complete the sentence: If I (be) you, I would try again.",
         "If I were you, I would try again."
       ]
     ],
     [
       [
-        "相手に京都へ行った経験があるか聞こう。",
+        "Ask your partner if they have ever been to Kyoto.",
         "Have you ever been to Kyoto?"
       ],
       [
-        "ここに何年住んでいるか聞こう。",
+        "Ask your partner how long they have lived here.",
         "How long have you lived here?"
       ],
       [
-        "駅への行き方を丁寧に聞こう。",
+        "Ask politely how to get to the station.",
         "Could you tell me how to get to the station?"
       ],
       [
-        "相手にその考えの理由を聞こう。",
+        "Ask your partner why they think so.",
         "Could you tell me why you think so?"
       ],
       [
-        "相手の立場ならもう一度試す、と丁寧に助言しよう。",
+        "Give advice. Start with “If I were you” and suggest trying again.",
         "If I were you, I would try again."
       ]
     ],
     [
       [
-        "15% を英語で。",
+        "Say this in English: 15%.",
         "fifteen percent"
       ],
       [
-        "3.14 を英語で読もう。",
+        "Say this number in English: 3.14.",
         "three point one four"
       ],
       [
-        "1,500,000 を英語で。",
+        "Write 1,500,000 in English.",
         "one million five hundred thousand"
       ],
       [
-        "「半分」を英語で。",
+        "Say this fraction in English: ½.",
         "half / one half"
       ],
       [
-        "「3分の2」を英語で。",
+        "Say this fraction in English: ⅔.",
         "two thirds"
       ]
     ],
     [
       [
-        "( finished / I / have / my homework )",
+        "Put the words in order: finished / I / have / my homework",
         "I have finished my homework."
       ],
       [
-        "( do / know / she / where / you / lives )",
+        "Put the words in order: do / know / she / where / you / lives",
         "Do you know where she lives?"
       ],
       [
-        "( is / I / the book / this / bought )",
+        "Put the words in order: is / I / the book / this / bought",
         "This is the book I bought."
       ],
       [
-        "( running / is / the boy / my brother / there )",
+        "Put the words in order: running / is / the boy / my brother / there",
         "The boy running there is my brother."
       ],
       [
-        "( had / if / time / I / I / would / read more )",
+        "Put the words in order: had / if / time / I / I / would / read more",
         "If I had time, I would read more."
       ]
     ],
     [
       [
-        "「私は一度、京都に行ったことがあります。」",
+        "Write this in English: 「私は一度、京都に行ったことがあります。」",
         "I have been to Kyoto once."
       ],
       [
-        "「これは私が昨日撮った写真です。」",
+        "Write this in English: 「これは私が昨日撮った写真です。」",
         "This is the photo I took yesterday."
       ],
       [
-        "「私は来てくれた人たちに感謝しています。」",
+        "Write this in English: 「私は来てくれた人たちに感謝しています。」",
         "I’m grateful to the people who came."
       ],
       [
-        "「彼は何をすべきか知っています。」",
+        "Write this in English: 「彼は何をすべきか知っています。」",
         "He knows what to do."
       ],
       [
-        "「もっと時間があれば、あなたを手伝えるのに。」",
+        "Write this in English: 「もっと時間があれば、あなたを手伝えるのに。」",
         "If I had more time, I could help you."
       ]
     ]
@@ -461,7 +461,7 @@ function showScores() {
     input.type = "checkbox";
     input.value = index;
     input.checked = checked.has(index);
-    label.append(input, (index + 1) + "班");
+    label.append(input, "Team " + (index + 1));
     return label;
   }));
   updateScoringButton();
@@ -469,8 +469,8 @@ function showScores() {
     const entry = document.createElement("div");
     const label = document.createElement("dt");
     const value = document.createElement("dd");
-    label.textContent = index + 1 + "班";
-    value.textContent = score + "点";
+    label.textContent = "Team " + (index + 1);
+    value.textContent = String(score);
     entry.append(label, value);
     return entry;
   }));
@@ -482,7 +482,7 @@ byId("add-team").addEventListener("click", () => {
 });
 byId("remove-team").addEventListener("click", () => {
   if (scores.length <= 4) return;
-  if (scores.at(-1) && !window.confirm("最後の班の得点を削除しますか？")) return;
+  if (scores.at(-1) && !window.confirm("Remove the last team and its points?")) return;
   scores.pop();
   showScores();
 });
@@ -495,7 +495,7 @@ function showClock() {
   const seconds = Math.ceil(remaining / 1000);
   byId("timer").textContent = Number(limit.value) === 0 ? "—" :
     Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-  timerToggle.textContent = clock === null && remaining < Number(limit.value) * 1000 ? "再開" : "一時停止";
+  timerToggle.textContent = clock === null && remaining < Number(limit.value) * 1000 ? "Resume" : "Pause";
   timerToggle.disabled = !active || byId("reveal").hidden || remaining <= 0 || !Number(limit.value);
   timerReset.disabled = !active || byId("reveal").hidden || !Number(limit.value);
 }
@@ -503,7 +503,7 @@ function tick() {
   remaining = Math.max(0, deadline - performance.now());
   if (remaining === 0) {
     stopClock();
-    byId("timer-status").textContent = "時間です。";
+    byId("timer-status").textContent = "Time’s up!";
   }
   showClock();
 }
@@ -548,9 +548,9 @@ function renderBoard() {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.question = key;
-      button.textContent = used.has(key) ? "済" : point;
+      button.textContent = used.has(key) ? "Done" : point;
       button.disabled = used.has(key);
-      button.setAttribute("aria-label", name + " " + point + "点" + (button.disabled ? "・使用済み" : ""));
+      button.setAttribute("aria-label", name + ", " + point + " points" + (button.disabled ? ", already played" : ""));
       button.addEventListener("click", () => openQuestion(category, level, key, point));
       questionRow.insertCell().append(button);
     });
@@ -559,7 +559,7 @@ function renderBoard() {
 
 function openQuestion(category, level, key, point) {
   if (active) {
-    byId("quiz-status").textContent = "先に、いまの問題を終了してね。";
+    byId("quiz-status").textContent = "Finish this question first.";
     return;
   }
   const [prompt, answer] = questions[Number(grade.value)][category][level];
@@ -567,8 +567,15 @@ function openQuestion(category, level, key, point) {
   team.querySelectorAll("input").forEach(input => { input.checked = false; });
   updateScoringButton();
   byId("quiz-status").textContent = "";
-  byId("question-title").textContent = names[category] + " / " + point + "点";
-  byId("question-text").textContent = prompt;
+  byId("question-title").textContent = names[category] + " / " + point + " points";
+  const questionText = byId("question-text");
+  questionText.replaceChildren(...prompt.split(/(「[^」]+」)/u).map(part => {
+    if (!part.startsWith("「")) return document.createTextNode(part);
+    const sourceText = document.createElement("span");
+    sourceText.lang = "ja";
+    sourceText.textContent = part;
+    return sourceText;
+  }));
   byId("quiz-answer").textContent = answer;
   byId("quiz-answer").hidden = byId("grade-quiz").hidden = true;
   byId("reveal").hidden = false;
@@ -589,8 +596,8 @@ function finish(correct) {
   if (correct && !selected.length) return;
   selected.forEach(index => { scores[index] += active.point; });
   byId("quiz-status").textContent = selected.length
-    ? selected.map(index => (index + 1) + "班").join("・") + "に " + active.point + "点ずつ。"
-    : "得点なし。";
+    ? selected.map(index => "Team " + (index + 1)).join(", ") + ": +" + active.point + " points each."
+    : "No points.";
   used.add(active.key);
   active = null;
   byId("question").hidden = true;
@@ -613,7 +620,7 @@ function resetGame() {
 }
 let previousGrade = grade.value;
 grade.addEventListener("change", () => {
-  if ((active || used.size) && !window.confirm("学年を変えると問題と得点がリセットされます。変更しますか？")) {
+  if ((active || used.size) && !window.confirm("Changing the grade resets the quiz and scores. Continue?")) {
     grade.value = previousGrade;
     return;
   }
@@ -621,7 +628,7 @@ grade.addEventListener("change", () => {
   resetGame();
 });
 byId("quiz-reset").addEventListener("click", () => {
-  if ((active || used.size) && !window.confirm("問題と得点をリセットしますか？")) return;
+  if ((active || used.size) && !window.confirm("Reset the quiz and scores?")) return;
   resetGame();
 });
 resetGame();

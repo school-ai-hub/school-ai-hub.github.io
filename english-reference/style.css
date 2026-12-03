@@ -62,3 +62,16 @@ details p { margin:0; padding:0 0 .65rem 1.15rem; color:var(--accent); }
 .cross-cell.incorrect input { background:#ffdad2; }
 .clue-list { padding-left:1.4rem; }
 .game-controls { display:flex; flex-wrap:wrap; gap:.5rem; }
+
+.reference-heading { margin-block: 2rem .75rem; }
+.reference-list dt { border-top: 1px solid var(--line); font-weight: 750; padding-top: .7rem; }
+.reference-list dd { margin: .2rem 0 .75rem; }
+.reference-list dd p { margin: 0; }
+.review-questions { padding-inline-start: 1.6rem; }
+.review-questions h3 { font: inherit; font-weight: 750; margin: .3rem 0; }
+.review-progress { font-weight: 700; }
+.review-controls { display: flex; flex-wrap: wrap; gap: .65rem; }
+.review-controls button { background: #fff; color: var(--ink); border: 1px solid var(--line); font: inherit; min-height: 44px; padding: .35rem .75rem; cursor: pointer; }
+.review-controls button:disabled { opacity: .55; cursor: default; }
+.review-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.takeaway { border-inline-start: 4px solid var(--accent); padding-inline-start: .85rem; }

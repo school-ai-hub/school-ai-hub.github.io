@@ -75,3 +75,12 @@ details p { margin:0; padding:0 0 .65rem 1.15rem; color:var(--accent); }
 .review-controls button:disabled { opacity: .55; cursor: default; }
 .review-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .takeaway { border-inline-start: 4px solid var(--accent); padding-inline-start: .85rem; }
+
+.world-intro { color:var(--muted); max-width:47rem; margin:0 0 1rem; }
+.culture-label { display:inline-block; color:var(--accent); font-weight:750; }
+.culture-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:.8rem; }
+.culture-case { min-width:0; padding:1rem; border:1px solid #c1c4d1; border-block-start:3px solid var(--accent); overflow-wrap:anywhere; }
+.culture-case h3 { margin:0; font-size:1rem; }
+.culture-case p { margin:.55rem 0 0; }
+.culture-case .sources { font-size:.875rem; }
+@media print { .culture-case { break-inside:avoid; } .culture-grid { display:block; } .culture-case + .culture-case { margin-top:.5rem; } }

@@ -7,7 +7,7 @@ const P3_PEOPLE=[['Aya','アヤ'],['Yui','ユイ'],['Ren','レン'],['Sora','ソ
 // 64 sentence patterns × 8 subjects, with new destinations, objects or actions.
 const P3_OBJECTS=[['books','本','read','reads'],['letters','手紙','write','writes'],['pictures','絵','draw','draws'],['songs','歌','sing','sings'],['cakes','ケーキ','make','makes'],['vegetables','野菜','grow','grows'],['flowers','花','buy','buys'],['dogs','犬','help','helps']];
 const P3_PATTERNS=[
-(o,n)=>[`${n} ${o[3]} ${o[0]} every day.`,`毎日${o[1]}に関わる習慣を表す文`,'一般動詞',o[3],[o[2],o[2]+'ing'],'1人の名前が主語の現在の習慣には、動詞に s / es が付きます。'],
+(o,n)=>[`${n} ${o[3]} ${o[0]} every day.`,`毎日${o[1]}に関わる習慣を表す文`,'一般動詞',o[3],[o[2],o[2].replace(/e$/,'')+'ing'],'1人の名前が主語の現在の習慣には、動詞に s / es が付きます。'],
 (o,n)=>[`${n} can ${o[2]} ${o[0]}.`,`〜できることを表す文`,'助動詞',o[2],[o[3],'to '+o[2]],'can の後は動詞のもとの形です。'],
 (o,n)=>[`${n} does not ${o[2]} ${o[0]}.`,`〜しないことを表す文`,'否定文',o[2],[o[3],'to '+o[2]],'does not の後は動詞のもとの形です。'],
 (o,n)=>[`Does ${n} ${o[2]} ${o[0]}?`,`〜するか尋ねる文`,'疑問文',o[2],[o[3],'to '+o[2]],'Does を使う質問では、動詞の s を取ります。'],

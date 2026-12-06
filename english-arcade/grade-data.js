@@ -19,7 +19,7 @@ function questionGrades(game,q){
  if(game==='quest')return ({1:[4],2:[5,6],3:[6,7],4:[8,9]})[l]||[4];
  return [7];
 }
-const GAME_SKILL={fighter:'書く',blocks:'読む・書く',jump:'読む・書く',invaders:'読む・書く',maze:'聞く',quest:'話す'};
+const GAME_SKILL={fighter:'書く',blocks:'読む・書く',jump:'読む・書く',invaders:'読む・書く',maze:'聞く',quest:'会話の返答を選ぶ'};
 const GAME_METHOD={fighter:'英単語を入力する',blocks:'単語ブロックを並べる',jump:'英文の空欄を選ぶ',invaders:'文字を選んでつづりを完成する',maze:'音声の指示を聞いて移動する',quest:'会話の場面に合う返答を選ぶ'};
 for(const [game,questions] of Object.entries(BANK))for(const q of questions){
  q.grades=questionGrades(game,q);q.grade=q.grades[0];q.skill=GAME_SKILL[game]||'読む';q.problem=q.ja||q.prompt||q.en;q.answerMethod=GAME_METHOD[game]||'選んで答える';q.correctAnswer=q.answer||q.en;q.hint=q.hints?.[0]||'';q.shortExplanation=q.explain||'';

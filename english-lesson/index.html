@@ -779,7 +779,7 @@ const supplementaryLessons = [
     "ICTを活用しよう": "音声教材を開き、聞き直し方を確認する|I can listen again.|もう一度聞けます。|audio=音声,again=もう一度",
     "Play Back the Story": "前の学年の物語を思い出し、出来事を順番に説明する|First, they met at school.|まず、彼らは学校で会いました。|first=最初に,next=次に",
     "Daily Life 1": "会話で相手の希望を聞いて計画を立てる|Where would you like to go?|どこに行きたいですか。|plan=計画,decide=決める",
-    "Daily Life 2": "留守番電話から用件と取るべき行動を聞き取る|Please call me before six.|6時までに電話してください。|message=伝言,before=〜より前に",
+    "Daily Life 2": "留守番電話から用件と取るべき行動を聞き取る|Please call me before six.|6時より前に電話してください。|message=伝言,before=〜より前に",
     "Active Grammar 1": "現在完了と現在完了進行形で過去から現在へのつながりを表す|I have known her for years. I have been waiting since noon.|彼女とは何年も知り合いです。正午からずっと待っています。|since=〜以来,wait=待つ",
     "Let's Read 1": "伝記から人物の行動と功績を説明する|He helped many people.|彼は多くの人を助けました。|help=助ける,people=人々",
     "You Can Do It! 1": "学校生活のテーマについて意見を整理する|I think we should work together.|協力したほうがよいと思います。|opinion=意見,together=一緒に",
@@ -854,7 +854,7 @@ function publisherBasedMaterial(grade, unit, section) {
   const questions = [
     "「" + meaning + "」を英語で書こう。 | " + example,
     canReorder ? "並べ替えよう。（" + [...tokens.slice(1), tokens[0]].join(" / ") + "） | " + example :
-      "例文の最初にある英語を見ずに書いてみよう。 | " + tokens.slice(0, 3).join(" "),
+      "例文の最初の" + Math.min(3, tokens.length) + "語を見ずに書いてみよう。 | " + tokens.slice(0, 3).join(" "),
     "「" + words[0].split(" | ")[1] + "」を表す英語を書こう。 | " + shortWords[0],
     "「" + words[1].split(" | ")[1] + "」を表す英語を書こう。 | " + shortWords[1],
     "今日の語句や表現から一つ選び、別の場面で使える英文を作ろう。 | 例 " + example

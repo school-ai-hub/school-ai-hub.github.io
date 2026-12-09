@@ -7,21 +7,21 @@
 <title>Quiz Board｜English Classroom Tools</title>
 <link rel="stylesheet" href="./style.css?v=20261209b">
 <link rel="stylesheet" href="./theme.css?v=20261203">
-<link rel="stylesheet" href="./quiz.css?v=20261209b">
-<script defer src="./fullscreen.js?v=20261209b"></script><script defer src="./quiz.js?v=20261209b"></script>
+<link rel="stylesheet" href="./quiz.css?v=20261210a">
+<script defer src="./fullscreen.js?v=20261209b"></script><script defer src="./quiz.js?v=20261210a"></script>
 <link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
 <link rel="icon" href="./favicon-32.png?v=20261203" type="image/png" sizes="32x32">
 <link rel="shortcut icon" href="./favicon.ico?v=20261203">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261203" sizes="180x180">
 </head>
-<body><div class="wrap"><div class="tool-page quiz-layout"><div class="toolbar"><a class="back" href="./">← All Tools</a><button type="button" id="fullscreen" aria-pressed="false">Full Screen</button></div><h1>Quiz Board</h1><main><section id="quiz"><h2>Quiz Board</h2><p>Choose what your class has learned. Write each answer on your team’s whiteboard. For open questions, accept other correct answers that follow the instructions.</p>
+<body><div class="wrap"><div class="tool-page quiz-layout"><div class="toolbar"><a class="back" href="./">← All Tools</a><button type="button" id="fullscreen" aria-pressed="false">Full Screen</button></div><h1>Quiz Board</h1><main><section id="quiz"><h2>Quiz Board</h2><p>Choose a regular set or “Entrance Prep” for original high-school entrance practice. Write answers on your team’s whiteboard. For open questions, accept other answers that meet the instructions.</p>
 <details class="quiz-settings" open><summary>Quiz Settings</summary><div class="controls">
 <label>Grade <select id="quiz-grade"><option value="0">Grade 7</option><option value="1">Grade 8</option><option value="2">Grade 9</option></select></label>
-<label>Grammar Set <select id="quiz-set"></select></label>
+<label>Question Set <select id="quiz-set"></select></label>
 <button id="add-team" type="button">Add Team</button><button id="remove-team" type="button">Remove Team</button>
 <button id="quiz-reset" type="button">Reset Quiz</button></div>
 <p id="quiz-set-note" class="set-note" aria-live="polite"></p>
-<div class="controls"><label>Time limit <select id="time-limit"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option><option value="0">No Limit</option></select></label></div></details>
+<div class="controls"><label>Time limit <select id="time-limit"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option><option value="180">3 min</option><option value="0">No Limit</option></select></label></div></details>
 <dl class="scores" id="scores" aria-live="polite"></dl>
 <div class="table-wrap"><table id="quiz-board"><caption class="sr-only">Quiz questions by category and points</caption><thead></thead><tbody></tbody></table></div>
 <div id="question" class="panel" hidden><h3 id="question-title" tabindex="-1"></h3><div class="controls"><span id="timer" class="timer" role="timer" aria-label="Time left">0:30</span><button id="timer-toggle" type="button" disabled>Pause</button><button id="timer-reset" type="button" disabled>Restart Timer</button><span id="timer-status" role="status"></span></div><p id="question-text"></p><p id="question-hint" lang="ja" hidden></p><p class="whiteboard-instruction">Write your answer. Show your board when you hear “Go!”</p><button id="reveal" type="button">Show Answer</button><p id="quiz-answer" lang="en" aria-live="polite" hidden></p><div id="grade-quiz" hidden><fieldset><legend>Which teams got it right?</legend><div class="controls" id="quiz-team"></div></fieldset><div class="controls"><button id="quiz-correct" type="button" disabled>Give Points</button><button id="quiz-pass" type="button">No Points</button></div></div></div>

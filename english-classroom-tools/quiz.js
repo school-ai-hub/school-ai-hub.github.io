@@ -187,6 +187,766 @@ grammarSets.forEach((sets, gradeIndex) => sets.forEach(set => {
   ]));
 }));
 
+const scenes = [
+  [
+    "Music Club",
+    "club member",
+    "Mika",
+    "the music room",
+    "Tuesday",
+    "4:00",
+    "4:40",
+    "a notebook",
+    "Yuta",
+    "play the piano",
+    "play the drums",
+    "the room is small",
+    "I like music.",
+    "I can play the piano.",
+    "I like the music club because we play songs together.",
+    "I can play the piano, but I cannot play the drums.",
+    "Join us on Tuesday. We can play music together."
+  ],
+  [
+    "Library Tour",
+    "library helper",
+    "Aya",
+    "the school library",
+    "Wednesday",
+    "3:20",
+    "4:00",
+    "a pencil",
+    "Leo",
+    "read English books",
+    "borrow a dictionary",
+    "the library closes at four",
+    "I am a library helper.",
+    "Can you read English books?",
+    "I like this library because it has English books.",
+    "Do you like adventure stories? We have some here.",
+    "Come to the school library on Wednesday. Bring a pencil."
+  ],
+  [
+    "Art Show",
+    "guide",
+    "Hana",
+    "the art room",
+    "Thursday",
+    "3:30",
+    "4:15",
+    "an eraser",
+    "Dan",
+    "draw a bird",
+    "make a poster",
+    "the hall is in use",
+    "This is the art room.",
+    "Where is the art show?",
+    "This is my favorite picture. It is a picture of a bird.",
+    "Who is your favorite artist? I like Ms. Mori.",
+    "Come on Thursday. The art show starts at three thirty."
+  ],
+  [
+    "Science Club",
+    "club leader",
+    "Riku",
+    "the science lab",
+    "Friday",
+    "3:45",
+    "4:30",
+    "a ruler",
+    "Sara",
+    "make a paper bridge",
+    "test a small boat",
+    "the teacher needs the lab after that",
+    "Riku leads the science club.",
+    "He makes a paper bridge.",
+    "He likes science because he enjoys making things.",
+    "Sara tests a small boat, but she does not make a bridge.",
+    "Our club meets on Friday. The meeting ends at four thirty."
+  ],
+  [
+    "Sports Festival",
+    "volunteer",
+    "Yui",
+    "the school gym",
+    "Monday",
+    "3:15",
+    "4:05",
+    "a towel",
+    "Sam",
+    "practice a dance",
+    "count the points",
+    "the field is wet",
+    "We practiced in the gym.",
+    "Sam was counting the points.",
+    "We used the gym because the field was wet.",
+    "I was practicing a dance when my friend came.",
+    "We had fun at the festival. I want to do it again."
+  ],
+  [
+    "Town Walk",
+    "guide",
+    "Emi",
+    "the old station",
+    "Tuesday",
+    "3:10",
+    "3:55",
+    "a map",
+    "Tom",
+    "take photos",
+    "talk to a guide",
+    "a local guide is coming",
+    "We visited the old station.",
+    "The station looked old.",
+    "When we met the guide, we asked about the station.",
+    "I liked the walk because I learned about our town.",
+    "The station looked small, but it was an important place."
+  ],
+  [
+    "Reading Circle",
+    "organizer",
+    "Ren",
+    "the reading room",
+    "Wednesday",
+    "3:25",
+    "4:10",
+    "a short story",
+    "Anna",
+    "read a story aloud",
+    "share a favorite line",
+    "there is a class in the library",
+    "I enjoy reading stories aloud.",
+    "I want to share a favorite line.",
+    "I think that reading aloud helps me understand a story.",
+    "I like listening to other students because they notice different things.",
+    "I want to join the circle. I enjoy reading short stories."
+  ],
+  [
+    "Park Clean-up",
+    "team leader",
+    "Saki",
+    "the park gate",
+    "Thursday",
+    "3:35",
+    "4:25",
+    "a pair of gloves",
+    "Noah",
+    "pick up litter",
+    "sort cans",
+    "the park gets busy after that",
+    "We are going to clean the park.",
+    "If it rains, we will stay inside.",
+    "If you come, you will need a pair of gloves.",
+    "I will sort cans because I want to help the team.",
+    "We are going to meet at the gate. Please bring gloves."
+  ],
+  [
+    "Cooking Day",
+    "class helper",
+    "Kota",
+    "the kitchen",
+    "Friday",
+    "3:55",
+    "4:35",
+    "an apron",
+    "Lily",
+    "wash vegetables",
+    "set the table",
+    "another class needs the kitchen later",
+    "There is a sink near the door.",
+    "We have to bring an apron.",
+    "You must wash your hands before you touch the food.",
+    "I would like to wash vegetables because I can start right away.",
+    "Please bring an apron. We have to keep our clothes clean."
+  ],
+  [
+    "Museum Visit",
+    "student guide",
+    "Aoi",
+    "the museum entrance",
+    "Monday",
+    "3:05",
+    "3:50",
+    "a sketchbook",
+    "Ben",
+    "sketch a vase",
+    "read an old map",
+    "the museum closes early",
+    "This map is older than that one.",
+    "The vase was made in Japan.",
+    "I want to sketch the vase because I like its shape.",
+    "This map is easier to read than the one by the entrance.",
+    "The vase was made a long time ago. Look at the lines on it."
+  ],
+  [
+    "Repair Café",
+    "helper",
+    "Mio",
+    "the workshop",
+    "Tuesday",
+    "3:50",
+    "4:40",
+    "a broken toy",
+    "Oscar",
+    "repair a toy",
+    "make a tool list",
+    "the workshop is closed after the event",
+    "This toy was repaired by Mio.",
+    "The guide helped me repair it.",
+    "My teacher told me that we could repair many things.",
+    "I would repair a toy because I want to learn how it works.",
+    "The guide let me use a tool. My toy was repaired that day."
+  ],
+  [
+    "Book Exchange",
+    "student host",
+    "Kaho",
+    "the school hall",
+    "Wednesday",
+    "3:40",
+    "4:20",
+    "a used book",
+    "Eva",
+    "exchange a book",
+    "make a bookmark",
+    "the hall is needed for a rehearsal",
+    "I have already chosen a book.",
+    "Have you ever made a bookmark?",
+    "I have never joined a book exchange, so I want to try it.",
+    "I have already read my book. I want another student to read it.",
+    "I have chosen a story about a dog. Would you like to read it?"
+  ],
+  [
+    "School Garden",
+    "project leader",
+    "Yuna",
+    "the garden gate",
+    "Thursday",
+    "3:25",
+    "4:20",
+    "a small bottle",
+    "Ali",
+    "water the plants",
+    "label the seedlings",
+    "there is a meeting after the work",
+    "I have worked here for two years.",
+    "I can show you how to label the plants.",
+    "I have worked in the garden since April, so I can help a new member.",
+    "I want to find out how to grow plants with less water.",
+    "I have watered these plants for a month. Now they have new leaves."
+  ],
+  [
+    "Community Radio",
+    "student reporter",
+    "Kai",
+    "the recording room",
+    "Friday",
+    "3:35",
+    "4:45",
+    "a question card",
+    "Zoe",
+    "interview a guest",
+    "check the microphone",
+    "the studio has another booking",
+    "The person who called us is a teacher.",
+    "This is the question that I wrote.",
+    "I would interview a person who helps young people in our town.",
+    "The recording made by our club tells a story about the town.",
+    "This is the question that I wrote. Could you answer it, please?"
+  ],
+  [
+    "School Improvement",
+    "student representative",
+    "Nana",
+    "the meeting room",
+    "Monday",
+    "3:45",
+    "4:25",
+    "an idea card",
+    "Miles",
+    "suggest a quiet space",
+    "draw a plan",
+    "the teachers have a meeting later",
+    "If I were you, I would ask the students.",
+    "I wish our school had a quiet room.",
+    "If I could change one thing, I would make a quiet room for students.",
+    "I wish our school had a quiet room where we could read at lunch.",
+    "I would ask my classmates first. Their answers could help us make a better plan."
+  ]
+];
+
+const grammarNew = [
+  [
+    "Hello, I ___ Mika. (be)|am",
+    "We ___ from Fukuoka. (be)|are",
+    "I ___ English songs after school. (like / am)|like",
+    "I can ___ three songs. (sing / sings)|sing",
+    "I ___ like loud music. (don’t / am not)|don’t"
+  ],
+  [
+    "___ you a library helper? (Are / Do)|Are",
+    "___ you read mysteries every week? (Are / Do)|Do",
+    "Can Leo ___ this book? (read / reads)|read",
+    "Do you have a library card? — Yes, I ___.|do",
+    "Are you and Leo in the same class? — No, we ___.|aren’t / are not"
+  ],
+  [
+    "___ is this? — It’s an old picture. (Who / What)|What",
+    "___ is that woman? — She’s our art teacher. (Who / Where)|Who",
+    "___ is the art show? — In the art room. (Where / When)|Where",
+    "___ is the show? — On Thursday. (Where / When)|When",
+    "___ touch the paintings, please. (Don’t / Not)|Don’t"
+  ],
+  [
+    "Riku ___ to the science lab every Friday. (go)|goes",
+    "Sara ___ a boat after school. (make)|makes",
+    "Riku ___ not bring a ruler on Mondays. (do)|does",
+    "Does Sara ___ the boat in water? (test)|test",
+    "My friends ___ small bridges. Riku makes large ones. (build)|build"
+  ],
+  [
+    "We ___ in the gym yesterday. (be)|were",
+    "Yui ___ five points yesterday. (get)|got",
+    "Did Sam ___ the points? (count)|count",
+    "At three yesterday, I was ___ my shoes. (tie)|tying",
+    "Look! The students ___ dancing now. (be)|are"
+  ],
+  [
+    "Emi ___ some photos yesterday. (take)|took",
+    "___ we got to the station, Tom opened his map. (When / But)|When",
+    "That building looks ___. (old / slowly)|old",
+    "We didn’t ___ a taxi on the way home. (take)|take",
+    "Yesterday, the guide ___ us how people used the station. (tell)|told"
+  ],
+  [
+    "Ren enjoys ___ short stories. (read)|reading",
+    "Anna wants ___ a line from the story. (share)|to share",
+    "I think ___ the main character is brave. (that / when)|that",
+    "We finished ___ the story at four. (discuss)|discussing",
+    "I decided ___ the story again at home. (read)|to read"
+  ],
+  [
+    "Saki ___ going to clean the park. (be)|is",
+    "We will ___ gloves for our team. (bring)|bring",
+    "If the park ___ wet tomorrow, we will work indoors. (be)|is",
+    "Noah is going ___ sort the cans. (one word)|to",
+    "If it ___ tomorrow, the clean-up will start later. (rain)|rains"
+  ],
+  [
+    "There ___ two sinks in the kitchen. (be)|are",
+    "Kota ___ to bring an apron. (have)|has",
+    "We must ___ the vegetables first. (wash)|wash",
+    "You must not ___ this hot pan. (touch)|touch",
+    "There ___ some rice in this bowl. (be)|is"
+  ],
+  [
+    "This map is ___ than that map. (old)|older",
+    "The blue vase was ___ in Japan. (make)|made",
+    "I came to the museum ___ (to see / seeing) the new pictures.|to see",
+    "This is the ___ painting in the room. (large)|largest",
+    "These small cups were ___ by local artists. (design)|designed"
+  ],
+  [
+    "The toy was ___ by a volunteer yesterday. (repair)|repaired",
+    "Our guide let us ___ a small tool. (use)|use",
+    "Oscar helped me ___ the repair steps. (write)|write / to write",
+    "Mio told me ___ the workshop was full. (that / where)|that",
+    "The tools are ___ in a box after each event. (keep)|kept"
+  ],
+  [
+    "Kaho has just ___ a used book. (choose)|chosen",
+    "Have you ever ___ a book like this? (read)|read",
+    "Eva has not finished her bookmark ___. (yet / already)|yet",
+    "I have ___ seen this book before. (never / yesterday)|never",
+    "The class has already ___ the books on the table. (put)|put"
+  ],
+  [
+    "Yuna has worked here ___ April. (since / for)|since",
+    "We have used this garden ___ two years. (since / for)|for",
+    "Can you show me how ___ (plant) these seeds?|to plant",
+    "How long ___ Ali used this tool? (have)|has",
+    "The plants have ___ well since May. (grow)|grown"
+  ],
+  [
+    "The student ___ made this recording is Kai. (who / which)|who",
+    "This is the microphone ___ we bought last week. (that / who)|that",
+    "The people ___ in the hall are our guests. (wait)|waiting",
+    "The song ___ in this room was very short. (record)|recorded",
+    "Do you know where the guest ___? (live)|lives"
+  ],
+  [
+    "If I ___ (be) you, I would ask the students first.|were (standard exam form)",
+    "I wish we ___ a quieter place to read. (have)|had",
+    "If we had another room, I ___ use it for reading. (would / will)|would",
+    "I have ___ this plan to my classmates. (show)|shown",
+    "The idea ___ Nana suggested was popular. (that / who)|that"
+  ]
+];
+
+const vocabNew = [
+  [
+    "I can ___ the piano. (play / open)|play",
+    "We practice a new ___ before the concert. (song / card)|song",
+    "Mika is a ___ of the music club. (member / floor)|member",
+    "Please ___ your notebook with you. (bring / close)|bring",
+    "A group of students will ___ on the stage. (perform / borrow)|perform"
+  ],
+  [
+    "You can ___ a book for one week. (borrow / sell)|borrow",
+    "Use a ___ to look up a word. (dictionary / pencil case)|dictionary",
+    "Give the book back on Friday. What does ‘give back’ mean? (return / choose)|return",
+    "If you do not know where the book is, ___ a helper. (ask / take)|ask",
+    "You can find books about stars in the ___ section. (science / lunch)|science"
+  ],
+  [
+    "An artist uses a ___ to paint. (brush / clock)|brush",
+    "The art show is ___ the music room and the library. (between / under)|between",
+    "Please do not ___ the pictures. Just look at them. (touch / teach)|touch",
+    "Write your name on the paper ___ the picture. (below / through)|below",
+    "A large notice at the school gate can be a ___. (poster / ruler)|poster"
+  ],
+  [
+    "Use a ___ to measure the bridge. (ruler / spoon)|ruler",
+    "We used paper to make a ___ across the gap. (bridge / door)|bridge",
+    "Predict what will happen, then ___ your idea. (test / forget)|test",
+    "The boat does not sink if it can ___. (float / climb)|float",
+    "Write down the result of each ___. (experiment / holiday)|experiment"
+  ],
+  [
+    "The race starts when you hear a ___. (whistle / notebook)|whistle",
+    "The first team to cross the ___ line wins. (finish / middle)|finish",
+    "We played inside because it was ___. (raining / reading)|raining",
+    "Both teams had the same score. It was a ___. (tie / goal)|tie",
+    "The festival was ___ until Monday because of rain. (postponed / finished)|postponed"
+  ],
+  [
+    "A map can show you the ___ to the station. (way / ticket)|way",
+    "A ___ can tell visitors about the town. (guide / wall)|guide",
+    "The station was not new. It was ___. (old / empty)|old",
+    "A building that people easily recognize can be a ___. (landmark / passenger)|landmark",
+    "This photo shows the station as it looked in the ___. (past / future)|past"
+  ],
+  [
+    "Look at the ___ on the front of the book. It tells you its name. (title / ending)|title",
+    "Read ___ so the group can hear you. (aloud / alone)|aloud",
+    "I like the main ___ in the story. She is brave. (character / page)|character",
+    "Tell another student your ___ of the book. (opinion / date)|opinion",
+    "Pick one ___ from the story that supports your answer. (line / cover)|line"
+  ],
+  [
+    "Put on ___ to protect your hands. (gloves / boots)|gloves",
+    "Pick up the ___ on the grass and put it in the bag. (litter / lake)|litter",
+    "Put the cans and bottles into different bags. ___ them. (Sort / Draw)|Sort",
+    "Please use the same bag again. What does ‘use again’ mean? (reuse / remove)|reuse",
+    "More people can help if they ___ to volunteer. (sign up / sit down)|sign up"
+  ],
+  [
+    "Wear an ___ to keep your clothes clean. (apron / umbrella)|apron",
+    "Wash your hands before you ___ the food. (touch / count)|touch",
+    "Put the plates on the table before the ___. (meal / map)|meal",
+    "This soup is very hot. Wait for it to ___. (cool / cut)|cool",
+    "Follow the ___ to see how much water to add. (recipe / menu)|recipe"
+  ],
+  [
+    "A museum shows objects from the ___. (past / middle)|past",
+    "A quick drawing is a ___. (sketch / sign)|sketch",
+    "We can see old objects in the history ___. (exhibit / entrance)|exhibit",
+    "Please meet at the ___ before you go inside. (entrance / exit)|entrance",
+    "The sign tells us a vase is ___. We should not touch it because it can break. (fragile / ordinary)|fragile"
+  ],
+  [
+    "To fix something means to ___ it. (repair / replace)|repair",
+    "A ___ offers to help without being paid. (volunteer / customer)|volunteer",
+    "A screwdriver is a ___. (tool / part)|tool",
+    "Put in a new battery to ___ the old one. (replace / repair)|replace",
+    "Do not touch the wires. Read the safety ___ first. (instructions / results)|instructions"
+  ],
+  [
+    "Pick one book and ___ it for a different one. (exchange / finish)|exchange",
+    "A ___ marks the page where you stopped. (bookmark / cover)|bookmark",
+    "This book is not new, but it is in good ___. (condition / direction)|condition",
+    "She gave the book to the library for free. She ___ it. (donated / borrowed)|donated",
+    "Ask a friend to ___ a book you might like. (recommend / return)|recommend"
+  ],
+  [
+    "Plants need ___ to grow. (sunlight / paper)|sunlight",
+    "Put the seed in the ___ and add water. (soil / label)|soil",
+    "A seedling is a very young ___. (plant / fruit)|plant",
+    "Put a ___ next to each plant so people can read its name. (label / leaf)|label",
+    "We ___ how tall the plants are every week and write it down. (measure / cover)|measure"
+  ],
+  [
+    "A ___ asks questions and reports what they learn. (reporter / listener)|reporter",
+    "Speak into the ___ so we can hear you. (microphone / screen)|microphone",
+    "A person invited to speak on a program is a ___. (guest / station)|guest",
+    "Listen to the ___ before we share it with the class. (recording / newspaper)|recording",
+    "Check the facts before you ___ the program online. (publish / practice)|publish"
+  ],
+  [
+    "Give a ___ for your idea so people know why it may help. (reason / rule)|reason",
+    "A ___ space is a place with little noise. (quiet / crowded)|quiet",
+    "Help people improve an idea by giving helpful ___. (feedback / permission)|feedback",
+    "A ___ is a suggestion for a plan or change. (proposal / result)|proposal",
+    "We can find a ___ to the problem if we listen to everyone. (solution / cause)|solution"
+  ]
+];
+
+const kanjiExtra = [
+  [
+    [
+      "土筆",
+      "ツクシ",
+      "春に見かける植物"
+    ],
+    [
+      "雲雀",
+      "ヒバリ",
+      "鳥"
+    ],
+    [
+      "河馬",
+      "カバ",
+      "動物"
+    ],
+    [
+      "土竜",
+      "モグラ",
+      "地中にすむ動物"
+    ],
+    [
+      "朝顔",
+      "アサガオ",
+      "夏の花"
+    ]
+  ],
+  [
+    [
+      "雪崩",
+      "ナダレ",
+      "雪による自然現象"
+    ],
+    [
+      "燕",
+      "ツバメ",
+      "鳥"
+    ],
+    [
+      "山葵",
+      "ワサビ",
+      "薬味"
+    ],
+    [
+      "蜻蛉",
+      "トンボ",
+      "昆虫。カタカナ3文字"
+    ],
+    [
+      "蒟蒻",
+      "コンニャク",
+      "食品"
+    ]
+  ],
+  [
+    [
+      "鶯",
+      "ウグイス",
+      "春によく鳴き声を聞く鳥"
+    ],
+    [
+      "蜥蜴",
+      "トカゲ",
+      "は虫類"
+    ],
+    [
+      "蒲鉾",
+      "カマボコ",
+      "魚のすり身を使う食品"
+    ],
+    [
+      "針鼠",
+      "ハリネズミ",
+      "背にとげのある動物"
+    ],
+    [
+      "鰐",
+      "ワニ",
+      "は虫類"
+    ]
+  ]
+];
+
+const readingExtra = [
+  [
+    "Mika likes quiet songs. Yuta likes loud songs. For the school concert, they will choose one song they both like.",
+    "What do Mika and Yuta need to choose?",
+    "One song they both like."
+  ],
+  [
+    "Leo wants to read about birds. The books near the window are about animals, not sports. Aya says there is also a book about birds next to the desk.",
+    "Which place does Aya suggest if Leo wants a book about birds?",
+    "Next to the desk."
+  ],
+  [
+    "Dan’s poster says ‘Art Show in the Hall.’ Hana says the show is in the art room this week. Dan takes the poster down and makes a new one.",
+    "Why does Dan make a new poster?",
+    "The old poster gives the wrong place."
+  ],
+  [
+    "Riku puts five coins on his paper bridge. It breaks. Sara folds her paper into a different shape. Her bridge holds ten coins without breaking.",
+    "What change helps Sara’s bridge hold more coins?",
+    "She folds the paper into a different shape."
+  ],
+  [
+    "Sam counted the points while Yui was practicing. When her team finished, Sam showed her the scores. The team did not win, but it had more points than last year.",
+    "What was better than last year?",
+    "Yui’s team got more points."
+  ],
+  [
+    "When the old station closed, some people wanted to take it down. Others collected photos and asked the town to keep it. Now visitors can see those photos in the building.",
+    "How did some people try to save the station?",
+    "They collected photos and asked the town to keep it."
+  ],
+  [
+    "Ren liked the ending of the story. Anna did not enjoy it at first. After Ren read his favorite line aloud, Anna said it helped her see why the character changed her mind.",
+    "What helped Anna understand the character better?",
+    "Hearing Ren’s favorite line from the story."
+  ],
+  [
+    "Last year, volunteers put all the litter into one large bag. This year, Saki has three kinds of bags, so volunteers can keep bottles, cans and other litter separate from the start.",
+    "How will collecting litter be different this year?",
+    "Volunteers will sort it into three kinds of bags as they collect it."
+  ],
+  [
+    "Kota prepared a recipe for four people. Six students joined his group. The teacher told him not to make four portions and then two more. Instead, she helped him change the amounts before cooking.",
+    "Why did Kota need to change the amounts?",
+    "Six students joined, but the recipe was for four people."
+  ],
+  [
+    "Ben wanted to see a painting he knew from a textbook. When he arrived, it was out on loan. A guide showed him a small sketch by the same artist, and Ben noticed a detail he had never seen in the textbook.",
+    "What did Ben get to see instead of the painting?",
+    "A small sketch by the same artist."
+  ],
+  [
+    "Oscar brought a toy car that did not move. He wanted to ask a volunteer to fix it for him. Instead, the volunteer showed him how to find the loose wheel and gave him a tool. Oscar fixed the wheel himself. On his way home, Oscar decided to show his younger brother what he had learned.",
+    "How did the volunteer help without doing the repair for Oscar?",
+    "The volunteer showed him how to find the problem and gave him a tool."
+  ],
+  [
+    "Kaho brought two books to the exchange. Eva wanted one of them, but she did not bring a book. At first she thought she could not choose one. Then Kaho showed her a notice: anyone could take one book from a special table without bringing a book. Eva found a mystery there.",
+    "Why could Eva get a book even though she did not bring one?",
+    "The special table let people take one without bringing a book."
+  ],
+  [
+    "Yuna has worked in the school garden since April. Over the summer, some plants near the wall grew faster than the others. Ali thought that they got more sun, but Yuna noticed that the soil near the wall stayed wet longer. The students decided to measure both light and soil moisture before explaining the difference.",
+    "Why did the students choose to measure two things?",
+    "They had different possible explanations and wanted evidence for both."
+  ],
+  [
+    "Kai’s group interviewed a neighbor about an old festival. The neighbor said it used to take place on a Sunday. The group found an old poster that showed it happened on Saturday one year. Rather than saying the neighbor was wrong, they asked another question. They learned that the festival day sometimes changed.",
+    "What did the group learn by checking the poster and asking again?",
+    "The festival was not always held on the same day of the week."
+  ],
+  [
+    "Nana wished her school had a quiet room at lunch. Some classmates liked the idea, but others wanted a place to talk. Instead of choosing one group’s idea, Nana proposed that the school use one room for quiet reading on some days and for small group talks on others. The class agreed to try both uses and ask for feedback.",
+    "How did Nana’s proposal respond to both groups?",
+    "It gave the same room different uses on different days."
+  ]
+];
+
+const essays = [
+  [
+    "Should students learn to repair simple things at school? Give your opinion and one reason, with an example.",
+    "Yes, I think students should learn to repair simple things. For example, if a toy loses a wheel, we can fix it instead of buying another one. This can help us reduce waste."
+  ],
+  [
+    "Should a book exchange have a table for people who did not bring a book? Give your opinion and one reason, with an example.",
+    "I think a book exchange should have a table for everyone. A student may want to join but have no books to share. If that student can choose one book, more people can enjoy reading."
+  ],
+  [
+    "Which would help you learn more about plants: working in a garden or reading about plants? Choose one and explain why, with an example.",
+    "I would choose to work in a garden. When I grow a plant myself, I can see how it changes each week. For example, I can compare two plants that get different amounts of sunlight."
+  ],
+  [
+    "What local topic would you cover in a school radio program? Explain your choice and give a question you would ask.",
+    "I would make a program about our local park. Many students play there, but they do not know who takes care of it. I would ask a park worker, ‘What can students do to help?’"
+  ],
+  [
+    "Should schools have a quiet space at lunch? Give your opinion and one reason, with an example.",
+    "I think schools should offer a quiet space at lunch. Some students want to take a short break from noise. For example, they could read a book there before going back to a busy classroom."
+  ]
+];
+function entranceSet(base, index) {
+  const [topic, role, host, place, day, start, end, item, guest, taskA, taskB, reason, first, second, writingA, writingB] = scenes[index];
+  const level = Math.floor(index / 5);
+  const unpack = pair => pair.split("|");
+  const title = topic + " | ";
+  const stamp = t => Number(t.split(":")[0]) * 60 + Number(t.split(":")[1]);
+  const duration = stamp(end) - stamp(start);
+  const notice = `${topic} — ${day}\nPlace: ${place} | Time: ${start}–${end} p.m.\nBring: ${item}`;
+  const update = `Message from ${host}: We will start at ${start} p.m. Please arrive ten minutes early. We need to finish at ${end} p.m. because ${reason}.`;
+  const [hour, minute] = start.split(":").map(Number);
+  const arrival = `${minute >= 10 ? hour : hour - 1}:${String((minute + 50) % 60).padStart(2,"0")} p.m.`;
+  const [passage, comprehension, evidence] = readingExtra[index];
+  const jpEvidence = [
+    "ボランティアが故障の見つけ方を教え、工具を貸したから。",
+    "本を持ってこなくても、専用のテーブルから1冊取れたから。",
+    "成長の違いを説明する別々の仮説があり、両方の根拠を確かめたかったから。",
+    "祭りが毎年同じ曜日に開かれたわけではないこと。",
+    "同じ部屋を、日によって静かに読む場所と少人数で話す場所にした。"
+  ];
+  const read = [
+    [notice + "\nWhere should students go?", place],
+    [notice + "\nWhat should students bring?", item],
+    [notice + "\nHow long is the event?", duration + " minutes"],
+    [update + "\nWhat time should students arrive?", arrival],
+    [passage + "\n" + comprehension, evidence]
+  ];
+  if (level === 2) read[3] = [passage + "\nAnswer the question in Japanese or English: " + comprehension, evidence + "\n日本語の解答例： " + jpEvidence[index - 10]];
+  if (level === 2) read[4] = [update + "\nExplain why the event must end at " + end + " p.m. Use one complete English sentence.", "Example: It must end then because " + reason + "."];
+  const dialoguePairs = [
+    [`${host}: Hi, ${guest}. Are you coming to ${topic} on ${day}?\n${guest}: ___ (Say yes and ask where.)`, "Yes, I am. Where is it?"],
+    [`${guest}: Do I need to bring anything?\n${host}: ___ (Answer using this information: ${item}.)`, `Yes. Please bring ${item}.`],
+    [`${guest}: I can ${taskA}, but I can’t ${taskB}.\n${host}: ___ (Give ${guest} a suitable task.)`, `Please ${taskA}.`],
+    [`${guest}: I can’t get to ${place} before ${end} p.m.\n${host}: ___ (Explain that the event ends at that time.)`, `Sorry, the event ends at ${end} p.m.`],
+    [`${host}: May I use your notes about ${topic} in our class report?\n${guest}: ___ (Agree, but ask ${host} not to include your name.)`, "Sure, but please don’t include my name."]
+  ].map(([q,a])=>[q,"Example: " + a]);
+  const orderPhrases = [first, second, `${host} can ${taskA}.`, `Please bring ${item} on ${day}.`, `What time does ${topic} end?`];
+  const order = orderPhrases.map((line,i)=>{
+    const words = line.slice(0,-1).split(/\s+/);
+    const split = i % 2 + 1;
+    const pieces = [...words.slice(split).reverse(), ...words.slice(0,split).reverse()];
+    return [title + "Use all the words once to make a sentence or question: " + pieces.join(" / "), line + " (Accept another natural order with the same meaning.)"];
+  });
+  const write = [
+    [`You are ${host}, a ${role}. Introduce yourself and tell a visitor what you can do. Write two sentences.`, `I’m ${host}. I can ${taskA}.`],
+    [`Write a two-sentence invitation to ${topic}. Include ${day} and ${start} p.m.`, `Come to ${topic} on ${day}. It starts at ${start} p.m.`],
+    [`Write two sentences recommending a related activity to a friend. Include what you suggest and why.`, writingA + " " + writingB],
+    [`Send a short note about ${topic} to a visitor. Write two sentences giving both the meeting place and what to bring.`, `Meet us at ${place}. Please bring ${item}.`],
+    ["", ""]
+  ];
+  // Preserve skill progression without making advanced items compulsory for earlier grades.
+  const reportAdvice = (level===2
+    ? ["Include a clear opinion or choice, a reason, and the requested detail. Count at least 30 words.", ...essays[index-10]]
+    : ["Give a clear invitation and enough information to act on it.", `Invite your friend to ${topic}. Give the day and at least one thing to do. Write two sentences.`, `Come to ${topic} on ${day}. We can ${taskA} together.`]);
+  write[4] = [reportAdvice[1] + (level===2 ? " Write at least 30 words in English." : ""), reportAdvice[2]];
+  write[2] = [`Write about ${topic} or a related experience. Give your opinion, interest, or what you would do, and one supporting detail. Write two or more sentences.`, writingA + " " + writingB];
+  const kanji = kanjiExtra[level].map(([word, answer, hint])=>[`How do you read 「${word}」?`,answer,hint]);
+  return {
+    label: "Entrance Prep: " + base.label, 
+    note: topic + " • Original exam-style practice. Allow more time for reading and writing. Kanji is a bonus, not part of the English exam.",
+    names: ["Words in Context", "Grammar", "Dialogue", "Reading", "Word Order", "Writing", "Kanji Challenge"],
+    categories: [
+      vocabNew[index].map(unpack),
+      grammarNew[index].map(pair => {const [q,a] = unpack(pair);return ["Complete: " + q,a]}),
+      dialoguePairs, read, order, write.map(([q,a],i)=>[q,"Example: " + a + "\n" + (i===4 ? reportAdvice[0] : "Accept other answers that meet all the instructions.")]), kanji
+    ]
+  };
+}
+
+grammarSets.forEach((sets, gradeIndex) => {
+  sets.push(...sets.map((base, index) => entranceSet(base, gradeIndex * 5 + index)));
+});
+
 const scores = [0, 0, 0, 0];
 const team = byId("quiz-team");
 const grade = byId("quiz-grade");
@@ -303,7 +1063,8 @@ timerToggle.addEventListener("click", () => {
 function renderBoard() {
   const board = byId("quiz-board");
   const row = board.tHead.rows[0] ?? board.tHead.insertRow();
-  row.replaceChildren(...names.map(name => {
+  const columnNames = currentSet().names ?? names;
+  row.replaceChildren(...columnNames.map(name => {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.textContent = name;
@@ -313,7 +1074,7 @@ function renderBoard() {
   body.replaceChildren();
   values.forEach((point, level) => {
     const questionRow = body.insertRow();
-    names.forEach((name, category) => {
+    columnNames.forEach((name, category) => {
       const key = category + "-" + level;
       const button = document.createElement("button");
       button.type = "button";
@@ -338,7 +1099,7 @@ function openQuestion(category, level, key, point) {
   team.querySelectorAll("input").forEach(input => { input.checked = false; });
   updateScoringButton();
   byId("quiz-status").textContent = "";
-  byId("question-title").textContent = names[category] + " / " + point + " points";
+  byId("question-title").textContent = (currentSet().names ?? names)[category] + " / " + point + " points";
   const questionText = byId("question-text");
   questionText.replaceChildren(...prompt.split(/(「[^」]+」)/u).map(part => {
     if (!part.startsWith("「")) return document.createTextNode(part);
@@ -396,6 +1157,7 @@ function resetGame() {
   resetClock();
 }
 let previousGrade = grade.value;
+let previousSet = "0";
 grade.addEventListener("change", () => {
   if ((active || used.size) && !window.confirm("Changing the grade resets the quiz and scores. Continue?")) {
     grade.value = previousGrade;
@@ -403,9 +1165,9 @@ grade.addEventListener("change", () => {
   }
   previousGrade = grade.value;
   fillSetOptions();
+  previousSet = setSelect.value;
   resetGame();
 });
-let previousSet = "0";
 setSelect.addEventListener("change", () => {
   if ((active || used.size) && !window.confirm("Changing the grammar set resets the quiz and scores. Continue?")) {
     setSelect.value = previousSet;

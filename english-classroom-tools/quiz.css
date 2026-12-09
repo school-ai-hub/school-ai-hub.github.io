@@ -107,3 +107,6 @@ body:has(#quiz) {
   display: grid;
   gap: .25rem;
 }
+
+/* Keep reading passages and their questions visually separate. */
+#question-text, #quiz-answer { white-space: pre-line; overflow-wrap: anywhere; }

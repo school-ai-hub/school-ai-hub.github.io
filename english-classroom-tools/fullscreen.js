@@ -1,7 +1,10 @@
 const screenToggle = document.querySelector("#fullscreen");
 const screenRoot = document.documentElement;
+const quizSettings = document.querySelector(".quiz-settings");
 function syncScreen() {
   const active = Boolean(document.fullscreenElement) || screenRoot.classList.contains("presentation");
+  const wasActive = screenToggle.getAttribute("aria-pressed") === "true";
+  if (quizSettings && active !== wasActive) quizSettings.open = !active;
   screenToggle.textContent = active ? "Exit Full Screen" : "Full Screen";
   screenToggle.setAttribute("aria-pressed", String(active));
   requestAnimationFrame(fitScreen);
@@ -36,8 +39,9 @@ function fitScreen() {
     return;
   }
 
-  const availableHeight = screenRoot.clientHeight;
-  const availableWidth = screenRoot.clientWidth;
+  const viewport = window.visualViewport;
+  const availableHeight = Math.min(screenRoot.clientHeight, viewport?.height ?? Infinity);
+  const availableWidth = Math.min(screenRoot.clientWidth, viewport?.width ?? Infinity);
   const scale = Math.min(1, availableHeight / screenContent.scrollHeight,
     availableWidth / screenContent.scrollWidth);
   screenContent.style.setProperty("--screen-scale", scale);
@@ -45,4 +49,5 @@ function fitScreen() {
 
 new ResizeObserver(fitScreen).observe(screenContent);
 window.addEventListener("resize", fitScreen);
+window.visualViewport?.addEventListener("resize", fitScreen);
 syncScreen();

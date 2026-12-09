@@ -208,11 +208,13 @@ input[type="number"] {
 #question:has(#reveal[hidden]) .whiteboard-instruction { display: none; }
 
 /* Fit the teaching area to the projector, including the fullscreen fallback. */
-html:is(:fullscreen, .presentation) { overflow: clip; }
+html:is(:fullscreen, .presentation) { overflow: hidden; overscroll-behavior: none; }
 html:is(:fullscreen, .presentation) body {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   overflow: clip;
+  overscroll-behavior: none;
 }
 :is(:fullscreen, .presentation) .wrap {
   width: 100%;
@@ -318,7 +320,7 @@ html:is(:fullscreen, .presentation) body {
   padding: .1rem;
   font-size: clamp(.85rem, 3.65vmin, 2.6rem);
 }
-:is(:fullscreen, .presentation) .quiz-layout #quiz > .controls:first-of-type {
+:is(:fullscreen, .presentation) .quiz-layout #quiz .quiz-settings > .controls:first-of-type {
   padding: .25rem;
 }
 :is(:fullscreen, .presentation) #quiz :is(#quiz-grade, #quiz-set) { min-width: 0; }

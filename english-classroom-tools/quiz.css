@@ -14,13 +14,13 @@ body:has(#quiz) {
   color: var(--muted);
   font-weight: 700;
 }
-.quiz-layout #quiz > .controls:first-of-type {
+.quiz-layout #quiz .quiz-settings > .controls:first-of-type {
   align-items: end;
   padding: .75rem;
   border: 1px solid var(--line);
   background: #f7f9fc;
 }
-.quiz-layout #quiz > .controls:first-of-type label {
+.quiz-layout #quiz .quiz-settings > .controls:first-of-type label {
   display: grid;
   gap: .2rem;
 }
@@ -92,6 +92,18 @@ body:has(#quiz) {
 }
 @media (max-height: 760px) and (min-width: 800px) {
   #quiz-board td button { min-height: 3.25rem; }
-  .quiz-layout #quiz > .controls:first-of-type { padding-block: .45rem; }
+  .quiz-layout #quiz .quiz-settings > .controls:first-of-type { padding-block: .45rem; }
   .set-note { margin-bottom: .35rem; padding-block: .3rem; }
+}
+
+.quiz-settings > summary { display: none; }
+:is(:fullscreen, .presentation) .quiz-settings > summary {
+  display: list-item;
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--accent);
+}
+:is(:fullscreen, .presentation) .quiz-settings[open] {
+  display: grid;
+  gap: .25rem;
 }

@@ -95,16 +95,3 @@ body:has(#quiz) {
   .quiz-layout #quiz > .controls:first-of-type { padding-block: .45rem; }
   .set-note { margin-bottom: .35rem; padding-block: .3rem; }
 }
-:is(:fullscreen, .presentation) .quiz-layout #quiz { border-top-width: .35rem; box-shadow: none; }
-:is(:fullscreen, .presentation) #quiz-board { border-spacing: .55rem; }
-:is(:fullscreen, .presentation) #quiz-board td button {
-  min-height: clamp(3.6rem, 9vh, 6.5rem);
-  font-size: clamp(1.5rem, 3.2vw, 3rem);
-}
-:is(:fullscreen, .presentation) #question {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  align-items: center;
-}
-:is(:fullscreen, .presentation) #question-text,
-:is(:fullscreen, .presentation) #quiz-answer { text-align: center; }

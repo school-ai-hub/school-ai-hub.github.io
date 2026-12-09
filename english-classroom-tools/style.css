@@ -111,9 +111,6 @@ td button:disabled { border-color: var(--line); }
 .piece { display: inline-block; margin: .2rem .15rem 0 0; padding: .1rem .4rem; border-radius: .25rem; background: var(--accent); color: var(--white); font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .timer { font-variant-numeric: tabular-nums; font-size: 1.85rem; font-weight: 800; color: var(--accent); }
-.presentation .wrap { width: min(100% - 1.5rem, 90rem); }
-.presentation .back { visibility: hidden; }
-.presentation .tool-page h1 { margin: .5rem 0; }
 @media (max-width: 650px) {
   .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   table { border-spacing: .14rem; }
@@ -201,31 +198,6 @@ input[type="number"] {
 .piece[data-team="3"] { background: #63378b; }
 .piece[data-team="4"] { background: #8a400b; }
 
-:is(:fullscreen, .presentation) .wrap {
-  width: 100%;
-  min-height: 100dvh;
-  padding: clamp(.5rem, 1.4vw, 1.2rem);
-  display: flex;
-}
-:is(:fullscreen, .presentation) .tool-page,
-:is(:fullscreen, .presentation) .tool-page main,
-:is(:fullscreen, .presentation) .tool-page section { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-:is(:fullscreen, .presentation) .toolbar { justify-content: flex-end; }
-:is(:fullscreen, .presentation) .back { display: none; }
-:is(:fullscreen, .presentation) .tool-page h1 { margin: .15rem 0 .55rem; }
-:is(:fullscreen, .presentation) .result { flex: 1; display: grid; place-items: center; margin-bottom: 0; }
-:is(:fullscreen, .presentation) #presenter-result { font-size: clamp(5rem, min(25vw, 30vh), 22rem); }
-:is(:fullscreen, .presentation) #topic-list { height: 6rem; }
-:is(:fullscreen, .presentation) #topic-result { font-size: clamp(1.8rem, 6vw, 5rem); }
-:is(:fullscreen, .presentation) .board-map { flex: 1; display: grid; }
-:is(:fullscreen, .presentation) .board-grid { grid-auto-rows: 1fr; }
-:is(:fullscreen, .presentation) #quiz .table-wrap { flex: 1; display: flex; }
-:is(:fullscreen, .presentation) #quiz td button { height: 100%; font-size: clamp(1rem, 3vw, 2.4rem); }
-:is(:fullscreen, .presentation) #quiz:has(#question:not([hidden])) > :not(#question) { display: none; }
-:is(:fullscreen, .presentation) #question:not([hidden]) { flex: 1; margin: 0; }
-:is(:fullscreen, .presentation) #question-text { font-size: clamp(1.6rem, min(7vw, 9vh), 6rem); }
-:is(:fullscreen, .presentation) #quiz-answer { font-size: clamp(1.4rem, min(5vw, 7vh), 4.5rem); }
-:is(:fullscreen, .presentation) #question-text, :is(:fullscreen, .presentation) #quiz-answer { margin-block: .45em; }
 @media (max-width: 600px) {
   .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .board-grid li:nth-child(n) { grid-area: auto; }
@@ -235,11 +207,138 @@ input[type="number"] {
 
 #question:has(#reveal[hidden]) .whiteboard-instruction { display: none; }
 
-/* Give the quiz grid a fixed viewport budget while keeping shorter screens scrollable. */
-:is(:fullscreen, .presentation) .wrap:has(.quiz-layout) {
-  height: 100dvh;
-  overflow: auto;
+/* Fit the teaching area to the projector, including the fullscreen fallback. */
+html:is(:fullscreen, .presentation) { overflow: clip; }
+html:is(:fullscreen, .presentation) body {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
 }
-:is(:fullscreen, .presentation) #quiz .table-wrap { min-height: 17rem; }
-:is(:fullscreen, .presentation) #quiz > .controls { margin-block: .35rem; }
-:is(:fullscreen, .presentation) #quiz > p { margin-bottom: .35rem; }
+:is(:fullscreen, .presentation) .wrap {
+  width: 100%;
+  min-height: 100dvh;
+  padding: clamp(.35rem, 1.25vmin, 1rem);
+  display: flex;
+  transform: scale(var(--screen-scale, 1));
+  transform-origin: top center;
+}
+:is(:fullscreen, .presentation) .tool-page {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  display: grid;
+  grid-template: "title toolbar" auto "main main" 1fr / minmax(0, 1fr) auto;
+  gap: .4rem;
+  align-items: center;
+}
+:is(:fullscreen, .presentation) .toolbar { grid-area: toolbar; }
+:is(:fullscreen, .presentation) .back { display: none; }
+:is(:fullscreen, .presentation) .tool-page h1 {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(1rem, 3.15vmin, 2.4rem);
+  box-shadow: none;
+}
+:is(:fullscreen, .presentation) main {
+  grid-area: main;
+  align-self: stretch;
+  display: flex;
+}
+:is(:fullscreen, .presentation) .tool-page section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: clamp(.35rem, 1.15vmin, .9rem);
+  border-top-width: .35rem;
+  box-shadow: none;
+  line-height: 1.25;
+}
+:is(:fullscreen, .presentation) .tool-page section > h2 + p { display: none; }
+:is(:fullscreen, .presentation) :is(p, .controls, .scores, .panel, fieldset) { margin: 0; }
+:is(:fullscreen, .presentation) :is(button, select, input[type="number"], #quiz-team label) {
+  min-height: max(2rem, 4.5vmin);
+  padding: .25rem .5rem;
+}
+:is(:fullscreen, .presentation) :is(.controls, .scores) { gap: .35rem; }
+:is(:fullscreen, .presentation) :is(.panel, .result) { padding: .5rem; }
+:is(:fullscreen, .presentation) .result {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+}
+:is(:fullscreen, .presentation) #presenter-result {
+  min-height: 0;
+  font-size: clamp(3.5rem, min(26vw, 43vh), 22rem);
+}
+:is(:fullscreen, .presentation) #topic-list { height: clamp(3rem, 13dvh, 8rem); resize: none; }
+:is(:fullscreen, .presentation) #topic-result { font-size: clamp(1.35rem, 5.8vmin, 5rem); }
+
+:is(:fullscreen, .presentation) .board-map { flex: 1; display: grid; padding: .35rem; }
+:is(:fullscreen, .presentation) .board-grid { grid-auto-rows: 1fr; gap: .45rem; }
+:is(:fullscreen, .presentation) .board-grid li {
+  min-height: 0;
+  padding: .2rem .25rem;
+  font-size: clamp(.75rem, 1.85vmin, 1.05rem);
+  line-height: 1.15;
+}
+:is(:fullscreen, .presentation) .board-prompt { margin-top: .1rem; }
+:is(:fullscreen, .presentation) .board-icon { top: .12rem; right: .2rem; font-size: 1em; }
+:is(:fullscreen, .presentation) .piece { margin: .1rem .12rem 0 0; padding: .05rem .15rem; font-size: .85em; }
+:is(:fullscreen, .presentation) .board-grid li:not(:last-child)::after { width: .45rem; font-size: .8rem; }
+:is(:fullscreen, .presentation) #board-task h3 { margin-top: 0; margin-bottom: .2rem; }
+@media (min-width: 751px) {
+  :is(:fullscreen, .presentation) #board:has(#board-task:not([hidden])) {
+    display: grid;
+    grid-template: "players players" auto "controls controls" auto "status status" auto "map task" 1fr
+      / minmax(0, 1fr) minmax(12rem, 23%);
+  }
+  :is(:fullscreen, .presentation) #board-players { grid-area: players; }
+  :is(:fullscreen, .presentation) #board > div.controls { grid-area: controls; }
+  :is(:fullscreen, .presentation) #board-status { grid-area: status; }
+  :is(:fullscreen, .presentation) #board-task { grid-area: task; align-content: center; }
+  :is(:fullscreen, .presentation) .board-map { grid-area: map; }
+}
+
+:is(:fullscreen, .presentation) #quiz .table-wrap {
+  flex: 1;
+  display: flex;
+  overflow: visible;
+}
+:is(:fullscreen, .presentation) #quiz #quiz-board { min-width: 0; border-spacing: .25rem; }
+:is(:fullscreen, .presentation) #quiz-board th {
+  padding: .25rem .05rem;
+  font-size: clamp(.65rem, 1.95vmin, 1.05rem);
+}
+:is(:fullscreen, .presentation) #quiz #quiz-board td button {
+  min-height: 0;
+  height: 100%;
+  padding: .1rem;
+  font-size: clamp(.85rem, 3.65vmin, 2.6rem);
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz > .controls:first-of-type {
+  padding: .25rem;
+}
+:is(:fullscreen, .presentation) #quiz :is(#quiz-grade, #quiz-set) { min-width: 0; }
+:is(:fullscreen, .presentation) #quiz-set { max-width: min(29rem, 75vw); }
+:is(:fullscreen, .presentation) .quiz-layout .scores div { min-width: 0; padding: .2rem .4rem; }
+:is(:fullscreen, .presentation) #quiz:has(#question:not([hidden])) > :not(#question) { display: none; }
+:is(:fullscreen, .presentation) #question:not([hidden]) {
+  flex: 1;
+  display: grid;
+  gap: .35rem;
+  align-content: space-evenly;
+}
+:is(:fullscreen, .presentation) #question-title { margin: 0; }
+:is(:fullscreen, .presentation) #question-text {
+  font-size: clamp(1.4rem, 5.5vmin, 4.6rem);
+  text-align: center;
+}
+:is(:fullscreen, .presentation) #quiz-answer {
+  padding: .25rem;
+  font-size: clamp(1.2rem, 4vmin, 3.5rem);
+  text-align: center;
+}
+:is(:fullscreen, .presentation) #grade-quiz { display: grid; gap: .3rem; }

@@ -1,32 +1,3 @@
-const screenToggle = document.querySelector("#fullscreen");
-const screenRoot = document.documentElement;
-function syncScreen() {
-  const active = Boolean(document.fullscreenElement) || screenRoot.classList.contains("presentation");
-  screenToggle.textContent = active ? "Exit Full Screen" : "Full Screen";
-  screenToggle.setAttribute("aria-pressed", String(active));
-}
-screenToggle.addEventListener("click", async () => {
-  if (document.fullscreenElement) {
-    await document.exitFullscreen();
-  } else if (screenRoot.classList.contains("presentation")) {
-    screenRoot.classList.remove("presentation");
-  } else {
-    try {
-      if (!screenRoot.requestFullscreen) throw Error("fullscreen unavailable");
-      await screenRoot.requestFullscreen();
-    } catch {
-      screenRoot.classList.add("presentation");
-    }
-  }
-  syncScreen();
-});
-document.addEventListener("fullscreenchange", syncScreen);
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    screenRoot.classList.remove("presentation");
-    syncScreen();
-  }
-});
 const byId = id => document.getElementById(id);
 const playerSelect = byId("board-team");
 const sizeInput = byId("board-size");
@@ -61,7 +32,7 @@ tokenSelect.addEventListener("change", () => {
   tokens[Number(playerSelect.value)] = tokenSelect.value;
   renderBoard();
 });
-const tasks = [
+const everydayTasks = [
   ["Start", "", ""],
   ["Favorite Color", "What color do you like? Say why.","I like blue because it makes me feel calm."],
   ["How You Feel", "How do you feel today? Say why.","I’m happy because it’s sunny today."],
@@ -93,6 +64,69 @@ const tasks = [
   ["Good Job!", "Tell your partner one thing they did well in English.","You spoke clearly. I liked your example."],
   ["Finish", "", ""],
 ];
+// Each season has seven activities used in four different speaking tasks.
+const seasonalActivities = {
+  spring: [
+    ["Cherry Blossoms", "🌸", "take pictures of cherry blossoms", "took pictures of cherry blossoms"],
+    ["A Picnic", "🧺", "have a picnic", "had a picnic"],
+    ["Gardening", "🌱", "plant flowers", "planted flowers"],
+    ["A New Class", "📚", "meet new classmates", "met new classmates"],
+    ["A Bike Ride", "🚲", "ride a bike in the park", "rode a bike in the park"],
+    ["Strawberries", "🍓", "pick strawberries", "picked strawberries"],
+    ["Spring Cleaning", "🧹", "tidy up", "tidied up"],
+  ],
+  summer: [
+    ["Swimming", "🏊", "swim at the pool", "swam at the pool"],
+    ["Fireworks", "🎆", "watch fireworks", "watched fireworks"],
+    ["Shaved Ice", "🍧", "eat shaved ice", "ate shaved ice"],
+    ["The Beach", "🏖️", "go to the beach", "went to the beach"],
+    ["Summer Festival", "🏮", "visit a summer festival", "visited a summer festival"],
+    ["Camping", "⛺", "go camping", "went camping"],
+    ["Summer Reading", "📖", "read a book", "read a book"],
+  ],
+  autumn: [
+    ["Autumn Leaves", "🍁", "look at the autumn leaves", "looked at the autumn leaves"],
+    ["Apples", "🍎", "pick apples", "picked apples"],
+    ["Sports Day", "🏃", "run in a race", "ran in a race"],
+    ["Halloween", "🎃", "make a Halloween costume", "made a Halloween costume"],
+    ["Sweet Potatoes", "🍠", "eat roasted sweet potatoes", "ate roasted sweet potatoes"],
+    ["Hiking", "🥾", "go hiking", "went hiking"],
+    ["School Festival", "🎵", "sing at the school festival", "sang at the school festival"],
+  ],
+  winter: [
+    ["A Snowman", "⛄", "build a snowman", "built a snowman"],
+    ["Ice Skating", "⛸️", "go ice skating", "went ice skating"],
+    ["Hot Chocolate", "☕", "drink hot chocolate", "drank hot chocolate"],
+    ["Winter Lights", "✨", "see the winter lights", "saw the winter lights"],
+    ["New Year Cards", "✉️", "send New Year cards", "sent New Year cards"],
+    ["A Hot Meal", "🍲", "make soup", "made soup"],
+    ["Winter Break", "🎬", "watch a movie at home", "watched a movie at home"],
+  ],
+};
+const seasonalRounds = [
+  ["Plans", activity => `Use “${activity}” to say what you want to do.`, activity => `I want to ${activity}.`],
+  ["Invite", activity => `Invite someone to ${activity}.`, activity => `Would you like to ${activity} with me?`],
+  ["Experience", activity => `Imagine you did this yesterday. Say what you did: ${activity}.`, (_, past) => `I ${past} yesterday.`],
+  ["Ask", activity => `Ask someone if they like to ${activity}.`, activity => `Do you like to ${activity}?`],
+];
+const themeSelect = byId("board-theme");
+let tasks = everydayTasks;
+
+themeSelect.addEventListener("change", () => {
+  const activities = seasonalActivities[themeSelect.value];
+  tasks = activities ? [
+    everydayTasks[0],
+    ...seasonalRounds.flatMap(([skill, prompt, example]) =>
+      activities.map(([title, icon, activity, past]) => [
+        `${title} · ${skill}`, prompt(activity), example(activity, past), icon,
+      ])),
+    everydayTasks.at(-1),
+  ] : everydayTasks;
+  showTask(positions[Number(playerSelect.value)]);
+  byId("board-status").textContent = `Theme: ${themeSelect.selectedOptions[0].textContent}.`;
+  renderBoard();
+});
+
 function showTask(place) {
   const [title, prompt, example] = tasks[place];
   byId("board-task").hidden = !prompt;
@@ -103,7 +137,7 @@ function showTask(place) {
 }
 const illustrations = ["🏁", "🎨", "😊", "🍎", "⭐", "🕒", "🎂", "📅", "📚", "🎵", "☀️", "💬", "🐱", "🍞", "⚽", "🏠", "🌦️", "🎒", "🍁", "🗺️", "🍇", "🎁", "🚲", "🧭", "🏙️", "🚀", "🤝", "✏️", "👏", "🏆"];
 function renderBoard() {
-  byId("board-grid").replaceChildren(...tasks.map(([title], pos) => {
+  byId("board-grid").replaceChildren(...tasks.map(([title, , , themeIcon], pos) => {
     const item = document.createElement("li");
     const row = Math.floor(pos / 6);
     const offset = pos % 6;
@@ -115,7 +149,7 @@ function renderBoard() {
     const icon = document.createElement("span");
     icon.className = "board-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = illustrations[pos];
+    icon.textContent = themeIcon ?? illustrations[pos];
     const instruction = document.createElement("span");
     instruction.className = "board-prompt";
     instruction.textContent = title;

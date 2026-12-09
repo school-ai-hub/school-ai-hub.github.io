@@ -1,32 +1,3 @@
-const screenToggle = document.querySelector("#fullscreen");
-const screenRoot = document.documentElement;
-function syncScreen() {
-  const active = Boolean(document.fullscreenElement) || screenRoot.classList.contains("presentation");
-  screenToggle.textContent = active ? "Exit Full Screen" : "Full Screen";
-  screenToggle.setAttribute("aria-pressed", String(active));
-}
-screenToggle.addEventListener("click", async () => {
-  if (document.fullscreenElement) {
-    await document.exitFullscreen();
-  } else if (screenRoot.classList.contains("presentation")) {
-    screenRoot.classList.remove("presentation");
-  } else {
-    try {
-      if (!screenRoot.requestFullscreen) throw Error("fullscreen unavailable");
-      await screenRoot.requestFullscreen();
-    } catch {
-      screenRoot.classList.add("presentation");
-    }
-  }
-  syncScreen();
-});
-document.addEventListener("fullscreenchange", syncScreen);
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    screenRoot.classList.remove("presentation");
-    syncScreen();
-  }
-});
 const byId = id => document.getElementById(id);
 const size = byId("presenter-size");
 const result = byId("presenter-result");

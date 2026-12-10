@@ -3,87 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8f4">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="同じ12月でも季節は違う。日本海側、オーストラリア南部、シンガポールを比べて、クイズ10問で確かめよう。">
 <title>世界の季節・天気｜English Reference</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<style>
-:root {color-scheme:light;--ink:#18312e;--sub:#435650;--accent:#096256;--border:#d4ded6;--paper:#fff;--page:#f7f8f4;--radius:14px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:400 1rem/1.65 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
-.wrap{width:min(calc(100% - 2rem),52rem);margin-inline:auto}
-a{color:var(--accent);text-underline-offset:.2em}
-:focus-visible{outline:3px solid #256fc2;outline-offset:3px}
-.top{background:#fff;border-bottom:1px solid var(--border)}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-block:.78rem;font-size:.875rem}
-.top a{font-weight:700}
-main{padding-block:clamp(1.3rem,4vw,3rem) 2rem}
-header{margin-bottom:1.25rem}
-.eyebrow{color:var(--accent);font-size:.82rem;font-weight:800;letter-spacing:.06em;margin:0 0 .2rem}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(1.87rem,5.5vw,3rem);line-height:1.22;letter-spacing:-.035em;margin-bottom:.45rem}
-h2{font-size:clamp(1.22rem,3.8vw,1.62rem);line-height:1.4;margin-bottom:.72rem}
-header p:last-child{margin-bottom:0;color:var(--sub)}
-section + section{margin-top:1.15rem}
-.step{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.42rem;background:#dceee5;color:#114e43;font-size:.95rem;margin-right:.45rem;vertical-align:.09em}
-.box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(.78rem,3vw,1.6rem)}
-table{width:100%;border-spacing:0;table-layout:fixed;overflow:hidden;border:1px solid var(--border);border-radius:.6rem}
-caption{text-align:left;color:var(--sub);font-size:.85rem;padding:0 0 .45rem}
-thead{background:#edf3ed}
-thead th{font-size:.86rem;text-align:left;padding:.43rem .62rem}
-thead th:first-child{width:42%}
-tbody th,tbody td{padding:.7rem .62rem;text-align:left;vertical-align:middle;border-top:1px solid var(--border)}
-tbody th{font-weight:750}
-.place{display:flex;align-items:center;gap:.56rem}
-.place-text{display:grid;line-height:1.35}
-.place small{color:var(--sub);font-size:.75rem;font-weight:570;margin-top:.16rem}
-.place rt{font-size:.55rem}
-.icon{flex:0 0 auto;display:grid;place-items:center;width:2.18rem;height:2.18rem;border-radius:.48rem}
-.icon svg{width:1.82rem;height:1.82rem}
-.ice{background:#e8f2ff;color:#205b8d}
-.sun{background:#fff0dc;color:#7e4200}
-.eq{background:#e5f4e9;color:#226141}
-.point{display:block;font-size:1.04rem;font-weight:800}
-.sub{display:block;color:var(--sub);font-size:.89rem;line-height:1.45}
-.compare-note{margin:.65rem 0 .6rem;color:var(--sub);font-size:.88rem}
-.words{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.7rem 0}
-.words div{background:#f3f6f0;border-radius:.52rem;padding:.54rem .64rem}
-.words dt{font-weight:800}
-.words dd{margin:0;color:var(--sub);font-size:.9rem}
-details{margin-top:.7rem;padding-top:.54rem;border-top:1px solid var(--border);font-size:.91rem}
-summary{cursor:pointer;font-weight:750;color:var(--accent)}
-details p{margin:.55rem 0 0}
-details ul{margin:.52rem 0 0;padding-left:1.2rem}
-.quiz-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;align-items:center;margin-bottom:.7rem;color:var(--sub);font-size:.86rem}
-.quiz-top progress{accent-color:var(--accent);width:7rem;height:.54rem}
-#prompt{font-size:clamp(1.11rem,3.4vw,1.4rem);line-height:1.5;margin-bottom:.7rem}
-.options{display:grid;gap:.45rem}
-button{font:inherit;cursor:pointer;border:1px solid #b9ccc1;border-radius:.52rem;padding:.55rem .78rem;min-height:44px;background:#fff;color:var(--ink);font-weight:700}
-.options button{text-align:left}
-button:disabled{cursor:default;opacity:1}
-.options button:not(:disabled):hover{background:#f1f7f1}
-.options button[data-mark="right"]{background:#e2f5e7;border-color:#32834d}
-.options button[data-mark="wrong"]{background:#fff0e2;border-color:#ab653b}
-#feedback:not(:empty){margin-top:.7rem;background:#f2f6ed;padding:.58rem .73rem;border-left:3px solid var(--accent)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.7rem}
-.actions a{font-size:.87rem}
-.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.primary:disabled{background:#edf2ee;border-color:var(--border);color:var(--sub)}
-.takeaway{background:#eaf3e7}
-.takeaway ul{padding-left:1.4rem;margin:0}
-.takeaway li + li{margin-top:.35rem}
-footer{margin-top:1.25rem;font-size:.9rem}
-[hidden]{display:none!important}
-@media(max-width:430px){.wrap{width:calc(100% - 1rem)}.top .wrap{padding-inline:.32rem}.top a{font-size:.8rem}thead th:first-child{width:48%}.place{gap:.38rem}.icon{width:1.55rem;height:1.55rem}.icon svg{width:1.37rem;height:1.37rem}tbody th,tbody td{padding:.58rem .38rem;font-size:.88rem}.place small{font-size:.66rem}.sub{font-size:.8rem}.words{gap:.38rem}.words div{padding:.42rem .47rem}.words dd{font-size:.8rem}}
-</style>
+<link rel="stylesheet" href="./reference-guide.css?v=20261210">
 </head>
-<body>
+<body class="guide">
 <nav class="top" aria-label="サイト内ナビゲーション"><div class="wrap"><a href="./#world">← 一覧に戻る</a><a href="./" lang="en">English Reference</a></div></nav>
 <main class="wrap">
 <header><p class="eyebrow">世界を比べる ／ 季節・天気</p><h1>同じ12月、どんな季節？</h1><p>世界の3つの場所を見比べてみよう。</p></header>
 <section class="box" id="compare" aria-labelledby="compare-title">
 <h2 id="compare-title"><span class="step" aria-hidden="true">1</span>表で比べよう</h2>
-<table><caption>3つの場所の12月</caption><thead><tr><th scope="col">場所</th><th scope="col">季節や気温</th></tr></thead>
+<table class="summary-table"><caption>3つの場所の12月</caption><thead><tr><th scope="col">場所</th><th scope="col">季節や気温</th></tr></thead>
 <tbody>
 <tr><th scope="row"><span class="place"><span class="icon ice"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32M10 16l28 16M10 32l28-16M20 11l4 4 4-4M20 37l4-4 4 4M11 22l5-2-1-5M37 26l-5 2 1 5M11 26l5 2-1 5M37 22l-5-2 1-5"/></g></svg></span><span class="place-text">日本の日本海側<small><ruby>北半球<rt>ほくはんきゅう</rt></ruby></small></span></span></th><td><strong class="point">冬</strong><span class="sub">雪が多い場所もある。</span></td></tr>
 <tr><th scope="row"><span class="place"><span class="icon sun"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 7v5m0 24v5M7 24h5m24 0h5M12 12l4 4m16 16 4 4m0-24-4 4M16 32l-4 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="place-text"><span>オーストラリア<wbr>南部</span><small><ruby>南半球<rt>みなみはんきゅう</rt></ruby></small></span></span></th><td><strong class="point">夏</strong><span class="sub">12月から2月ごろが夏。</span></td></tr>

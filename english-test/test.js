@@ -4,10 +4,10 @@ const $=id=>document.getElementById(id), root=$('workspace'), home=$('home');
 const L=window.ET_LISTEN||[], W=[...(window.ET_WRITTEN8||[]),...(window.ET_WRITTEN7||[])];
 const sets=W.map((w,i)=>({name:w.name,n:i+1,groups:[...(L[i]?.groups||[]),...w.groups]}));
 const tags={
- 'listen-reply':['短い質問への応答','最初の疑問詞と時制をメモし、答えの種類を絞る。','question-words.html'],
- 'listen-table':['音声と図表','聞く前に表の見出しを確認し、人・場所・時刻だけをメモする。','time.html'],
- 'listen-dialog':['対話の聞き取り','最初の案と最後に決まったことを分けて聞く。','everyday-english.html'],
- 'listen-talk':['まとまりのある音声','何が起きたか、なぜか、その後どうしたかの順で短くメモする。'],
+ 'listen-reply':['短い質問への応答','最初の疑問詞と時制に印を付け、答えの種類を絞る。','question-words.html'],
+ 'listen-table':['英文と図表','表の見出しを確認し、人・場所・時刻のどれを問われているかを考える。','time.html'],
+ 'listen-dialog':['対話の読み取り','最初の案と最後に決まったことを分けて読む。','everyday-english.html'],
+ 'listen-talk':['話の内容と英語記述','何が起きたか、なぜか、その後どうしたかの順で短くメモする。'],
  dialogue:['会話の表現','空欄の前後を読み、相手の目的に合う返事を選ぶ。','everyday-english.html'],
  order:['語順','主語と動詞を先に決め、語群を一つずつ当てはめる。','sentence-building.html'],
  cross:['複数の資料の読み取り','会話で出た疑問が、メールやレポートのどこで解決したかを探す。'],
@@ -20,8 +20,15 @@ const tags={
 const groupQs=set=>set.groups.flatMap((g,gi)=>g.questions.map((q,qi)=>({...q,gi,qi})));
 const sum=(a,fn)=>a.reduce((s,o)=>s+fn(o),0);
 const fmt=n=>String(n).padStart(2,'0'), choiceMark=i=>'アイウエオカキクケコ'[i]||String(i+1);
-const storeKey='english-test.scores.v1';
-let scores={};try{const raw=JSON.parse(localStorage.getItem(storeKey)||'{}');scores=Object.fromEntries(Object.entries(raw||{}).filter(([k,v])=>Number(k)>=1&&Number(k)<=10&&v&&typeof v.auto==='number'&&Array.isArray(v.missed)));}catch{}
+const storeKey='english-test.scores.v2';
+const archivedKey='english-test.scores.v1';
+function readScores(key){
+ try {
+  const raw=JSON.parse(localStorage.getItem(key)||'{}');
+  return Object.fromEntries(Object.entries(raw||{}).filter(([k,v])=>Number(k)>=1&&Number(k)<=10&&v&&typeof v.auto==='number'&&Array.isArray(v.missed)));
+ } catch{return {};}
+}
+let scores=readScores(storeKey),archive=readScores(archivedKey);
 let state=null, tickID=0;
 const el=(tag,txt, cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;};
 const txt=(s,cls)=>el('p',s,cls);
@@ -40,6 +47,9 @@ function validSet(s){
 }
 function renderHome(){
  const grid=$('test-cards');grid.replaceChildren();$('home-progress').textContent=Object.keys(scores).length+' / 10 回 受験済み';
+ const history=$('prior-results-list');history.replaceChildren();
+ for(const [n,sc] of Object.entries(archive))history.append(el('li','第'+n+'回：'+(sc.total==null?'暫定 '+(sc.auto+sc.written):sc.total)+' / 60 点'));
+ $('prior-results').hidden=!history.children.length;
  for(let i=0;i<10;i++){
    const s=sets[i], ready=!!s&&validSet(s), card=btn('',()=>showIntro(i),'test-card');
    const t=el('span',fmt(i+1),'number'); t.lang='en';const theme=el('span',s?.name||'読み込みできません','theme');
@@ -48,21 +58,20 @@ function renderHome(){
    card.disabled=!ready;grid.append(card);
  }
 }
-function closeAudio(){root.querySelectorAll('audio').forEach(a=>a.pause());}
-function showHome(){clearInterval(tickID);tickID=0;closeAudio();state=null;root.replaceChildren();root.hidden=true;home.hidden=false;renderHome();$('general-heading').tabIndex=-1;$('general-heading').focus({preventScroll:true});$('general').scrollIntoView({behavior:'instant'});}
+function showHome(){clearInterval(tickID);tickID=0;state=null;root.replaceChildren();root.hidden=true;home.hidden=false;renderHome();$('general-heading').tabIndex=-1;$('general-heading').focus({preventScroll:true});$('general').scrollIntoView({behavior:'instant'});}
 function display(p){home.hidden=true;root.hidden=false;root.replaceChildren(p);goToTop();}
 function showIntro(i){
  const s=sets[i];if(!validSet(s))return;
- const p=appPanel('MOCK EXAM / '+fmt(s.n),'第'+s.n+'回｜'+s.name);
- p.append(txt('まずリスニング4題（20点）、次に筆記4題（40点）。最後にまとめて採点します。本番モードではリスニング・筆記それぞれに制限時間があります。'));
- p.append(txt('音声の途中停止や巻き戻しをしたいときは、練習モードを使ってください。試験中はページを閉じたり移動したりすると、入力内容が消えます。','notice'));
- const modes=el('div',null,'mode-grid');for(const [name,note,isTimed] of [['本番モード','リスニング15分 → 筆記40分。各大問の放送は途中で戻せません。',true],['練習モード','時間制限なし。音声を繰り返し聞いて練習できます。',false]]){
+ const p=appPanel('一般入試','第'+s.n+'回｜'+s.name);
+ p.append(txt('先にリスニングのスクリプト4題（20点）、次に筆記4題（40点）。最後にまとめて採点します。'));
+ p.append(txt('リスニングは音声を流さず、英文を読んで解きます。ページを閉じたり移動したりすると、入力中の解答は消えます。','notice'));
+ const modes=el('div',null,'mode-grid');for(const [name,note,isTimed] of [['時間を計って解く','スクリプト読解15分 → 筆記40分',true],['時間を計らずに解く','時間制限なし',false]]){
   const b=btn('',()=>start(i,isTimed),isTimed?'primary':'');b.append(el('strong',name),el('small',note));modes.append(b);
  }
  p.append(modes);display(p);
 }
 function start(i,timed){
- const s=sets[i];state={i,s,timed,part:0,active:0,ans:{},played:new Set(),audioCache:{},manual:{},started:true,deadline:Date.now()+15*60*1000};
+ const s=sets[i];state={i,s,timed,part:0,active:0,ans:{},manual:{},started:true,deadline:Date.now()+15*60*1000};
  renderExam();if(timed)tickID=setInterval(refreshClock,350);refreshClock();
 }
 function refreshClock(){
@@ -97,30 +106,11 @@ function material(g, box){
  }
  showTable(g,box);
 }
-function addAudio(g,box,gi,{practice=false}={}){
- if(!g.audio)return;
- if(!practice&&state.part){box.append(txt('本番モードでは筆記に進んだあと、リスニングの解答は直せますが、音声は再生できません。','muted'));return;}
- if(practice){
-  const a=el('audio');a.controls=true;a.preload='none';a.src=g.audio;a.setAttribute('aria-label',g.title+'の音声');box.append(a);
-  a.addEventListener('error',()=>a.after(txt('音声が開けません。接続を確認してから、もう一度この問題を開いてください。','notice')),{once:true});
-  return;
- }
- if(!state.audioCache[gi]){const a=el('audio');a.preload='none';a.src=g.audio;state.audioCache[gi]=a;}
- const a=state.audioCache[gi], l=txt('','muted');l.setAttribute('role','status');
- const b=btn(state.played.has(gi)?'再生済み':'音声を再生 ▶',async()=>{
-  if(state.played.has(gi))return;
-  const activeState=state;
-  b.disabled=true;l.textContent='音声を読み込み中…';
-  root.querySelectorAll('[data-exam-nav]').forEach(x=>x.disabled=true);
-  try{
-   await a.play();if(state!==activeState||state.part||!state.started){a.pause();return;}
-   state.played.add(gi);b.textContent='再生中 ▶';l.textContent='放送が終わるまでこの大問を開いておこう。';
-  }catch{b.disabled=false;l.textContent='音声を再生できませんでした。接続・音量を確認して再試行してください。';root.querySelectorAll('[data-exam-nav]').forEach(x=>x.disabled=false);}
- },'primary');
- b.disabled=state.played.has(gi);
- a.onended=()=>{b.textContent='再生済み';l.textContent='この大問の放送は終わりました。次の大問に進めます。';root.querySelectorAll('[data-exam-nav]').forEach(x=>x.disabled=false);};
- a.onerror=()=>{state?.played.delete(gi);b.disabled=false;b.textContent='音声を再試行 ▶';l.textContent='音声を読み込めませんでした。接続を確かめてください。';root.querySelectorAll('[data-exam-nav]').forEach(x=>x.disabled=false);};
- box.append(b,a,l);
+function addScript(g, box){
+ if(!g.transcript)return;
+ const wrap=el('div',null,'passage script');
+ const body=txt(g.transcript);body.lang='en';
+ wrap.append(el('h3','英文スクリプト'),body);box.append(wrap);
 }
 function answerField(q, got, update, idPrefix='q'){
  const box=el('fieldset',null,'question');box.id=idPrefix+'-'+q.id;
@@ -161,31 +151,30 @@ function answerField(q, got, update, idPrefix='q'){
 }
 function moveWritten(){
  if(!state?.started)return;
- closeAudio();for(const a of Object.values(state.audioCache))a.pause();
+ 
  state.part=1;state.active=4;state.deadline=Date.now()+40*60*1000;renderExam();refreshClock();
 }
 function renderExam(){
  const s=state.s,g=s.groups[state.active], gi=state.active;
  const wrapper=el('div');
- const header=el('div',null,'workspace-head');header.append(appTitle('MOCK EXAM / '+fmt(s.n),'第'+s.n+'回｜'+s.name),btn('中断',()=>{if(confirm('入力中の解答を消して、模試一覧に戻りますか？'))showHome();}));wrapper.append(header);
- const strip=el('div',null,'exam-bar'), part=el('strong',(state.part?'筆記':'リスニング')+' / '+(state.timed?'本番':'練習'));
+ const header=el('div',null,'workspace-head');header.append(appTitle('一般入試','第'+s.n+'回｜'+s.name),btn('中断',()=>{if(confirm('入力中の解答を消して、模試一覧に戻りますか？'))showHome();}));wrapper.append(header);
+ const strip=el('div',null,'exam-bar'), part=el('strong',(state.part?'筆記':'スクリプト読解')+' / '+(state.timed?'時間あり':'時間なし'));
  const done=el('span',groupQs(s).filter(q=>filled(state.ans[q.id])).length+' / '+groupQs(s).length+' 入力済み');done.id='answer-count';
  const clock=el('span',state.timed?'00:00':'時間制限なし','clock');clock.id='time-left';strip.append(part,clock,done);wrapper.append(strip);
  const nav=el('nav',null,'tabbar');nav.setAttribute('aria-label','大問を選ぶ');
- for(let j=0;j<(state.part?8:4);j++){const label=j<4?'聴 '+(j+1):'筆 '+(j-3);
+ for(let j=0;j<(state.part?8:4);j++){const label=j<4?'読 '+(j+1):'筆 '+(j-3);
   const b=btn(label,()=>{state.active=j;renderExam();});b.setAttribute('aria-current',String(j===gi));b.dataset.examNav='1';nav.append(b);
  }wrapper.append(nav);
- const p=el('div',null,'panel'),h=el('h2',g.title);p.append(h);material(g,p);
- addAudio(g,p,gi,{practice:!state.timed});
+ const p=el('div',null,'panel'),h=el('h2',g.title);p.append(h);material(g,p);addScript(g,p);
  g.questions.forEach((q,qi)=>p.append(answerField({...q,qi},state.ans[q.id],v=>saveAnswer(q,v))));
  const control=el('div',null,'toolbar');
  const navButton=(t,fn,cls)=>{const a=btn(t,fn,cls);a.dataset.examNav='1';return a;};
  if(gi>0)control.append(navButton('前の大問',()=>{state.active=gi-1;renderExam();}));
  if(gi<(state.part?7:3))control.append(navButton('次の大問 →',()=>{state.active=gi+1;renderExam();},'primary'));
- else if(!state.part)control.append(navButton('筆記へ進む →',()=>{if(!state.timed||confirm('筆記の40分を開始しますか？ リスニングの音声は再生できません。'))moveWritten();},'primary'));
+ else if(!state.part)control.append(navButton('筆記へ進む →',()=>{if(!state.timed||confirm('筆記の40分を開始しますか？'))moveWritten();},'primary'));
  else control.append(navButton('提出して答え合わせ',()=>submit(false),'primary'));
  if(state.part&&gi!==7)control.append(navButton('提出して答え合わせ',()=>submit(false)));
- p.append(control);wrapper.append(p);closeAudio();display(wrapper);refreshClock();
+ p.append(control);wrapper.append(p);display(wrapper);refreshClock();
 }
 function norm(a){
  return String(a??'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[。．.!?？！、,]/g,'').replace(/\s+/g,' ').trim();
@@ -230,7 +219,7 @@ function submit(auto){
  if(!state?.started)return;
  const missing=groupQs(state.s).filter(q=>!filled(state.ans[q.id])).length;
  if(!auto&&!confirm((missing?missing+'問が未入力です。':'解答を確認しました。')+'提出して答え合わせをしますか？'))return;
- state.started=false;state.timedOut=auto;clearInterval(tickID);tickID=0;closeAudio();for(const a of Object.values(state.audioCache))a.pause();
+ state.started=false;state.timedOut=auto;clearInterval(tickID);tickID=0;
  groupQs(state.s).forEach(q=>{const v=state.ans[q.id];if(scoreOne(q,v)===null&&(!filled(v)||(q.starters&&!v?.body?.trim())))state.manual[q.id]=0;});
  showResult();
 }
@@ -248,7 +237,7 @@ function tally(){
  return {sc,pending};
 }
 function showResult(){
- const s=state.s, p=appPanel('RESULT / '+fmt(s.n),'第'+s.n+'回｜答え合わせ');
+ const s=state.s, p=appPanel('採点','第'+s.n+'回｜答え合わせ');
  if(state.timedOut)p.append(txt('時間になったため、自動で提出しました。','notice'));
  p.append(txt('選択・決まった答えは自動採点。自由記述は例と基準を見ながら点を選ぼう。言い換えなどで正誤が異なるときは先生にも確認してください。'));
  const board=el('div',null,'scoreboard'), scoreValue=el('div',null,'score-value'), scoreBreak=el('div'), pendingText=el('div');board.append(scoreValue,scoreBreak,pendingText);p.append(board);
@@ -259,14 +248,13 @@ function showResult(){
   scores[s.n]=sc;
   scoreValue.textContent=sc.total==null?'暫定 '+(sc.auto+sc.written)+' / 60 点':sc.total+' / 60 点';
   scoreBreak.textContent='自動採点 '+sc.auto+' / '+sc.maxAuto+' 点　｜　自己採点 '+sc.written+' / '+sc.maxWritten+' 点';
-  pendingText.textContent=pending.length?'自己採点が残り '+pending.length+' 問です。未採点は暫定得点に含みません。':'リスニング '+sc.listening+' / 20 点　｜　筆記 '+sc.reading+' / 40 点';
+  pendingText.textContent=pending.length?'自己採点が残り '+pending.length+' 問です。未採点は暫定得点に含みません。':'スクリプト読解 '+sc.listening+' / 20 点　｜　筆記 '+sc.reading+' / 40 点';
   storage.textContent=persist()?'成績と復習する問題番号を、このブラウザに記録しました。':'この環境では成績を端末に記録できません。ページを閉じると消えます。';
   if(reached||Object.keys(scores).length===10)weak.textContent='10回分の総仕上げへ →';
  }
  s.groups.forEach((g,gi)=>{
   const details=el('details'),summary=el('summary',g.title);details.append(summary);
-  if(g.transcript){const t=el('details'), sum=el('summary','音声の台本を読む'),text=el('div',null,'passage');text.append(txt(g.transcript));t.append(sum,text);details.append(t);}
-  addAudio(g,details,gi,{practice:true});material(g,details);
+  material(g,details);addScript(g,details);
   let hasManual=false;
   g.questions.forEach((qu,qi)=>{
    const q={...qu,qi},v=state.ans[q.id],earned=scoreOne(q,v);
@@ -290,7 +278,7 @@ function collected(filter){
 }
 function openReview(filter){
  const prev=state?.s&&state.started===false?state:null;
- const p=appPanel('REVIEW / 弱点対策',filter?'第'+filter+'回｜次に練習すること':'弱点対策・総仕上げ',filter&&prev?'採点結果へ戻る':'模試一覧へ戻る',filter&&prev?()=>{state=prev;showResult();}:showHome);
+ const p=appPanel('復習',filter?'第'+filter+'回｜次に練習すること':'弱点対策・総仕上げ',filter&&prev?'採点結果へ戻る':'模試一覧へ戻る',filter&&prev?()=>{state=prev;showResult();}:showHome);
  const entries=Object.entries(collected(filter)).sort((a,b)=>b[1].length-a[1].length);
  const n=Object.keys(scores).length;
  if(filter)p.append(txt('今回、満点にならなかった問題を種類別に並べました。多いものから練習してみよう。'),btn('全回の成績・弱点を見る',()=>openReview()));
@@ -305,7 +293,7 @@ function openReview(filter){
   const assessed=Object.values(scores).filter(x=>Number.isFinite(x.total));
   const closing=el('div',null,'notice');closing.append(el('strong','本番前の仕上げ'));
   if(assessed.length)closing.append(txt('自己採点まで済んだ '+assessed.length+' 回の平均：'+(sum(assessed,x=>x.total)/assessed.length).toFixed(1)+' / 60 点'));
-  const steps=el('ol');['復習する問題が多い分野を1つ選び、根拠を言えるまで解き直す。','英作文は意見・理由・具体例をそろえ、最初の指定文を除いて30語以上あるか確認する。','最後にもう一度、本番モードで時間配分を確かめる。'].forEach(s=>steps.append(el('li',s)));closing.append(steps);p.append(closing);
+  const steps=el('ol');['復習する問題が多い分野を1つ選び、根拠を言えるまで解き直す。','英作文は意見・理由・具体例をそろえ、最初の指定文を除いて30語以上あるか確認する。','最後に時間を計って解き、時間配分を確かめる。'].forEach(s=>steps.append(el('li',s)));closing.append(steps);p.append(closing);
  }
  if(entries.length){
   const cards=el('div',null,'review-grid');
@@ -323,11 +311,11 @@ function openReview(filter){
     if(items.length)u.append(btn(label,()=>openDrill(tag,items,0)));
   }d.append(u);p.append(d);
  }
- closeAudio();display(p);
+ display(p);
 }
 function openDrill(key,items,index,filter){
- const p=appPanel('DRILL / '+(index+1)+' OF '+items.length,tags[key]?.[0]||'解き直し','弱点対策へ戻る',()=>openReview(filter));const {set,q,group}=items[index];
- p.append(txt('第'+set.n+'回｜'+group.title,'muted'));material(group,p);addAudio(group,p,q.gi,{practice:true});
+ const p=appPanel((index+1)+' / '+items.length+' 問',tags[key]?.[0]||'解き直し','弱点対策へ戻る',()=>openReview(filter));const {set,q,group}=items[index];
+ p.append(txt('第'+set.n+'回｜'+group.title,'muted'));material(group,p);addScript(group,p);
  let value;const field=answerField(q,undefined,v=>{value=v;},'drill');p.append(field);
  const feedback=el('div');feedback.setAttribute('role','status');
  const row=el('div',null,'toolbar'),check=btn('答え合わせ',()=>{
@@ -335,11 +323,10 @@ function openDrill(key,items,index,filter){
   feedback.replaceChildren(resultInfo(q,group,value,scoreOne(q,value)));field.disabled=true;check.disabled=true;fwd.hidden=false;
  },'primary');
  const fwd=btn(index+1<items.length?'次を解く →':'弱点対策に戻る',()=>{if(index+1<items.length)openDrill(key,items,index+1,filter);else openReview(filter);});fwd.hidden=true;
- row.append(check,fwd);p.append(row,feedback);closeAudio();display(p);
+ row.append(check,fwd);p.append(row,feedback);display(p);
 }
 window.addEventListener('beforeunload',event=>{if(state?.started){event.preventDefault();event.returnValue='';}});
-$('erase').addEventListener('click',()=>{if(!Object.keys(scores).length||!confirm('このブラウザに保存した模試成績をすべて消しますか？'))return;scores={};try{localStorage.removeItem(storeKey);}catch{}renderHome();});
+$('erase').addEventListener('click',()=>{if((!Object.keys(scores).length&&!Object.keys(archive).length)||!confirm('このブラウザに保存した模試成績をすべて消しますか？'))return;scores={};archive={};try{localStorage.removeItem(storeKey);localStorage.removeItem(archivedKey);}catch{}renderHome();});
 $('show-review').addEventListener('click',()=>openReview());
-const vol=$('volume-audio');vol.src='./audio/sound-check.mp3';vol.addEventListener('error',()=>{$('volume-error').hidden=false;});
 renderHome();
 })();

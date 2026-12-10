@@ -26,30 +26,90 @@ function switchRoute(focus=false){
 addEventListener('hashchange',()=>switchRoute(true));
 switchRoute();
 
+const mc=(prompt,choices,key,why,skill)=>[prompt,choices,key,why,skill];
+const fill=(prompt,key,why,skill)=>[prompt,null,key,why,skill];
+const grammar=(p,c,k,w)=>mc(p,c,k,w,'文法');
+const order=(p,k,w)=>fill(p,k,w,'語句整序');
+const write=(p,k,w)=>fill(p,k,w,'英作文');
+const read=(p,c,k,w)=>mc(p,c,k,w,'長文読解');
 const tests=[
-{title:'A：語順・文法とお知らせの読み取り',
-passage:'Riverside Science Fair\nSaturday, June 13  •  Opening: 10:00 a.m.\n10:15  Build a paper bridge (Room 4, ages 12+)\n11:00  Watch a robot show (Main Hall, all ages)\n11:30  Make a solar car (Room 2, ages 12+)\nThe robot show is free. To join either workshop, reserve online by Thursday. Bring a pencil for the solar car workshop.',
+{title:'第1回｜学校の菜園と修理イベント',
+reading:{
+  11:{title:'問12〜16の英文：A Quiet Corner',text:`Last spring, students at Midori Junior High School wanted to make a garden. They chose a sunny place beside the entrance because many people could see it. They bought plants with money from the school festival and put them in six large boxes. For the first two weeks, many students came to help. By June, however, only Yui and Noah were still watering the plants. Some of the plants died.
+
+At first, Yui thought that her classmates were no longer interested. Noah asked several of them instead. A student said, “I wanted to help, but I didn't know when it was my turn.” Another said there was no place to leave a message when she had to go home early. The two students made a weekly list and put it near the classroom door. Each pair chose one day, and anyone who could not help could write a note. This made the work easier, but the boxes near the entrance still became too hot in the afternoon.
+
+Their science teacher suggested moving two boxes to a quiet corner behind the gym. The students decided to compare the two places for a month. They used the same kind of plant in both places and gave each box the same amount of water. The plants behind the gym grew better. The corner got morning sun, but it stayed cooler later in the day.
+
+The class moved the other boxes in July. Fewer visitors walked past the new garden, but the students put up a small sign to show the way. Yui was pleased with the plants, but she was more pleased that many classmates had started working together again.`},
+  16:{title:'問17〜20の英文：Repair Day',text:`The town library will hold a Repair Day next Saturday. Volunteers will help visitors repair small bags and clothes. The first session begins at 10:00 and ends at 11:30. The second session runs from 1:00 to 2:30. You may come to only one session, and you must bring just one item. If you are under twelve, an adult must stay with you. You can use our tools, but you should bring any extra buttons or cloth that you want to use.
+
+There is no fee. However, places are limited. Book by Thursday evening and tell us which item you will bring. If you cannot come, please cancel online by Friday noon so we can offer your place to another person.
+
+The library will not repair phones or other things that use electricity. This event is about learning, so you will work with a volunteer rather than leave your item and come back for it later.`}
+},
 q:[
-['空欄に入る語は？ I have lived in this town ___ 2022.',['since','for','at','during'],0,'2022は継続が始まった時点なので since。','文法'],
-['「昨日、写真を何枚撮りましたか。」に合う文は？',['How many photos you took yesterday?','How many photos did you take yesterday?','How many photo did you take yesterday?','How much photos do you take yesterday?'],1,'How many ＋複数名詞、過去の疑問文は did ＋主語＋動詞の原形。','語順'],
-['空欄に入る語は？ This book ___ by a high school student.',['writes','wrote','was written','has writing'],2,'「書かれた」という受け身は be動詞＋過去分詞。','文法'],
-['語を並べて「私はいつ出発すればよいか分かりません。」を英文に。（don’t / I / know / leave / to / when）',null,["I don't know when to leave","I do not know when to leave"],'when to leave は「いつ出発すればよいか」。','語順'],
-['無料で、年齢制限のない催しは？',['Build a paper bridge','Watch a robot show','Make a solar car','All three events'],1,'Watch a robot show の横に all ages、下に free とある。','資料読み取り'],
-['12歳の生徒がソーラーカーを作る。予約はいつまで？',['Wednesday','Thursday','Friday','Saturday'],1,'どちらの工作も reserve online by Thursday（木曜までにオンライン予約）。','資料読み取り'],
-['ロボットショーは何時に始まる？（時刻を書く）',null,['11:00','11:00 am','11','11 am','11:00 a.m.','11時','午前11時','11時00分','午前11時00分','eleven','eleven am','eleven o’clock','11 o’clock'],'Watch a robot show の開始時刻は11:00。','資料読み取り'],
-['ソーラーカー作りに持参する物は？',['Paper','A robot','A pencil','A bridge'],2,'最後の文 Bring a pencil が手がかり。','資料読み取り']
+ grammar('空欄に入る最も適切な語は？　We have used this room ___ the new library opened.',['for','until','since','during'],2,'後ろは「新しい図書館が開いた」という継続の起点。since が合う。'),
+ grammar('空欄に入る最も適切な語は？　The pictures ___ by my sister will be shown at the festival.',['drawing','drawn','drew','draw'],1,'pictures を後ろから説明する過去分詞。「姉（妹）によって描かれた写真・絵」。'),
+ grammar('空欄に入る最も適切な語は？　The bag was ___ heavy for me to carry by myself.',['so','enough','such','too'],3,'too ＋ 形容詞 ＋ to で「…するには〜すぎる」。'),
+ grammar('空欄に入る最も適切な語は？　Do you know why the train ___ late this morning?',['was','did','was it','did it'],0,'why から後ろは文の一部。the train was late の順にする。'),
+ grammar('空欄に入る最も適切な語は？　If it ___ tomorrow, the team will practice in the gym.',['will rain','rains','rained','is raining yesterday'],1,'未来の条件を表す if の節では、ここでは現在形 rains を用いる。'),
+ order('「彼女は私にそのポスターをどこに置けばよいか教えてくれました。」　語をすべて1回ずつ使う。（me / put / where / to / she / the poster / told）',['She told me where to put the poster'],'tell ＋人のあとに where to put（どこに置けばよいか）を続ける。'),
+ order('「これは私が昨日見つけた鍵です。」　語をすべて1回ずつ使う。（the key / found / yesterday / I / this / that / is）',['This is the key that I found yesterday','This is the key that yesterday I found'],'the key の後ろの that I found ... が、その鍵を説明する。'),
+ order('「私はその質問にどう答えてよいか分かりませんでした。」　語をすべて1回ずつ使う。（the question / did not / answer / know / I / to / how）',['I did not know how to answer the question',"I didn't know how to answer the question"],'did not のあとは原形 know。how to answer が「どう答えるか」。'),
+ order('「その店は朝早く開いていたので、私たちは水を買うことができました。」　語をすべて1回ずつ使う。（opened / water / the shop / we / because / could / early / buy）',['We could buy water because the shop opened early','Because the shop opened early, we could buy water'],'could のあとに原形 buy。理由の because は文の前にも後ろにも置ける。'),
+ write('「私たちが駅に着いたとき、雨が降っていました。」を英語にしなさい。arrive, rain, station を用い、雨の部分は過去進行形にすること。',['It was raining when we arrived at the station','When we arrived at the station, it was raining'],'到着は arrived、進行中だった雨は it was raining。雨の主語には it を用いる。'),
+ write('「この町を訪れたことがありますか。」を英語にしなさい。ever, visit, town を用い、現在完了で書くこと。',['Have you ever visited this town?'],'経験を表す疑問文は Have you ever ＋ 過去分詞 …?。'),
+ read('クラスは、なぜ最初に入口付近を選んだか。',['日当たりと人目につきやすさ','先生に勧められたから','入口は午後涼しかったから','自由に水道が使えたから'],0,'第1段落で sunny place と many people could see it の両方が示される。'),
+ read('Noah が話を聞いた生徒たちについて、本文に合うものはどれか。',['園芸に飽きていた','当番や連絡の仕方が分かりにくかった','全員が早く帰宅する必要があった','家から植物を持って来られなかった'],1,'当番がいつか分からない、早く帰る日に連絡する場所がない、という二つの声を確認する。'),
+ read('二つの場所を比べる際、同じにした条件として本文にあるものはどれか。',['午後の日光と気温','箱の置き場所と水の量','植物の種類と各箱への水の量','訪れる人の数と植物の種類'],2,'第3段落の the same kind of plant と the same amount of water。'),
+ read('本文の流れに合う順序はどれか。A：当番の表を作る　B：箱の一部を移す　C：残りの箱を移す　D：植物が枯れる。',['A → B → D → C','B → D → C → A','D → C → A → B','D → A → B → C'],3,'6月に植物が枯れ、原因を聞いて当番表を作る。その後、比較のため一部を移し、結果を見て残りを移した。'),
+ read('本文の結びで、Yuiが特にうれしく感じたことはどれか。',['植物が学校祭に間に合った','見学者が以前より増えた','生徒たちが再び協力し始めた','自分とNoahだけで庭を維持できた'],2,'最終文の more pleased that many classmates had started working together again が理由。'),
+ read('11歳の子が午後の回に参加するとき、必要なことはどれか。',['自分の道具を全て持っていく','大人にその場にいてもらう','午前の回にも参加する','二つの物を持っていく'],1,'under twelve では大人が付き添う。道具は使え、参加は一回、持参品は一つ。'),
+ read('予約を取り消す場合の締切はどれか。',['Thursday evening','Friday evening','Saturday morning','Friday noon'],3,'予約は木曜の夜まで、取り消しは金曜正午まで。二つの締切を区別する。'),
+ read('イベントでできることはどれか。',['ボランティアと一緒に修理する','スマートフォンを直してもらう','荷物を預けて夕方取りに来る','午前と午後の両方に参加する'],0,'本文後半は work with a volunteer として、預ける方式と区別している。'),
+ read('木曜日までの予約で伝える必要があることはどれか。',['困っている作業を手伝える人の数','家で使える電気機器の種類','持って行く物','図書館へ着く交通手段'],2,'tell us which item you will bring が予約時の指示。')
 ]},
-{title:'B：語彙・会話とメールの読み取り',
-passage:'To: Rui\nFrom: Sara\nSubject: Book collection\n\nWe collected 42 books last month. Our goal this month is 60, and 48 books are already here. Please bring English picture books, not textbooks. The collection box is now by the library door. On rainy days, it will be in the school office. The last day is Friday, and we will count the books after school that day. Can you help us count them?',
+{title:'第2回｜橋の写真展と英語ガイド',
+reading:{
+  11:{title:'問12〜16の英文：One Bridge, Many Stories',text:`In October, Emi's class began a project about old places in their town. Everyone had to choose one place and prepare something for a public exhibition at the library. Emi chose a narrow bridge over a small river. She crossed it every week on her way to basketball practice, but she had never stopped to look at it carefully.
+
+Emi's first plan was to make a poster with dates from an old book. At home, however, her grandmother showed her a photograph. It was taken in the 1980s, and children were standing on the bridge with small bags. “We were going to a market,” her grandmother said. “There was no bus in our part of town then.” Emi realized that the bridge had meant different things to different people.
+
+She decided to talk to people who used it today. A runner told her it was a quiet place to exercise. A worker said he took another road because the bridge was not wide enough for his work van. Two elementary school students used it as a place to wait for their friends. Emi wrote down these different uses, but she did not write anyone's name on her poster. She asked each person if she could use the story before she put it in the exhibition.
+
+The library asked the students to add one question for visitors. Emi wrote, “What is one place in town that has changed for you?” At first, she expected people to name only buildings that had changed. Instead, some wrote about a place that looked the same but felt different after they made a new friend or stopped going there every day. Emi understood that the meaning of a place can change even when the place itself does not.`},
+  16:{title:'問17〜20の英文：Youth Museum Guide',text:`To: Aya and Lewis
+From: Ms. Patel
+Subject: Sunday museum visit
+
+Thank you for offering to be student guides. Please arrive at the east entrance at 9:20. The museum opens to visitors at 10:00. You will take a short practice walk before that. You don't need to learn the whole speech by heart. Use your notes for important names and dates, but try to look at the visitors as you speak.
+
+Aya, please show the first group the map at the entrance. Lewis, please meet the second group at the old clock. If there are more than fifteen visitors in one group, do not move to the small room. Use the large hall instead. In the hall, start with the model train and show the old photographs at the end.
+
+The last tour finishes at noon. Bring your lunch only if you plan to stay for the afternoon workshop. There will be water, but there will not be a place to buy food.`}
+},
 q:[
-['空欄に入る語は？ The sign was so small that I could ___ read it.',['always','hardly','usually','also'],1,'hardly は「ほとんど〜ない」。so small が手がかり。','語彙・会話'],
-['会話の続きとして自然なものは？ A: Would you mind closing the window? B: ___',['I have a window.','I closed at six.','Not at all. I’ll close it.','It goes straight.'],2,'Would you mind ～? は丁寧な依頼。Not at all. に続けて行動を伝える。','語彙・会話'],
-['空欄に入る語は？ Please ___ me know when you arrive.',['make','let','take','help to'],1,'let me know は「私に知らせる」というまとまり。','語彙・会話'],
-['語を並べて「あなたがどこに住んでいるか教えてください。」を英文に。（live / me / please / tell / where / you）',null,['Please tell me where you live','Tell me where you live please'],'where you live では主語 you のあとに動詞 live。','語順'],
-['今月の目標まであと何冊？（数を入力）',null,['12','twelve','12冊','12 books','twelve books'],'目標60冊から、すでにある48冊を引く。先月分の42冊は使わない。','資料読み取り'],
-['雨の日、箱はどこにある？',['By the library door','In the school office','In Sara’s classroom','Near the school gate'],1,'On rainy days の次に in the school office とある。','資料読み取り'],
-['集めている本はどれ？',['English textbooks','Japanese comic books','English picture books','Science magazines'],2,'English picture books, not textbooks と書かれている。','資料読み取り'],
-['SaraはRuiに何を手伝ってほしい？',['Read the books on Friday morning','Move the box to the library','Buy more books','Count the books after school on Friday'],3,'最後の2文にいつ、何をしてほしいかが書かれている。','資料読み取り']
+ grammar('空欄に入る最も適切な語は？　Could you tell me ___ younger students can join this club?',['whose','whether','which','what'],1,'whether は「〜かどうか」。後ろには younger students can join の語順。'),
+ grammar('空欄に入る最も適切な語は？　The boy ___ my brother a pencil is from another class.',['gave','was giving','giving','give'],2,'giving ... が直前の boy を説明し、文全体の動詞は is。'),
+ grammar('空欄に入る最も適切な語は？　This is the first time I ___ a star through a telescope.',['have seen','see yesterday','have seeing','am seen'],0,'This is the first time … は「…するのは初めて」。今までの経験なので have seen。'),
+ grammar('空欄に入る最も適切な語は？　I would go to the library with you if I ___ time now.',['will have','have had','has','had'],3,'今は時間がない想定の if 節で、仮定の過去形 had を使う。'),
+ grammar('「この机はあの机ほど重くありません。」　This desk is not as heavy ___ that one.',['than','from','as','to'],2,'not as ＋形容詞＋ as で「…ほど〜ではない」。'),
+ order('「読書は私たちが世界について学ぶ助けになります。」　語をすべて1回ずつ使う。（learn / reading / about the world / helps / us）',['Reading helps us learn about the world'],'help ＋人＋原形で「人が〜するのを助ける」。'),
+ order('「駅まで歩いていくのに何分かかりますか。」　語をすべて1回ずつ使う。（does / walk / it / take / how many minutes / to / to the station）',['How many minutes does it take to walk to the station?'],'How many minutes does it take to ...? の順。二つの to の働きに注目する。'),
+ order('「私たちが先週話した女性は科学の先生です。」　語をすべて1回ずつ使う。（a science teacher / talked / the woman / last week / is / who / we / to）',['The woman who we talked to last week is a science teacher'],'who we talked to last week が the woman を説明する。'),
+ order('「私が帰宅するまでドアを開けないでください。」　語をすべて1回ずつ使う。（the door / home / until / I / please / do not / come / open）',['Please do not open the door until I come home','Do not open the door until I come home please',"Please don't open the door until I come home","Don't open the door until I come home please"],'until は「…するまで」。please は文頭のほか、間を置いて文末にも置ける。'),
+ write('「この写真は私の祖父によって撮られました。」を英語にしなさい。photo, take, grandfather を用い、過去の受け身で書くこと。',['This photo was taken by my grandfather'],'was taken（撮られた）と by my grandfather（私の祖父によって）。'),
+ write('「もし私があなたなら、そのことを先生に尋ねるでしょう。」を英語にしなさい。If I were you で始め、would, ask, teacher, about it を用いること。',['If I were you, I would ask a teacher about it','If I were you, I would ask the teacher about it','If I were you, I would ask my teacher about it','If I were you, I’d ask a teacher about it','If I were you, I’d ask the teacher about it','If I were you, I’d ask my teacher about it'],'仮定法 If I were you の主節は I would ＋動詞の原形。ask 人 about it の語順。'),
+ read('Emiは展覧会の準備をする前、橋を何のために使っていたか。',['練習場所への通り道','写真撮影の場所','市場で買った荷物を置く場所','ランニングをする場所'],0,'第1段落の on her way to basketball practice。ランニングは別の人の話。'),
+ read('祖母の写真を見て、Emiは何に気づいたか。',['橋は1980年代に建て直された','橋を渡る人の目的はいつも同じだった','同じ橋でも人によって意味が違った','当時の子どもはバスで市場へ行った'],2,'第2段落の最後の different things to different people。'),
+ read('今日の橋の利用について、本文に合うものはどれか。',['運動する人は橋が騒がしいと感じた','仕事用の車には橋の幅が足りなかった','小学生は橋で買い物をした','Emiの祖母が現在も毎日橋を渡る'],1,'仕事用の van が通るには not wide enough とある。'),
+ read('Emiが展示のために行ったことはどれか。',['話を使う前に本人の許可を得た','話してくれた人全員の名前を公開した','聞いた話は使わず、本にある日付だけを使った','来場者が答える質問を三つ作った'],0,'第3段落の asked each person if she could use the story。ポスターには名前を書かなかった。'),
+ read('訪問者の答えからEmiが学んだことはどれか。',['昔からある場所は大切にされなくなる','建物そのものが変わらなければ意味も変わらない','場所の歴史を知るには写真だけでよい','場所が変わらなくても、自分にとっての意味は変わることがある'],3,'最終段落の具体例と最後の文が同じ考えを示している。'),
+ read('生徒ガイドが最初にすることはどれか。',['時計の前で来館者に会う','東入口に集合する','大ホールで電車の模型を見せる','午後の実習に参加する'],1,'9:20 に east entrance に着くように、という最初の指示。'),
+ read('案内をするときにMs. Patelが勧めているのはどれか。',['原稿を全部覚えてから話す','大切な名前でもメモは見ない','メモを使うが来館者にも目を向ける','メモだけを読んで来館者を見ない'],2,'Use your notes のあとに look at the visitors とある。'),
+ read('17人のグループを案内する場合、どこで何から始めるか。',['小さな部屋で古い写真','小さな部屋で電車の模型','大ホールで古い写真','大ホールで電車の模型'],3,'15人を超えるので large hall を使用し、model train から始める。'),
+ read('午後の実習にも残る生徒への指示はどれか。',['昼食を持参する','飲料水を買う','正午より前に帰る','入館前に売店で食事を注文する'],0,'午後まで残る場合は Bring your lunch。水は用意されるが、食べ物は買えない。')
 ]}];
 const format=secs=>String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
 const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?。、！？]/g,'').replace(/\s+/g,' ').trim();
@@ -60,10 +120,12 @@ $('#private-setup').addEventListener('submit',event=>{
   clearInterval(examTimer);mount.replaceChildren();
   const top=d('div',null,{className:'exam-top'}), title=d('h4',test.title), time=d('span',mins?'制限時間 '+format(mins*60):'時間制限なし',{className:'timer'});
   time.setAttribute('role','timer');top.append(title,time);
+  const groups={0:'1．文法',5:'2．語句整序',9:'3．英作文',11:'4．長文読解'};
   const form=d('form',null,{autocomplete:'off'}), fields=[], result=d('section');
   result.hidden=true;
   for(const [i,[prompt,choices]] of test.q.entries()){
-    if(i===4){const passage=d('div',test.passage,{className:'passage',lang:'en'});form.append(d('h4','問5〜8の資料'),passage);}
+    if(groups[i])form.append(d('h5',groups[i],{className:'test-group'}));
+    if(test.reading[i]){const reading=test.reading[i], passage=d('div',reading.text,{className:'passage',lang:'en'});form.append(d('h6',reading.title,{className:'passage-title'}),passage);}
     const field=d('fieldset',null,{className:'test-question'}),legend=d('legend',String(i+1)+'．'+prompt);
     field.append(legend);
     if(choices)choices.forEach((choice,j)=>{
@@ -74,29 +136,32 @@ $('#private-setup').addEventListener('submit',event=>{
     fields.push(field);form.append(field);
   }
   const grade=d('button','答え合わせ',{type:'submit'});form.append(grade);
-  mount.append(top,d('p','1問1点。答え合わせを押すまで答えは表示されません。時間切れの場合は、そこまでの解答で採点します。',{className:'small'}),form,result);
+  mount.append(top,d('p','全20問、1問5点（この練習の配点）。時間切れの場合は、そこまでの解答で採点します。英作文で画面の解答例以外の言い方をした場合は、採点後に解説と照らし合わせてください。',{className:'small'}),form,result);
   jump(title);
   let finished=false;
   function finish(expired=false){
     if(finished)return;finished=true;clearInterval(examTimer);
     if(expired)time.textContent='時間終了';
-    const answer=new FormData(form), misses=new Set(), list=d('ol',null,{className:'grading'});
+    const answer=new FormData(form), results=new Map(), list=d('ol',null,{className:'grading'});
     let points=0;
     test.q.forEach(([prompt,choices,key,why,skill],i)=>{
       const value=answer.get('private-'+i)??'';
       const right=choices?value===String(key):key.map(normal).includes(normal(value));
-      if(right)points++;else misses.add(skill);
+      const record=results.get(skill)||{got:0,total:0};record.total+=5;if(right){record.got+=5;points+=5;}results.set(skill,record);
       const summary=choices?choices[key]:key[0], review=d('li');
       review.append(d('strong',right?'正解':'見直そう',{className:right?'correct':'incorrect'}),document.createTextNode(' ｜ '+prompt),d('p','あなたの答え：'+(value?(choices?choices[Number(value)]:value):'未記入')+' ／ 正解例：'+summary+'。 '+why));list.append(review);
       fields[i].disabled=true;
     });
     grade.disabled=true;
-    const advice={'文法':'長い文でもまず主語と動詞を見つけ、時制や受け身を確認しよう。','語順':'疑問詞・助動詞・主語・動詞の順を確認。文の中の疑問詞には主語＋動詞が続く形も練習しよう。','語彙・会話':'直前の発言で相手が頼んだことを言い換え、自然な返事を選ぼう。','資料読み取り':'質問の条件に線を引いてから資料を探し、曜日・時刻・人数などを照合しよう。'};
-    const score=d('h4',points+' / '+test.q.length+' 点'), feedback=d('div',null,{className:'feedback'});
-    if(misses.size){feedback.append(d('strong','次に練習すること'));for(const key of misses)feedback.append(d('p',key+'：'+advice[key]));}
+    const advice={'文法':'解説で空欄の前後の形を確認し、同じ文法を使う別の文を1文作る。','語句整序':'日本語の主語と動詞から骨組みを作り、残った語を意味のまとまりごとに加える。','英作文':'元の日本語と指定語に線を引き、時制・語順・伝え忘れがないか1点ずつ見直す。','長文読解':'選択肢を読む前に、本文のどの文が根拠かを探し、答えを日本語で一言にまとめる。'};
+    const score=d('h4',points+' / '+(test.q.length*5)+' 点'), feedback=d('div',null,{className:'feedback'});
+    const skills=d('ul',null,{className:'skills'});
+    [...results.entries()].forEach(([skill,{got,total}])=>skills.append(d('li',skill+'：'+got+' / '+total+'点')));
+    const weak=[...results].filter(([,r])=>r.got<r.total).sort((x,y)=>x[1].got/x[1].total-y[1].got/y[1].total);
+    if(weak.length){feedback.append(d('strong','次に練習すること'));for(const [key] of weak)feedback.append(d('p',key+'：'+advice[key]));}
     else feedback.append(d('p','全問正解。次は別のセットを時間内に解いてみよう。'));
     const review=d('details');review.open=true;review.append(d('summary','各問の解答と解説'),list);
-    result.replaceChildren(score,feedback,review);
+    result.replaceChildren(score,skills,feedback,review);
     result.hidden=false;jump(score);
   }
   form.addEventListener('submit',event=>{event.preventDefault();finish();});
@@ -134,7 +199,7 @@ feature:{
  ]
 },
 recommend:{
- title:'推薦入学',
+ title:'推薦',
  intro:'強みの名前だけでなく、続けた行動と、他の人や自分にどんな変化があったのかを整理しよう。',
  fields:[
   ['伝えたい強みと役割','「責任感」のような言葉だけでなく、何を任されていたかを書く。','例：委員としてメンバーの意見を聞き、当番をまとめた'],

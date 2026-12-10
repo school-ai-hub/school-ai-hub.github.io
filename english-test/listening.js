@@ -1,16 +1,14 @@
-/* Original English questions and audio. See official source links on the site for format only. */
 window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/01-1.mp3",
-        "transcript": "問題1：各問1回\n(1) How often do you practice the piano?\n　ア (A) Last Sunday.\n　イ (B) Three times a week.\n　ウ (C) For two hours.\n　エ (D) At seven in the morning.\n(2) May I use this chair?\n　ア (A) I would like a desk.\n　イ (B) It's behind the door.\n　ウ (C) Of course. Go ahead.\n　エ (D) Yes, I used it.\n(3) Whose glasses are on the table?\n　ア (A) They are on the table.\n　イ (B) I found them this morning.\n　ウ (C) They're my father's.\n　エ (D) They're blue.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) How often do you practice the piano?\n　ア (A) Last Sunday.\n　イ (B) Three times a week.\n　ウ (C) For two hours.\n　エ (D) At seven in the morning.\n(2) May I use this chair?\n　ア (A) I would like a desk.\n　イ (B) It's behind the door.\n　ウ (C) Of course. Go ahead.\n　エ (D) Yes, I used it.\n(3) Whose glasses are on the table?\n　ア (A) They are on the table.\n　イ (B) I found them this morning.\n　ウ (C) They're my father's.\n　エ (D) They're blue.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -24,7 +22,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -38,7 +36,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -53,10 +51,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/01-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Olivia has a tennis game on Saturday. She gets to the center at five on Friday. She wants a class that starts after five. Which class can she take?\n(2) Leon wants to learn to make food. He has time on Saturday morning. Which room should he go to?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Olivia has a tennis game on Saturday. She gets to the center at five on Friday. She wants a class that starts after five. Which class can she take?\n(2) Leon wants to learn to make food. He has time on Saturday morning. Which room should he go to?",
         "questions": [
           {
             "id": "l21",
@@ -116,14 +113,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/01-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nKate: Ryan, did you go to the library on Tuesday to get the book about stars?\nRyan: I planned to, but I stayed at school to finish a science poster. I went on Wednesday instead.\nKate: Did the library have the book?\nRyan: Someone had taken it, but I found a DVD about the night sky. I watched it with my brother. He said that bright city lights make it hard to see many stars.\nKate: That sounds useful. We could look at the sky from Hill Park because it's quite dark there.\nRyan: Great idea. Let's check the weather before we choose a day. If it's cloudy, we won't see much.\nKate: Good point. I can bring a small notebook to write down what we see.\n\nQuestion 1. Did Ryan go to the library on Tuesday?\nQuestion 2. What did Ryan's brother tell him?\nQuestion 3. What will they check before choosing a day?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Kate: Ryan, did you go to the library on Tuesday to get the book about stars?\nRyan: I planned to, but I stayed at school to finish a science poster. I went on Wednesday instead.\nKate: Did the library have the book?\nRyan: Someone had taken it, but I found a DVD about the night sky. I watched it with my brother. He said that bright city lights make it hard to see many stars.\nKate: That sounds useful. We could look at the sky from Hill Park because it's quite dark there.\nRyan: Great idea. Let's check the weather before we choose a day. If it's cloudy, we won't see much.\nKate: Good point. I can bring a small notebook to write down what we see.\n\nQuestion 1. Did Ryan go to the library on Tuesday?\nQuestion 2. What did Ryan's brother tell him?\nQuestion 3. What will they check before choosing a day?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -137,7 +133,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -151,7 +147,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -166,10 +162,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/01-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nI work at a small history museum. Last year, our museum started a new tour for children. At first, the visitors walked through six rooms, and I told them many dates and names. Some children stopped listening. One girl asked me if she could touch anything. We couldn't let her touch the old things, but her question gave me an idea. I made copies of three objects from the museum. In the new tour children can hold the copies and try to guess how people used them. We give them the names only after they share their ideas. Now children ask us more questions. I learned that giving people time to think can be more helpful than giving them every answer.\n\n〈問2〉：質問を2回\nWhat would you like to see at a history museum?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "I work at a small history museum. Last year, our museum started a new tour for children. At first, the visitors walked through six rooms, and I told them many dates and names. Some children stopped listening. One girl asked me if she could touch anything. We couldn't let her touch the old things, but her question gave me an idea. I made copies of three objects from the museum. In the new tour children can hold the copies and try to guess how people used them. We give them the names only after they share their ideas. Now children ask us more questions. I learned that giving people time to think can be more helpful than giving them every answer.\n\n〈問2〉\nWhat would you like to see at a history museum?",
         "questions": [
           {
             "id": "l41",
@@ -217,11 +212,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I would like to see old maps of my town.",
-            "explain": "放送の質問：What would you like to see at a history museum?",
+            "explain": "スクリプトの質問：What would you like to see at a history museum?",
             "minWords": 5,
             "rubrics": [
               "博物館で見たい物を具体的に書く。",
@@ -236,14 +231,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/02-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Did you send the message yesterday?\n　ア (A) Yes, I will.\n　イ (B) Yes, I did.\n　ウ (C) Yes, I do.\n　エ (D) Yes, I am.\n(2) What should I bring to the picnic?\n　ア (A) Bring something to drink.\n　イ (B) We can start it at noon.\n　ウ (C) I went there by bike.\n　エ (D) It was very sunny.\n(3) Would you like a larger box?\n　ア (A) Yes, it was heavy.\n　イ (B) Yes, there are.\n　ウ (C) No, I wasn't there.\n　エ (D) No, this one is fine.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Did you send the message yesterday?\n　ア (A) Yes, I will.\n　イ (B) Yes, I did.\n　ウ (C) Yes, I do.\n　エ (D) Yes, I am.\n(2) What should I bring to the picnic?\n　ア (A) Bring something to drink.\n　イ (B) We can start it at noon.\n　ウ (C) I went there by bike.\n　エ (D) It was very sunny.\n(3) Would you like a larger box?\n　ア (A) Yes, it was heavy.\n　イ (B) Yes, there are.\n　ウ (C) No, I wasn't there.\n　エ (D) No, this one is fine.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -257,7 +251,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -271,7 +265,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -286,10 +280,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/02-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Emma cannot leave before nine. Someone will meet her across the river at ten, so she must arrive before ten. Which boat should she take?\n(2) Jack wants to leave after ten and spend no more than four hundred and fifty yen. How much is his ticket?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Emma cannot leave before nine. Someone will meet her across the river at ten, so she must arrive before ten. Which boat should she take?\n(2) Jack wants to leave after ten and spend no more than four hundred and fifty yen. How much is his ticket?",
         "questions": [
           {
             "id": "l21",
@@ -352,14 +345,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/02-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nNoah: Hi, Maya. How did your class do in the cooking contest?\nMaya: We didn't win, but I had a good time. We were going to make green vegetable soup, but our teacher told us there would be only one pot.\nNoah: Did that change your plan?\nMaya: Yes. A boy in our group suggested making sandwiches instead. We brought pictures of different sandwiches and chose a simple one with eggs and apples.\nNoah: Apples in a sandwich? I haven't tried that.\nMaya: Neither had I. The apples made it a little sweet. My grandmother liked the idea when I told her about it later.\nNoah: Will you enter the next contest?\nMaya: I hope so. Next time, I'm going to ask about the cooking tools before we make our plan.\n\nQuestion 1. Did Maya's class win the contest?\nQuestion 2. Why did her group change its plan?\nQuestion 3. What will Maya do differently next time?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Noah: Hi, Maya. How did your class do in the cooking contest?\nMaya: We didn't win, but I had a good time. We were going to make green vegetable soup, but our teacher told us there would be only one pot.\nNoah: Did that change your plan?\nMaya: Yes. A boy in our group suggested making sandwiches instead. We brought pictures of different sandwiches and chose a simple one with eggs and apples.\nNoah: Apples in a sandwich? I haven't tried that.\nMaya: Neither had I. The apples made it a little sweet. My grandmother liked the idea when I told her about it later.\nNoah: Will you enter the next contest?\nMaya: I hope so. Next time, I'm going to ask about the cooking tools before we make our plan.\n\nQuestion 1. Did Maya's class win the contest?\nQuestion 2. Why did her group change its plan?\nQuestion 3. What will Maya do differently next time?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -373,7 +365,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -387,7 +379,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -402,10 +394,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/02-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nI used to play soccer with my friends every afternoon. Then I hurt my leg and had to stay at home for about a month. At first I felt that I could do nothing for my team. One day our coach called me. He said, 'Some of the younger players do not know the rules yet. Can you make something for them?' I recorded short videos with toy players on a desk. I showed what players could and could not do without using many words. Two of the young players told me that they watched the videos more than once. After my leg got better, I asked them to show the rules to the new members. I was surprised at how clearly they could explain them.\n\n〈問2〉：質問を2回\nHow could you help a team when you cannot play?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "I used to play soccer with my friends every afternoon. Then I hurt my leg and had to stay at home for about a month. At first I felt that I could do nothing for my team. One day our coach called me. He said, 'Some of the younger players do not know the rules yet. Can you make something for them?' I recorded short videos with toy players on a desk. I showed what players could and could not do without using many words. Two of the young players told me that they watched the videos more than once. After my leg got better, I asked them to show the rules to the new members. I was surprised at how clearly they could explain them.\n\n〈問2〉\nHow could you help a team when you cannot play?",
         "questions": [
           {
             "id": "l41",
@@ -453,11 +444,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I could give them water during practice.",
-            "explain": "放送の質問：How could you help a team when you cannot play?",
+            "explain": "スクリプトの質問：How could you help a team when you cannot play?",
             "minWords": 5,
             "rubrics": [
               "自分でできるチームのための行動を一つ挙げる。",
@@ -472,14 +463,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/03-1.mp3",
-        "transcript": "問題1：各問1回\n(1) When will the school festival begin?\n　ア (A) At the gym.\n　イ (B) About sixty students.\n　ウ (C) This Saturday.\n　エ (D) It was exciting.\n(2) How much was the red bag?\n　ア (A) I got it at the station.\n　イ (B) I bought three bags.\n　ウ (C) It was twenty dollars.\n　エ (D) It wasn't very big.\n(3) Could you speak a little more slowly?\n　ア (A) Yes, I spoke to her.\n　イ (B) This is a new speaker.\n　ウ (C) I'm glad you could come.\n　エ (D) Sure. I'll slow down.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) When will the school festival begin?\n　ア (A) At the gym.\n　イ (B) About sixty students.\n　ウ (C) This Saturday.\n　エ (D) It was exciting.\n(2) How much was the red bag?\n　ア (A) I got it at the station.\n　イ (B) I bought three bags.\n　ウ (C) It was twenty dollars.\n　エ (D) It wasn't very big.\n(3) Could you speak a little more slowly?\n　ア (A) Yes, I spoke to her.\n　イ (B) This is a new speaker.\n　ウ (C) I'm glad you could come.\n　エ (D) Sure. I'll slow down.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -493,7 +483,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -507,7 +497,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -522,10 +512,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/03-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Liam wants to pick up plastic. His father will take him there. Where should they meet his group?\n(2) Ivy wants to work outdoors with flowers. She needs to tell her family when her group will finish. What time will it finish?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Liam wants to pick up plastic. His father will take him there. Where should they meet his group?\n(2) Ivy wants to work outdoors with flowers. She needs to tell her family when her group will finish. What time will it finish?",
         "questions": [
           {
             "id": "l21",
@@ -590,14 +579,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/03-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nLeo: Anna, why are you making a second sign for the school garden?\nAnna: Yesterday a visitor asked me if she could enter. Our first sign said only 'Garden,' so she didn't know if it was open to everyone.\nLeo: Could we add a picture of an open gate?\nAnna: That's a good idea. I asked my little sister to look at our new sign. She understood the gate picture, but she couldn't read the small letters.\nLeo: Then let's make the letters bigger. Which words are most important?\nAnna: Probably 'Welcome' and 'Please stay on the path.' If visitors walk between the plants, they may hurt them without knowing.\nLeo: I'll cut the new letters. Can you draw the picture again?\nAnna: Yes, I'll draw it before lunch.\n\nQuestion 1. What did the visitor want to know?\nQuestion 2. What problem did Anna's sister have?\nQuestion 3. What is Leo going to do?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Leo: Anna, why are you making a second sign for the school garden?\nAnna: Yesterday a visitor asked me if she could enter. Our first sign said only 'Garden,' so she didn't know if it was open to everyone.\nLeo: Could we add a picture of an open gate?\nAnna: That's a good idea. I asked my little sister to look at our new sign. She understood the gate picture, but she couldn't read the small letters.\nLeo: Then let's make the letters bigger. Which words are most important?\nAnna: Probably 'Welcome' and 'Please stay on the path.' If visitors walk between the plants, they may hurt them without knowing.\nLeo: I'll cut the new letters. Can you draw the picture again?\nAnna: Yes, I'll draw it before lunch.\n\nQuestion 1. What did the visitor want to know?\nQuestion 2. What problem did Anna's sister have?\nQuestion 3. What is Leo going to do?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -611,7 +599,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -625,7 +613,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -640,10 +628,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/03-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nOur town has a small library on a bus. Every Wednesday it stops near the river and then goes to two other places. I thought I knew why people used it: they wanted to borrow books. One rainy Wednesday, I visited it to ask people about it for a school report. A man told me he was waiting to return a book, but he also wanted to talk with his neighbor. They had both lived in the town for a long time, but they had first met on the library bus. It gave them something to talk about. My report changed that day. I wrote about how the bus brings people together, not just how it carries books.\n\n〈問2〉：質問を2回\nWhat kind of books would you borrow from a library bus?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "Our town has a small library on a bus. Every Wednesday it stops near the river and then goes to two other places. I thought I knew why people used it: they wanted to borrow books. One rainy Wednesday, I visited it to ask people about it for a school report. A man told me he was waiting to return a book, but he also wanted to talk with his neighbor. They had both lived in the town for a long time, but they had first met on the library bus. It gave them something to talk about. My report changed that day. I wrote about how the bus brings people together, not just how it carries books.\n\n〈問2〉\nWhat kind of books would you borrow from a library bus?",
         "questions": [
           {
             "id": "l41",
@@ -692,11 +679,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I would borrow books about the sea.",
-            "explain": "放送の質問：What kind of books would you borrow from a library bus?",
+            "explain": "スクリプトの質問：What kind of books would you borrow from a library bus?",
             "minWords": 5,
             "rubrics": [
               "図書館バスで借りたい本の種類や内容を述べる。",
@@ -711,14 +698,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/04-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Which train goes to West Station?\n　ア (A) I go there every day.\n　イ (B) For about twenty minutes.\n　ウ (C) The blue one on platform two.\n　エ (D) At West Station yesterday.\n(2) Why are you wearing a coat today?\n　ア (A) Because it's cold outside.\n　イ (B) I have two coats.\n　ウ (C) It's my brother's coat.\n　エ (D) In front of the classroom.\n(3) Shall we carry these boxes together?\n　ア (A) Yes. I'll take this one.\n　イ (B) Yes, it was a gift.\n　ウ (C) No, I can't find it.\n　エ (D) I carried them next week.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Which train goes to West Station?\n　ア (A) I go there every day.\n　イ (B) For about twenty minutes.\n　ウ (C) The blue one on platform two.\n　エ (D) At West Station yesterday.\n(2) Why are you wearing a coat today?\n　ア (A) Because it's cold outside.\n　イ (B) I have two coats.\n　ウ (C) It's my brother's coat.\n　エ (D) In front of the classroom.\n(3) Shall we carry these boxes together?\n　ア (A) Yes. I'll take this one.\n　イ (B) Yes, it was a gift.\n　ウ (C) No, I can't find it.\n　エ (D) I carried them next week.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -732,7 +718,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -746,7 +732,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -761,10 +747,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/04-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Nina is fourteen and can come only on Sunday afternoon. She is too young for one of the afternoon workshops. Which workshop can she join?\n(2) Luke wants to try the workshop for children who are ten or older. On what day does he have to visit?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Nina is fourteen and can come only on Sunday afternoon. She is too young for one of the afternoon workshops. Which workshop can she join?\n(2) Luke wants to try the workshop for children who are ten or older. On what day does he have to visit?",
         "questions": [
           {
             "id": "l21",
@@ -826,14 +811,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/04-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nDylan: Sophie, did you finish the video for your sister's birthday?\nSophie: Yes, but it's not the video I first planned. I was going to film our whole family at dinner. My brother had to work that night, though.\nDylan: So did you wait for him to come home?\nSophie: No. I asked everyone to record a short message about one thing they remembered doing with my sister.\nDylan: What did your brother say?\nSophie: He talked about the first cake they made together. It looked terrible, but it was delicious. I had never heard that story.\nDylan: How did your sister feel about the video?\nSophie: She laughed when she saw it. Then she asked me to send it to her so she could watch it again later.\n\nQuestion 1. Did Sophie film the whole family at dinner?\nQuestion 2. What story surprised Sophie?\nQuestion 3. What did Sophie's sister ask for?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Dylan: Sophie, did you finish the video for your sister's birthday?\nSophie: Yes, but it's not the video I first planned. I was going to film our whole family at dinner. My brother had to work that night, though.\nDylan: So did you wait for him to come home?\nSophie: No. I asked everyone to record a short message about one thing they remembered doing with my sister.\nDylan: What did your brother say?\nSophie: He talked about the first cake they made together. It looked terrible, but it was delicious. I had never heard that story.\nDylan: How did your sister feel about the video?\nSophie: She laughed when she saw it. Then she asked me to send it to her so she could watch it again later.\n\nQuestion 1. Did Sophie film the whole family at dinner?\nQuestion 2. What story surprised Sophie?\nQuestion 3. What did Sophie's sister ask for?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -847,7 +831,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -861,7 +845,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -876,10 +860,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/04-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nIn our town, new students often wait for the school bus without knowing if it is late. Last spring, the student council tried to help. First, we put a new sign at the biggest bus stop. We thought everyone could just read it, but some students had already waited for a bus at one of the smaller stops. Then we spoke to the drivers. Now, on rainy mornings, one driver calls our school office if a bus will be late. The school can tell the families who need to know. I learned that the biggest stop was not the only place to think about. The best idea started when we listened to the people who worked on the buses every day.\n\n〈問2〉：質問を2回\nWhat could make waiting for a bus easier for you?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "In our town, new students often wait for the school bus without knowing if it is late. Last spring, the student council tried to help. First, we put a new sign at the biggest bus stop. We thought everyone could just read it, but some students had already waited for a bus at one of the smaller stops. Then we spoke to the drivers. Now, on rainy mornings, one driver calls our school office if a bus will be late. The school can tell the families who need to know. I learned that the biggest stop was not the only place to think about. The best idea started when we listened to the people who worked on the buses every day.\n\n〈問2〉\nWhat could make waiting for a bus easier for you?",
         "questions": [
           {
             "id": "l41",
@@ -927,11 +910,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "A roof at my bus stop could help when it rains.",
-            "explain": "放送の質問：What could make waiting for a bus easier for you?",
+            "explain": "スクリプトの質問：What could make waiting for a bus easier for you?",
             "minWords": 5,
             "rubrics": [
               "バスを待ちやすくする具体的な工夫を述べる。",
@@ -946,14 +929,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/05-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Where can we put our bags?\n　ア (A) On Friday morning.\n　イ (B) After the meeting.\n　ウ (C) They're not heavy.\n　エ (D) Under that table.\n(2) How long have you lived here?\n　ア (A) For about five years.\n　イ (B) I'll go home by bus.\n　ウ (C) I live near the post office.\n　エ (D) I was five.\n(3) What does your aunt do?\n　ア (A) She is my mother's sister.\n　イ (B) She went out an hour ago.\n　ウ (C) She is reading now.\n　エ (D) She works at a hospital.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Where can we put our bags?\n　ア (A) On Friday morning.\n　イ (B) After the meeting.\n　ウ (C) They're not heavy.\n　エ (D) Under that table.\n(2) How long have you lived here?\n　ア (A) For about five years.\n　イ (B) I'll go home by bus.\n　ウ (C) I live near the post office.\n　エ (D) I was five.\n(3) What does your aunt do?\n　ア (A) She is my mother's sister.\n　イ (B) She went out an hour ago.\n　ウ (C) She is reading now.\n　エ (D) She works at a hospital.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -967,7 +949,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -981,7 +963,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -996,10 +978,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/05-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Grace wants to watch birds. She knows that the activity starts at nine, but she doesn't know where to meet. Where should she go?\n(2) Henry joins the activity that starts at ten thirty. He has a towel in his bag, but he needs to bring something else. What should he bring?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Grace wants to watch birds. She knows that the activity starts at nine, but she doesn't know where to meet. Where should she go?\n(2) Henry joins the activity that starts at ten thirty. He has a towel in his bag, but he needs to bring something else. What should he bring?",
         "questions": [
           {
             "id": "l21",
@@ -1061,14 +1042,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/05-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nEthan: Ruby, did you make these paper stars for the winter festival?\nRuby: Some of them. I taught people how to make the little stars, but none of us knew how to make the large ones.\nEthan: Who made those?\nRuby: A woman at the craft shop saw what we were doing and showed us how to join five pieces of paper. She lent us some strong paper, too.\nEthan: That was kind of her. Did she come to see the festival?\nRuby: She wanted to, but she was working that day. So after we put up the stars, we sent her a picture.\nEthan: Did you use all the paper she gave you?\nRuby: No. We still have enough to teach next year's group. I'd like them to learn the large stars before the next festival.\n\nQuestion 1. Did Ruby teach others how to make little stars?\nQuestion 2. Why couldn't the woman come to the festival?\nQuestion 3. What does Ruby want next year's group to do?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Ethan: Ruby, did you make these paper stars for the winter festival?\nRuby: Some of them. I taught people how to make the little stars, but none of us knew how to make the large ones.\nEthan: Who made those?\nRuby: A woman at the craft shop saw what we were doing and showed us how to join five pieces of paper. She lent us some strong paper, too.\nEthan: That was kind of her. Did she come to see the festival?\nRuby: She wanted to, but she was working that day. So after we put up the stars, we sent her a picture.\nEthan: Did you use all the paper she gave you?\nRuby: No. We still have enough to teach next year's group. I'd like them to learn the large stars before the next festival.\n\nQuestion 1. Did Ruby teach others how to make little stars?\nQuestion 2. Why couldn't the woman come to the festival?\nQuestion 3. What does Ruby want next year's group to do?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1082,7 +1062,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1096,7 +1076,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1111,10 +1091,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/05-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nI began to study cooking because my father often worked late and I wanted to help. The first dish I tried was rice with vegetables. I cut everything before looking at the directions. When I put all the vegetables in the pan together, some pieces were still hard and others were too soft. My neighbor taught me to cook the hard ones first and add the softer ones later. The next time, I put two plates beside the stove: one for the vegetables that needed more time and one for the others. The food turned out much better. Now I read a recipe to the end before I start. It's easier to change a plan before the pan gets hot.\n\n〈問2〉：質問を2回\nWhat dish would you like to learn to cook?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "I began to study cooking because my father often worked late and I wanted to help. The first dish I tried was rice with vegetables. I cut everything before looking at the directions. When I put all the vegetables in the pan together, some pieces were still hard and others were too soft. My neighbor taught me to cook the hard ones first and add the softer ones later. The next time, I put two plates beside the stove: one for the vegetables that needed more time and one for the others. The food turned out much better. Now I read a recipe to the end before I start. It's easier to change a plan before the pan gets hot.\n\n〈問2〉\nWhat dish would you like to learn to cook?",
         "questions": [
           {
             "id": "l41",
@@ -1164,11 +1143,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I would like to learn to cook fish with vegetables.",
-            "explain": "放送の質問：What dish would you like to learn to cook?",
+            "explain": "スクリプトの質問：What dish would you like to learn to cook?",
             "minWords": 5,
             "rubrics": [
               "覚えたい料理や料理の種類を述べる。",
@@ -1183,14 +1162,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/06-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Have you ever made bread before?\n　ア (A) Yes, I was.\n　イ (B) Yes, I make.\n　ウ (C) Yes, I will.\n　エ (D) Yes, I have.\n(2) How did you get to school this morning?\n　ア (A) At eight fifteen.\n　イ (B) For about an hour.\n　ウ (C) I walked here.\n　エ (D) I'm coming tomorrow.\n(3) It's very dark in here. Will you turn on the light?\n　ア (A) A little after ten.\n　イ (B) No, it wasn't dark.\n　ウ (C) Sure, I'll do it now.\n　エ (D) Yes, the light is off.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Have you ever made bread before?\n　ア (A) Yes, I was.\n　イ (B) Yes, I make.\n　ウ (C) Yes, I will.\n　エ (D) Yes, I have.\n(2) How did you get to school this morning?\n　ア (A) At eight fifteen.\n　イ (B) For about an hour.\n　ウ (C) I walked here.\n　エ (D) I'm coming tomorrow.\n(3) It's very dark in here. Will you turn on the light?\n　ア (A) A little after ten.\n　イ (B) No, it wasn't dark.\n　ウ (C) Sure, I'll do it now.\n　エ (D) Yes, the light is off.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1204,7 +1182,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1218,7 +1196,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1233,10 +1211,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/06-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Lily will rent a racket for one hour. She has a five-hundred-yen coin. How much does the racket cost?\n(2) Owen wants to rent something he can ride outside. At which rental desk can he get it?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Lily will rent a racket for one hour. She has a five-hundred-yen coin. How much does the racket cost?\n(2) Owen wants to rent something he can ride outside. At which rental desk can he get it?",
         "questions": [
           {
             "id": "l21",
@@ -1300,14 +1277,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/06-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nMax: Ivy, your class's birdhouse looks different from the others. Why did you give it such a small door?\nIvy: The first door was large, but we watched a big bird push a smaller bird away. We made a smaller hole that only the smallest birds can enter.\nMax: Where will you put it?\nIvy: We first chose the main gate. But there are always many students there, so we're going to put it by the big tree behind the gym.\nMax: That's the quietest part of the school. Do you think birds will move in today?\nIvy: I don't know. We're going to watch from far away on Fridays for a few weeks. We don't want to scare the birds.\nMax: I'd like to come watch with you next Friday.\n\nQuestion 1. Why did the class make the door smaller?\nQuestion 2. Where will they put the birdhouse?\nQuestion 3. How will the class observe the birdhouse?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Max: Ivy, your class's birdhouse looks different from the others. Why did you give it such a small door?\nIvy: The first door was large, but we watched a big bird push a smaller bird away. We made a smaller hole that only the smallest birds can enter.\nMax: Where will you put it?\nIvy: We first chose the main gate. But there are always many students there, so we're going to put it by the big tree behind the gym.\nMax: That's the quietest part of the school. Do you think birds will move in today?\nIvy: I don't know. We're going to watch from far away on Fridays for a few weeks. We don't want to scare the birds.\nMax: I'd like to come watch with you next Friday.\n\nQuestion 1. Why did the class make the door smaller?\nQuestion 2. Where will they put the birdhouse?\nQuestion 3. How will the class observe the birdhouse?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1321,7 +1297,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1335,7 +1311,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1350,10 +1326,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/06-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nI run a shop that repairs pens and bags. Most customers ask me to make their things look new again. One afternoon, a girl brought an old blue bag. There was a small line of red paint on the front. I told her that I could remove it, but she asked me to leave it. She said her cousin had made the mark years ago when they painted their first picture together. All she wanted was for me to fix the broken handle. After she left, I looked at the marks on my own work table. There were many things I wanted to remember, too. Now I listen first when people bring something old to my shop.\n\n〈問2〉：質問を2回\nWhat old thing is important to you?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "I run a shop that repairs pens and bags. Most customers ask me to make their things look new again. One afternoon, a girl brought an old blue bag. There was a small line of red paint on the front. I told her that I could remove it, but she asked me to leave it. She said her cousin had made the mark years ago when they painted their first picture together. All she wanted was for me to fix the broken handle. After she left, I looked at the marks on my own work table. There were many things I wanted to remember, too. Now I listen first when people bring something old to my shop.\n\n〈問2〉\nWhat old thing is important to you?",
         "questions": [
           {
             "id": "l41",
@@ -1401,11 +1376,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "My grandfather's clock is important to me.",
-            "explain": "放送の質問：What old thing is important to you?",
+            "explain": "スクリプトの質問：What old thing is important to you?",
             "minWords": 5,
             "rubrics": [
               "自分にとって大切な古い物を述べる。",
@@ -1420,14 +1395,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/07-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Who helped you with your homework?\n　ア (A) It was not difficult.\n　イ (B) Yes, I helped him.\n　ウ (C) My older sister did.\n　エ (D) At the kitchen table.\n(2) Do you mind if I open the window?\n　ア (A) No, it didn't open.\n　イ (B) I'll be outside at noon.\n　ウ (C) Yes, it has two windows.\n　エ (D) Not at all. Please do.\n(3) What will you do if it rains?\n　ア (A) I like the sound of rain.\n　イ (B) The rain stopped last night.\n　ウ (C) I'll read a book at home.\n　エ (D) It's sunny in my town.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Who helped you with your homework?\n　ア (A) It was not difficult.\n　イ (B) Yes, I helped him.\n　ウ (C) My older sister did.\n　エ (D) At the kitchen table.\n(2) Do you mind if I open the window?\n　ア (A) No, it didn't open.\n　イ (B) I'll be outside at noon.\n　ウ (C) Yes, it has two windows.\n　エ (D) Not at all. Please do.\n(3) What will you do if it rains?\n　ア (A) I like the sound of rain.\n　イ (B) The rain stopped last night.\n　ウ (C) I'll read a book at home.\n　エ (D) It's sunny in my town.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1441,7 +1415,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1455,7 +1429,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1470,10 +1444,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/07-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Eva leaves school at ten to five. She wants a club that finishes before she leaves. Which club should she join?\n(2) George will go to the club that starts last. Which room should he go to?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Eva leaves school at ten to five. She wants a club that finishes before she leaves. Which club should she join?\n(2) George will go to the club that starts last. Which room should he go to?",
         "questions": [
           {
             "id": "l21",
@@ -1535,14 +1508,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/07-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nBen: Clara, are you still making a map of our walking route to school?\nClara: Yes. It shows places where we must be careful. I first put a red mark beside every busy road.\nBen: Was that useful?\nClara: A group of younger students tried to use the map. They didn't know which side of a road had a place to cross.\nBen: Then maybe we should draw the crossings, too. Did they tell you anything else?\nClara: One student wanted a picture of the corner store. I had only written the name, and he couldn't read it yet.\nBen: Let's take a picture of it with my camera after school.\nClara: OK. When we've changed the map, we'll ask the same students to try it again.\n\nQuestion 1. What did Clara mark first?\nQuestion 2. Why did one student want a picture of the store?\nQuestion 3. What will they do after changing the map?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Ben: Clara, are you still making a map of our walking route to school?\nClara: Yes. It shows places where we must be careful. I first put a red mark beside every busy road.\nBen: Was that useful?\nClara: A group of younger students tried to use the map. They didn't know which side of a road had a place to cross.\nBen: Then maybe we should draw the crossings, too. Did they tell you anything else?\nClara: One student wanted a picture of the corner store. I had only written the name, and he couldn't read it yet.\nBen: Let's take a picture of it with my camera after school.\nClara: OK. When we've changed the map, we'll ask the same students to try it again.\n\nQuestion 1. What did Clara mark first?\nQuestion 2. Why did one student want a picture of the store?\nQuestion 3. What will they do after changing the map?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1556,7 +1528,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1570,7 +1542,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1585,10 +1557,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/07-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nLast year I helped in a class for children who had never used a computer. Their first job was to make a birthday card. I told them where to move the mouse and when to click. A girl finished her card, but the next week she couldn't open a new page without my help. I realized I was doing too much of the thinking for her. I made a simple guide with pictures of the computer buttons. Instead of telling her each step, I showed her where she could look for help. She used the guide to open a page and added a picture of a dog. Then she showed a friend how to do it. I learned that the best help can make itself less necessary.\n\n〈問2〉：質問を2回\nWhat skill could you teach a friend for the first time?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "Last year I helped in a class for children who had never used a computer. Their first job was to make a birthday card. I told them where to move the mouse and when to click. A girl finished her card, but the next week she couldn't open a new page without my help. I realized I was doing too much of the thinking for her. I made a simple guide with pictures of the computer buttons. Instead of telling her each step, I showed her where she could look for help. She used the guide to open a page and added a picture of a dog. Then she showed a friend how to do it. I learned that the best help can make itself less necessary.\n\n〈問2〉\nWhat skill could you teach a friend for the first time?",
         "questions": [
           {
             "id": "l41",
@@ -1636,11 +1607,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I could teach a friend how to play chess.",
-            "explain": "放送の質問：What skill could you teach a friend for the first time?",
+            "explain": "スクリプトの質問：What skill could you teach a friend for the first time?",
             "minWords": 5,
             "rubrics": [
               "友達に教えることができる技術や活動を述べる。",
@@ -1655,14 +1626,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/08-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Which of these two jackets is yours?\n　ア (A) It's still raining.\n　イ (B) There are four jackets.\n　ウ (C) I bought it last week.\n　エ (D) The one with white buttons.\n(2) Are you going to visit the new park?\n　ア (A) No, I don't have one.\n　イ (B) No, she wasn't.\n　ウ (C) Yes, on Sunday.\n　エ (D) Yes, I do yesterday.\n(3) Thank you for showing me how to use this machine.\n　ア (A) Yes, I am.\n　イ (B) You're welcome.\n　ウ (C) I have been there.\n　エ (D) It's blue.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Which of these two jackets is yours?\n　ア (A) It's still raining.\n　イ (B) There are four jackets.\n　ウ (C) I bought it last week.\n　エ (D) The one with white buttons.\n(2) Are you going to visit the new park?\n　ア (A) No, I don't have one.\n　イ (B) No, she wasn't.\n　ウ (C) Yes, on Sunday.\n　エ (D) Yes, I do yesterday.\n(3) Thank you for showing me how to use this machine.\n　ア (A) Yes, I am.\n　イ (B) You're welcome.\n　ウ (C) I have been there.\n　エ (D) It's blue.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1676,7 +1646,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1690,7 +1660,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1705,10 +1675,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/08-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Meg wants to buy fruit before she meets her friend at ten. Which stall sells what she wants?\n(2) Alex gets to the market at a quarter to one. He wants something to eat, not a drink. Which stall is still open and sells food?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Meg wants to buy fruit before she meets her friend at ten. Which stall sells what she wants?\n(2) Alex gets to the market at a quarter to one. He wants something to eat, not a drink. Which stall is still open and sells food?",
         "questions": [
           {
             "id": "l21",
@@ -1772,14 +1741,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/08-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nOwen: Lily, how was your first time at the community radio station?\nLily: I was nervous when the host asked me to talk about the art club. I had written a long answer, but he gave me only thirty seconds.\nOwen: Did you read your whole answer quickly?\nLily: No. I said just why I joined the club, and I told listeners where our pictures would be on Saturday.\nOwen: Did anyone hear you?\nLily: My neighbor did. She came to the show and asked me which picture was mine. Before that, I didn't know that she liked art.\nOwen: Are you going to speak on the radio again?\nLily: Maybe. If I do, I'll prepare a few key words instead of writing every sentence first.\n\nQuestion 1. Did Lily read her whole answer quickly?\nQuestion 2. How did Lily learn that her neighbor liked art?\nQuestion 3. How would Lily prepare another time?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Owen: Lily, how was your first time at the community radio station?\nLily: I was nervous when the host asked me to talk about the art club. I had written a long answer, but he gave me only thirty seconds.\nOwen: Did you read your whole answer quickly?\nLily: No. I said just why I joined the club, and I told listeners where our pictures would be on Saturday.\nOwen: Did anyone hear you?\nLily: My neighbor did. She came to the show and asked me which picture was mine. Before that, I didn't know that she liked art.\nOwen: Are you going to speak on the radio again?\nLily: Maybe. If I do, I'll prepare a few key words instead of writing every sentence first.\n\nQuestion 1. Did Lily read her whole answer quickly?\nQuestion 2. How did Lily learn that her neighbor liked art?\nQuestion 3. How would Lily prepare another time?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1793,7 +1761,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1807,7 +1775,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -1822,10 +1790,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/08-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nMy grandfather taught me to repair shoes in his small shop. When I was younger, I was more interested in drawing and didn't want to learn. One day, however, he asked me to draw a picture of a shoe in a shop window. I drew the shape but left out the lines that showed how the pieces were joined. He showed me one of his old shoes and asked me to take it apart. After I took it apart, I could see each piece. I put the shoe back together and drew it again. Now I understood how every piece had a purpose. Now I draw a quick picture whenever I want to learn how something works. For me, drawing is a way of asking questions.\n\n〈問2〉：質問を2回\nWhat is something you would like to learn how to repair?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "My grandfather taught me to repair shoes in his small shop. When I was younger, I was more interested in drawing and didn't want to learn. One day, however, he asked me to draw a picture of a shoe in a shop window. I drew the shape but left out the lines that showed how the pieces were joined. He showed me one of his old shoes and asked me to take it apart. After I took it apart, I could see each piece. I put the shoe back together and drew it again. Now I understood how every piece had a purpose. Now I draw a quick picture whenever I want to learn how something works. For me, drawing is a way of asking questions.\n\n〈問2〉\nWhat is something you would like to learn how to repair?",
         "questions": [
           {
             "id": "l41",
@@ -1873,11 +1840,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I would like to learn how to repair my bike.",
-            "explain": "放送の質問：What is something you would like to learn how to repair?",
+            "explain": "スクリプトの質問：What is something you would like to learn how to repair?",
             "minWords": 5,
             "rubrics": [
               "直し方を覚えたい物を具体的に挙げる。",
@@ -1892,14 +1859,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/09-1.mp3",
-        "transcript": "問題1：各問1回\n(1) How many people came to the science show?\n　ア (A) At eight o'clock.\n　イ (B) For eighty minutes.\n　ウ (C) At the city museum.\n　エ (D) About eighty.\n(2) Can I help you with these bags?\n　ア (A) Yes, please take the small one.\n　イ (B) I put them in a bag.\n　ウ (C) I bought a new bag yesterday.\n　エ (D) Yes, I can carry them.\n(3) What were you doing at seven last night?\n　ア (A) I study every night.\n　イ (B) I'll study at seven.\n　ウ (C) I was studying for a test.\n　エ (D) I'm doing it now.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) How many people came to the science show?\n　ア (A) At eight o'clock.\n　イ (B) For eighty minutes.\n　ウ (C) At the city museum.\n　エ (D) About eighty.\n(2) Can I help you with these bags?\n　ア (A) Yes, please take the small one.\n　イ (B) I put them in a bag.\n　ウ (C) I bought a new bag yesterday.\n　エ (D) Yes, I can carry them.\n(3) What were you doing at seven last night?\n　ア (A) I study every night.\n　イ (B) I'll study at seven.\n　ウ (C) I was studying for a test.\n　エ (D) I'm doing it now.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1913,7 +1879,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1927,7 +1893,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -1942,10 +1908,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/09-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Zoe's study group has eight members. They need a board and want to finish at five fifteen. Which room can they use?\n(2) Finn has three friends with him. They need a room with a board. What is the latest time the four students can stay in a room?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Zoe's study group has eight members. They need a board and want to finish at five fifteen. Which room can they use?\n(2) Finn has three friends with him. They need a room with a board. What is the latest time the four students can stay in a room?",
         "questions": [
           {
             "id": "l21",
@@ -2014,14 +1979,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/09-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nSam: Jade, did you get to try the old camera you found at your house?\nJade: I took it out to the park. It has no screen, so I thought I wouldn't like it. But I could only take twelve pictures, and I looked at each thing for longer before I took its picture.\nSam: What was the best picture?\nJade: It was of my dog sitting by the pond. I waited until he looked at me.\nSam: Could you see the pictures right away?\nJade: No. My uncle took the film to a shop, and I got the pictures a week later. That's much slower than using my phone.\nSam: Which camera will you take to the beach tomorrow?\nJade: My phone. But I want to look more carefully before I take pictures with my phone, too.\n\nQuestion 1. Where did Jade try the old camera?\nQuestion 2. Why did Jade look longer before taking each picture?\nQuestion 3. What will Jade do next time she uses her phone to take pictures?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Sam: Jade, did you get to try the old camera you found at your house?\nJade: I took it out to the park. It has no screen, so I thought I wouldn't like it. But I could only take twelve pictures, and I looked at each thing for longer before I took its picture.\nSam: What was the best picture?\nJade: It was of my dog sitting by the pond. I waited until he looked at me.\nSam: Could you see the pictures right away?\nJade: No. My uncle took the film to a shop, and I got the pictures a week later. That's much slower than using my phone.\nSam: Which camera will you take to the beach tomorrow?\nJade: My phone. But I want to look more carefully before I take pictures with my phone, too.\n\nQuestion 1. Where did Jade try the old camera?\nQuestion 2. Why did Jade look longer before taking each picture?\nQuestion 3. What will Jade do next time she uses her phone to take pictures?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -2035,7 +1999,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -2049,7 +2013,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -2064,10 +2028,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/09-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nWe asked visitors to our school concert to tell us what they liked. Many wrote about the music. One person wrote that she had almost missed it because she couldn't read the signs from her wheelchair. I checked them and found that we had put them high on the wall. We wanted to fix the problem for our second concert. I spoke to our school office, and then our club made new signs. We put them lower down and made the arrows larger. This helped people find both the concert room and a place to rest. After the second concert I asked for comments again. I wanted to know what else we could do to help people enjoy the show.\n\n〈問2〉：質問を2回\nWhat change could make a school event easier for visitors to enjoy?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "We asked visitors to our school concert to tell us what they liked. Many wrote about the music. One person wrote that she had almost missed it because she couldn't read the signs from her wheelchair. I checked them and found that we had put them high on the wall. We wanted to fix the problem for our second concert. I spoke to our school office, and then our club made new signs. We put them lower down and made the arrows larger. This helped people find both the concert room and a place to rest. After the second concert I asked for comments again. I wanted to know what else we could do to help people enjoy the show.\n\n〈問2〉\nWhat change could make a school event easier for visitors to enjoy?",
         "questions": [
           {
             "id": "l41",
@@ -2116,11 +2079,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "We could show visitors a simple map before the event.",
-            "explain": "放送の質問：What change could make a school event easier for visitors to enjoy?",
+            "explain": "スクリプトの質問：What change could make a school event easier for visitors to enjoy?",
             "minWords": 5,
             "rubrics": [
               "学校行事を来場者が楽しみやすくする工夫を一つ挙げる。",
@@ -2135,14 +2098,13 @@ window.ET_LISTEN = [
   {
     "groups": [
       {
-        "title": "問題1｜短い質問と応答",
-        "intro": "質問と4つの応答をそれぞれ1回放送します。音声で聞こえる A・B・C・D は、画面のア・イ・ウ・エに対応します。",
-        "audio": "./audio/10-1.mp3",
-        "transcript": "問題1：各問1回\n(1) Is there a grocery store near your house?\n　ア (A) I like the store at night.\n　イ (B) No, there wasn't a grocery bag.\n　ウ (C) Yes, there's one across the street.\n　エ (D) Yes, I often go home.\n(2) When did you get your first bicycle?\n　ア (A) I got a blue one.\n　イ (B) On my way to school.\n　ウ (C) At the bicycle shop.\n　エ (D) On my tenth birthday.\n(3) Can you tell me the way to the bank?\n　ア (A) The bank bought a new sign.\n　イ (B) I went to the bank yesterday.\n　ウ (C) I have some money.\n　エ (D) Go straight and turn left.",
+        "title": "1｜短い質問と応答",
+        "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
+        "transcript": "(1) Is there a grocery store near your house?\n　ア (A) I like the store at night.\n　イ (B) No, there wasn't a grocery bag.\n　ウ (C) Yes, there's one across the street.\n　エ (D) Yes, I often go home.\n(2) When did you get your first bicycle?\n　ア (A) I got a blue one.\n　イ (B) On my way to school.\n　ウ (C) At the bicycle shop.\n　エ (D) On my tenth birthday.\n(3) Can you tell me the way to the bank?\n　ア (A) The bank bought a new sign.\n　イ (B) I went to the bank yesterday.\n　ウ (C) I have some money.\n　エ (D) Go straight and turn left.",
         "questions": [
           {
             "id": "l11",
-            "prompt": "(1) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(1) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -2156,7 +2118,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l12",
-            "prompt": "(2) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(2) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -2170,7 +2132,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l13",
-            "prompt": "(3) 放送を聞き、最も適切な応答を選びなさい。",
+            "prompt": "(3) スクリプトを読み、最も適切な応答を選びなさい。",
             "pts": 1,
             "tag": "listen-reply",
             "options": [
@@ -2185,10 +2147,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題2｜資料を見て聞き取る",
-        "intro": "表を見ながら、聞こえてくる2つの質問に答えます。表にある語句や数字を解答欄に記入します。質問はそれぞれ2回ずつ流れます。",
-        "audio": "./audio/10-2.mp3",
-        "transcript": "問題2：各問2回\n(1) Ava likes folk music. Her bus leaves at three, so she wants to see the earlier show. What time does it begin?\n(2) Joe wants to arrive after half past three and hear a show. At which stage should he wait?",
+        "title": "2｜英文と表",
+        "intro": "英文の質問を読み、表から答えを書き抜きなさい。",
+        "transcript": "(1) Ava likes folk music. Her bus leaves at three, so she wants to see the earlier show. What time does it begin?\n(2) Joe wants to arrive after half past three and hear a show. At which stage should he wait?",
         "questions": [
           {
             "id": "l21",
@@ -2257,14 +2218,13 @@ window.ET_LISTEN = [
         }
       },
       {
-        "title": "問題3｜2人の対話",
-        "intro": "対話の後、英語で質問が3つ流れます。答えとして最も適切なものを1つずつ選びます。対話と質問は2回流れます。",
-        "audio": "./audio/10-3.mp3",
-        "transcript": "問題3：対話と質問を2回\n\nTom: Eva, are you taking the class plants home over the summer?\nEva: I wanted to, but my cat tries to eat the leaves. So I asked the bookshop on our street if it would keep the plants in its front window.\nTom: Did they agree?\nEva: Yes, but the window gets very hot in the afternoon. The owner put the plants on a table farther back from the glass.\nTom: Who will give them water?\nEva: The owner's son will. I made him a small card that says how much water each plant needs. One plant needs water only once a week.\nTom: Does he know which plant that is?\nEva: Yes, I drew a picture of each plant beside the directions. He can check the card if he forgets.\n\nQuestion 1. Why didn't Eva take the plants home?\nQuestion 2. Where did the bookshop owner put the plants?\nQuestion 3. What did Eva put beside the directions?",
+        "title": "3｜2人の会話",
+        "intro": "会話と3つの質問を読み、答えを一つずつ選びなさい。",
+        "transcript": "Tom: Eva, are you taking the class plants home over the summer?\nEva: I wanted to, but my cat tries to eat the leaves. So I asked the bookshop on our street if it would keep the plants in its front window.\nTom: Did they agree?\nEva: Yes, but the window gets very hot in the afternoon. The owner put the plants on a table farther back from the glass.\nTom: Who will give them water?\nEva: The owner's son will. I made him a small card that says how much water each plant needs. One plant needs water only once a week.\nTom: Does he know which plant that is?\nEva: Yes, I drew a picture of each plant beside the directions. He can check the card if he forgets.\n\nQuestion 1. Why didn't Eva take the plants home?\nQuestion 2. Where did the bookshop owner put the plants?\nQuestion 3. What did Eva put beside the directions?",
         "questions": [
           {
             "id": "l31",
-            "prompt": "(1) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(1) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -2278,7 +2238,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l32",
-            "prompt": "(2) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(2) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -2292,7 +2252,7 @@ window.ET_LISTEN = [
           },
           {
             "id": "l33",
-            "prompt": "(3) 放送の質問に対する答えを1つ選びなさい。",
+            "prompt": "(3) スクリプトの質問に対する答えを1つ選びなさい。",
             "pts": 2,
             "tag": "listen-dialog",
             "options": [
@@ -2307,10 +2267,9 @@ window.ET_LISTEN = [
         ]
       },
       {
-        "title": "問題4｜まとまりのある話・英語で記述",
-        "intro": "問1はトークを2回聞き、3つの質問に答えます。問2は、英語で2回流れる質問に英語で答えます。問2の質問は画面に表示されません。",
-        "audio": "./audio/10-4.mp3",
-        "transcript": "問題4〈問1〉：トークを2回\nOne winter, my class wanted to help at a home for older people. We planned to sing twice and leave after lunch. When we arrived, a worker told us that some people had already had lunch and others were resting. We had only thought about our own schedule. The worker asked if we could talk with people in small groups instead. I sat with a woman who had grown up by the sea. She described the small boats that her family repaired when she was young. I thought I was there to give people something, but she gave me a story I'll never forget. The next time we went, we asked the workers about the people's schedule before making our own plan.\n\n〈問2〉：質問を2回\nWhat story would you like to hear from an older person?",
+        "title": "4｜話の内容と英語記述",
+        "intro": "話の英文を読み、問1に答えなさい。問2は最後の質問に、自分の考えを英語で書きなさい。",
+        "transcript": "One winter, my class wanted to help at a home for older people. We planned to sing twice and leave after lunch. When we arrived, a worker told us that some people had already had lunch and others were resting. We had only thought about our own schedule. The worker asked if we could talk with people in small groups instead. I sat with a woman who had grown up by the sea. She described the small boats that her family repaired when she was young. I thought I was there to give people something, but she gave me a story I'll never forget. The next time we went, we asked the workers about the people's schedule before making our own plan.\n\n〈問2〉\nWhat story would you like to hear from an older person?",
         "questions": [
           {
             "id": "l41",
@@ -2358,11 +2317,11 @@ window.ET_LISTEN = [
           },
           {
             "id": "l44",
-            "prompt": "問2　放送で聞こえる英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
+            "prompt": "問2　スクリプトの問2にある英語の質問に、自分の考えや経験を英語5語以上で答えなさい。",
             "pts": 3,
             "tag": "listen-talk",
             "model": "I would like to hear about their first school trip.",
-            "explain": "放送の質問：What story would you like to hear from an older person?",
+            "explain": "スクリプトの質問：What story would you like to hear from an older person?",
             "minWords": 5,
             "rubrics": [
               "年上の人から聞きたい話題を述べる。",

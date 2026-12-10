@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="近畿大学附属福岡高等学校の筆記英語対策と、特色化選抜・推薦の自己分析、面接と作文の練習。">
 <title>選抜方式別の練習｜English Test</title>
-<link rel="stylesheet" href="./admissions.css?v=20261210-kindai">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23151d35'/%3E%3Cpath d='M11 11h26v6H17v4h16v6H17v4h20v6H11z' fill='%23e2f088'/%3E%3C/svg%3E">
-<script src="./admissions.js?v=20261210-kindai" defer></script>
+<link rel="stylesheet" href="./admissions.css?v=20261210-schools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2316191a'/%3E%3Cpath d='M11 11h26v6H17v4h16v6H17v4h20v6H11z' fill='%23e1f3fa'/%3E%3C/svg%3E">
+<script src="./kindai-3-6.js?v=20261210-schools" defer></script>
+<script src="./kindai-7-10.js?v=20261210-schools" defer></script>
+<script src="./admissions.js?v=20261210-schools" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -15,14 +17,14 @@
 <main class="wrap" id="main">
 <header class="hero">
 <h1>選抜方式別の練習</h1>
-<p>私立の英語、特色化選抜、推薦の練習ができます。</p>
+<p>県立高校の特色化選抜・推薦と、近大福岡の英語対策。</p>
 <nav aria-label="選抜方式">
-<a href="#private">私立入試</a><a href="#feature">特色化選抜</a><a href="#recommend">推薦</a>
+<a href="./#fukuoka">福岡県立高校</a><a href="#feature">特色化選抜</a><a href="#recommend">推薦</a><a href="#private">近大福岡</a><a href="./#iizuka">飯塚高校</a><a href="./interview.html">面接</a>
 </nav>
 </header>
 <noscript><p>練習機能を使うにはJavaScriptを有効にしてください。公式資料のリンクはそのまま利用できます。</p></noscript>
 <section id="private" class="route" aria-labelledby="private-title">
-<header class="section-head"><h2 id="private-title" tabindex="-1">私立入試</h2>
+<header class="section-head"><h2 id="private-title" tabindex="-1">近大福岡｜英語対策</h2>
 <p>近畿大学附属福岡高等学校（福岡県飯塚市）の英語を受ける人向け。</p></header>
 <aside class="callout" aria-labelledby="kindai-facts"><h3 id="kindai-facts">近畿大学附属福岡高等学校の英語</h3>
 <p>令和9年度は、専願・一般ともに<strong>筆記のみ・50分・100点</strong>です。学校法人の案内では、過去問を扱う英語の対策授業に、長文読解、文法・英作文、語句整序が挙がっています。</p>
@@ -30,7 +32,7 @@
 <p><a href="https://www.fhs.kindai.ac.jp/guideline/">学校公式｜令和9年度募集要項</a> ／ <a href="https://www.atpress.ne.jp/news/1852499">学校法人近畿大学｜第4回オープンスクールの案内</a></p>
 </aside>
 <div class="card">
-<h3>筆記の練習</h3>
+<h3>筆記の練習</h3><p id="kindai-count">各回20問。答え合わせのあと、間違いを分野別に確認できます。</p>
 <form id="private-setup">
 <label for="private-set">練習回</label>
 <select id="private-set"><option value="0">第1回｜学校の菜園と修理イベント</option><option value="1">第2回｜橋の写真展と英語ガイド</option></select>
@@ -44,11 +46,14 @@
 <section id="feature" class="route" aria-labelledby="feature-title">
 <header class="section-head"><h2 id="feature-title" tabindex="-1">特色化選抜</h2>
 <p>学校・学科の特色と、自分が興味を持って取り組んできたことをつなげよう。選抜方法や必要な書類は一律ではありません。志望校の募集要項と中学校の案内を確認してください。</p></header>
+<p><a href="./interview.html">面接の流れ（入室から退室まで）</a></p>
 <div id="feature-work"></div>
 </section>
 <section id="recommend" class="route" aria-labelledby="recommend-title">
 <header class="section-head"><h2 id="recommend-title" tabindex="-1">推薦</h2>
 <p>志願の条件を確認し、自分の強みを「実際にどう行動したか」で伝える準備をしよう。中学校の先生に相談し、推薦の手続や学校別の必要書類を確認してください。</p></header>
+<aside id="school-context" class="callout" hidden aria-labelledby="school-context-title"><h3 id="school-context-title"></h3><p id="school-context-note"></p><a id="school-context-link" href="#sources-title">公式の案内</a></aside>
+<p><a href="./interview.html">面接の流れ（入室から退室まで）</a></p>
 <div id="recommend-work"></div>
 </section>
 <section class="sources" aria-labelledby="sources-title">

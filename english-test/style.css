@@ -11,3 +11,5 @@ details{border-top:1px solid var(--line);padding-top:.6rem}summary{min-height:44
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .passage.script{background:#fff;border-left-color:#75b3ca;line-height:1.8}.passage.script p{white-space:pre-wrap}.script h3{background:var(--accent);display:inline-block;padding:.07rem .35rem}
+
+.shared-note{background:var(--accent);border-left:3px solid #75b3ca;padding:.62rem .75rem}.school-links .button{justify-content:center}.school-links a.primary{color:#fff}.school-links a.primary:hover{background:#343a3c}#schools,#fukuoka,#kindai,#iizuka{scroll-margin-top:1rem}

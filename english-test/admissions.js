@@ -111,6 +111,22 @@ q:[
  read('17人のグループを案内する場合、どこで何から始めるか。',['小さな部屋で古い写真','小さな部屋で電車の模型','大ホールで古い写真','大ホールで電車の模型'],3,'15人を超えるので large hall を使用し、model train から始める。'),
  read('午後の実習にも残る生徒への指示はどれか。',['昼食を持参する','飲料水を買う','正午より前に帰る','入館前に売店で食事を注文する'],0,'午後まで残る場合は Bring your lunch。水は用意されるが、食べ物は買えない。')
 ]}];
+tests.push(...(window.ET_KINDAI_3_6||[]),...(window.ET_KINDAI_7_10||[]));
+const setPicker=$('#private-set');
+setPicker.replaceChildren(...tests.map((test,index)=>new Option(test.title,String(index))));
+$('#kindai-count').textContent=tests.length===10?'全10回・各20問。答え合わせのあと、間違いを分野別に確認できます。':'一部の問題を読み込めませんでした。ページを開き直してください。';
+const school=new URLSearchParams(location.search).get('school');
+const recommendNotes={
+ kindai:['近大福岡｜専願・特別推薦生','特別推薦生には専願入試で出願します。以下は志望理由・面接の練習で、近大福岡の提出書類や指定作文ではありません。','https://www.fhs.kindai.ac.jp/scholarship/'],
+ iizuka:['飯塚高校｜推薦','令和9年度の推薦入試は作文と集団面接です。以下で志望理由を整理し、作文と面接を練習できます。実際の推薦基準や書式は募集要項を確認してください。','https://iizuka.ed.jp/wp-content/uploads/2026/10/R9_Student_Application_Guidelines.pdf']
+};
+if(school==='kindai'||school==='iizuka'){
+ const [title,note,url]=recommendNotes[school];
+ byId('school-context-title').textContent=title;
+ byId('school-context-note').textContent=note;
+ byId('school-context-link').href=url;
+ byId('school-context').hidden=false;
+}
 const format=secs=>String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
 const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?。、！？]/g,'').replace(/\s+/g,' ').trim();
 let examTimer;

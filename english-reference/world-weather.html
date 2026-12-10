@@ -7,7 +7,7 @@
 <meta name="description" content="同じ12月でも季節は違う。日本海側、オーストラリア南部、シンガポールを比べて、クイズ10問で確かめよう。">
 <title>世界の季節・天気｜English Reference</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./reference-guide.css?v=20261210">
+<link rel="stylesheet" href="./reference-guide.css?v=20261210-quiz">
 </head>
 <body class="guide">
 <nav class="top" aria-label="サイト内ナビゲーション"><div class="wrap"><a href="./#world">← 一覧に戻る</a><a href="./" lang="en">English Reference</a></div></nav>
@@ -59,6 +59,7 @@ function render(moveFocus) {
  byId("progress").value = index;
  prompt.textContent = question;
  choices.replaceChildren();
+ delete feedback.dataset.result;
  feedback.textContent = "";
  next.hidden = restart.hidden = true;
  next.disabled = true;
@@ -75,7 +76,8 @@ function render(moveFocus) {
     if (j === key) control.dataset.mark = "right";
     else if (j === i) control.dataset.mark = "wrong";
    }
-   feedback.textContent = (i === key ? "正解！ " : "答えは「" + options[key] + "」。") + reason;
+   feedback.dataset.result = i === key ? "right" : "wrong";
+   feedback.textContent = (i === key ? "正解！ " : "不正解。正解は「" + options[key] + "」。") + reason;
    byId("progress").value = index + 1;
    next.textContent = index + 1 === data.length ? "結果を見る" : "次の問題";
    next.disabled = next.hidden = false;
@@ -90,6 +92,7 @@ next.addEventListener("click", () => {
  byId("position").textContent = "クイズ終了";
  prompt.textContent = data.length + "問のうち " + score + "問 正解！";
  choices.replaceChildren();
+ delete feedback.dataset.result;
  feedback.textContent = "下の「これだけ覚えよう」も見てみよう。";
  next.hidden = next.disabled = true;
  restart.hidden = false;

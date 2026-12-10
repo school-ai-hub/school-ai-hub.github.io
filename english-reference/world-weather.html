@@ -3,37 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="同じ12月でも、冬の地域、夏の地域、年間を通して暑い地域がある。地図と月をそろえて比べよう。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f8f4">
+<meta name="description" content="同じ12月でも季節は違う。日本海側、オーストラリア南部、シンガポールを比べて、クイズ10問で確かめよう。">
 <title>世界の季節・天気｜English Reference</title>
-<link rel="stylesheet" href="./style.css?v=20261203-culture">
-<link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
-<link rel="icon" href="./favicon-32.png?v=20261203" type="image/png" sizes="32x32">
-<link rel="shortcut icon" href="./favicon.ico?v=20261203">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261203" sizes="180x180">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+:root {color-scheme:light;--ink:#18312e;--sub:#435650;--accent:#096256;--border:#d4ded6;--paper:#fff;--page:#f7f8f4;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1rem/1.65 system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+.wrap{width:min(calc(100% - 2rem),52rem);margin-inline:auto}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #256fc2;outline-offset:3px}
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-block:.78rem;font-size:.875rem}
+.top a{font-weight:700}
+main{padding-block:clamp(1.3rem,4vw,3rem) 2rem}
+header{margin-bottom:1.25rem}
+.eyebrow{color:var(--accent);font-size:.82rem;font-weight:800;letter-spacing:.06em;margin:0 0 .2rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(1.87rem,5.5vw,3rem);line-height:1.22;letter-spacing:-.035em;margin-bottom:.45rem}
+h2{font-size:clamp(1.22rem,3.8vw,1.62rem);line-height:1.4;margin-bottom:.72rem}
+header p:last-child{margin-bottom:0;color:var(--sub)}
+section + section{margin-top:1.15rem}
+.step{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.42rem;background:#dceee5;color:#114e43;font-size:.95rem;margin-right:.45rem;vertical-align:.09em}
+.box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(.78rem,3vw,1.6rem)}
+table{width:100%;border-spacing:0;table-layout:fixed;overflow:hidden;border:1px solid var(--border);border-radius:.6rem}
+caption{text-align:left;color:var(--sub);font-size:.85rem;padding:0 0 .45rem}
+thead{background:#edf3ed}
+thead th{font-size:.86rem;text-align:left;padding:.43rem .62rem}
+thead th:first-child{width:42%}
+tbody th,tbody td{padding:.7rem .62rem;text-align:left;vertical-align:middle;border-top:1px solid var(--border)}
+tbody th{font-weight:750}
+.place{display:flex;align-items:center;gap:.56rem}
+.place-text{display:grid;line-height:1.35}
+.place small{color:var(--sub);font-size:.75rem;font-weight:570;margin-top:.16rem}
+.place rt{font-size:.55rem}
+.icon{flex:0 0 auto;display:grid;place-items:center;width:2.18rem;height:2.18rem;border-radius:.48rem}
+.icon svg{width:1.82rem;height:1.82rem}
+.ice{background:#e8f2ff;color:#205b8d}
+.sun{background:#fff0dc;color:#7e4200}
+.eq{background:#e5f4e9;color:#226141}
+.point{display:block;font-size:1.04rem;font-weight:800}
+.sub{display:block;color:var(--sub);font-size:.89rem;line-height:1.45}
+.compare-note{margin:.65rem 0 .6rem;color:var(--sub);font-size:.88rem}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.7rem 0}
+.words div{background:#f3f6f0;border-radius:.52rem;padding:.54rem .64rem}
+.words dt{font-weight:800}
+.words dd{margin:0;color:var(--sub);font-size:.9rem}
+details{margin-top:.7rem;padding-top:.54rem;border-top:1px solid var(--border);font-size:.91rem}
+summary{cursor:pointer;font-weight:750;color:var(--accent)}
+details p{margin:.55rem 0 0}
+details ul{margin:.52rem 0 0;padding-left:1.2rem}
+.quiz-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;align-items:center;margin-bottom:.7rem;color:var(--sub);font-size:.86rem}
+.quiz-top progress{accent-color:var(--accent);width:7rem;height:.54rem}
+#prompt{font-size:clamp(1.11rem,3.4vw,1.4rem);line-height:1.5;margin-bottom:.7rem}
+.options{display:grid;gap:.45rem}
+button{font:inherit;cursor:pointer;border:1px solid #b9ccc1;border-radius:.52rem;padding:.55rem .78rem;min-height:44px;background:#fff;color:var(--ink);font-weight:700}
+.options button{text-align:left}
+button:disabled{cursor:default;opacity:1}
+.options button:not(:disabled):hover{background:#f1f7f1}
+.options button[data-mark="right"]{background:#e2f5e7;border-color:#32834d}
+.options button[data-mark="wrong"]{background:#fff0e2;border-color:#ab653b}
+#feedback:not(:empty){margin-top:.7rem;background:#f2f6ed;padding:.58rem .73rem;border-left:3px solid var(--accent)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.7rem}
+.actions a{font-size:.87rem}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.primary:disabled{background:#edf2ee;border-color:var(--border);color:var(--sub)}
+.takeaway{background:#eaf3e7}
+.takeaway ul{padding-left:1.4rem;margin:0}
+.takeaway li + li{margin-top:.35rem}
+footer{margin-top:1.25rem;font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:430px){.wrap{width:calc(100% - 1rem)}.top .wrap{padding-inline:.32rem}.top a{font-size:.8rem}thead th:first-child{width:48%}.place{gap:.38rem}.icon{width:1.55rem;height:1.55rem}.icon svg{width:1.37rem;height:1.37rem}tbody th,tbody td{padding:.58rem .38rem;font-size:.88rem}.place small{font-size:.66rem}.sub{font-size:.8rem}.words{gap:.38rem}.words div{padding:.42rem .47rem}.words dd{font-size:.8rem}}
+</style>
 </head>
-<body><nav class="site-bar" aria-label="サイト内ナビゲーション"><div class="shell"><a href="./#world">← 一覧に戻る</a><a href="./" lang="en">English Reference</a></div></nav>
-<main class="reading culture">
-<header><span class="culture-label">世界を比べる</span><h1>世界の季節・天気</h1><p>同じ12月でも、冬の地域、夏の地域、年間を通して暑い地域がある。地図と月をそろえて比べよう。</p></header>
-<h2 class="reference-heading">資料一覧</h2>
-<section aria-label="世界の実例"><div class="culture-grid">
-<article class="culture-case"><h3>日本・日本海側の冬の例</h3><p>冬の季節風が日本海を渡って水分を含み、山地で雪を降らせる。日本の全地域で同じように雪が降るわけではない。</p><p class="sources"><a href="https://www.data.jma.go.jp/cpd/longfcst/en/tourist.html">気象庁 日本の気候 ↗</a></p></article>
-<article class="culture-case"><h3>オーストラリア・南部と北部の季節</h3><p>南部を四季で見ると、気象上の夏は12〜2月、冬は6〜8月。北部の熱帯地域では、雨季と乾季で説明することが多い。</p><p class="sources"><a href="https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre">オーストラリア気象局 季節 ↗</a></p></article>
-<article class="culture-case"><h3>シンガポール・赤道に近い都市</h3><p>年間を通して気温・湿度が高い。季節風の影響で雨の降り方にも時期による違いがある。</p><p class="sources"><a href="https://www.weather.gov.sg/climate-climate-of-singapore/">シンガポール気象局 気候 ↗</a></p></article>
-<article class="culture-case"><h3>比較の読み方・天気と気候</h3><p>昨日や今日の雨は「天気」。ある場所で長い期間にわたって見られる気温・雨・風の傾向が「気候」。</p><p class="sources"><a href="https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre">オーストラリア気象局 天気と気候 ↗</a></p></article>
-</div></section>
-<section class="review"><h2>確認問題</h2><p>資料を見ながら日本語で考えよう。1問ずつ「答え合わせ」で確かめられるよ。</p><ol class="review-questions">
-<li><h3 tabindex="-1">オーストラリア南部の気象上の夏は何月から何月？</h3><details><summary>答え合わせ</summary><p>12月から2月。</p></details></li>
-<li><h3 tabindex="-1">12月の日本とオーストラリア南部は、同じ季節？</h3><details><summary>答え合わせ</summary><p>違う。日本は冬、オーストラリア南部は夏。</p></details></li>
-<li><h3 tabindex="-1">オーストラリア北部の熱帯地域では、どう分ける説明がある？</h3><details><summary>答え合わせ</summary><p>雨季と乾季。</p></details></li>
-<li><h3 tabindex="-1">シンガポールは地球のどのあたりにある？</h3><details><summary>答え合わせ</summary><p>赤道の近く。</p></details></li>
-<li><h3 tabindex="-1">シンガポールは年間を通して気温がどうなる？</h3><details><summary>答え合わせ</summary><p>高い状態が続きやすい。</p></details></li>
-<li><h3 tabindex="-1">日本では冬に、どちら側で雪が多くなる例がある？</h3><details><summary>答え合わせ</summary><p>日本海側。</p></details></li>
-<li><h3 tabindex="-1">「今日だけ雨が降った」は天気と気候のどちら？</h3><details><summary>答え合わせ</summary><p>天気。</p></details></li>
-<li><h3 tabindex="-1">「何十年も見て雨が多い季節がある」は天気と気候のどちら？</h3><details><summary>答え合わせ</summary><p>気候。</p></details></li>
-<li><h3 tabindex="-1">世界の冬服を比べるとき、国名だけでなく何を調べる？</h3><details><summary>答え合わせ</summary><p>都市、月、気温、雨や雪、風など。</p></details></li>
-<li><h3 tabindex="-1">シドニーとシンガポールを比べるなら、どんな資料が公平？</h3><details><summary>答え合わせ</summary><p>同じ月の平均気温や降水量など、同じ種類の長期データ。</p></details></li>
-</ol></section>
-<section class="takeaway"><h2>これだけは覚えよう</h2><p><strong>月だけでは季節は決まらない。半球・緯度・地域を見て、天気と気候も区別しよう。</strong></p></section>
-<nav class="foot" aria-label="教材ナビゲーション"><a href="./#world">← 一覧に戻る</a></nav>
-</main><script defer src="./review.js"></script></body></html>
+<body>
+<nav class="top" aria-label="サイト内ナビゲーション"><div class="wrap"><a href="./#world">← 一覧に戻る</a><a href="./" lang="en">English Reference</a></div></nav>
+<main class="wrap">
+<header><p class="eyebrow">世界を比べる ／ 季節・天気</p><h1>同じ12月、どんな季節？</h1><p>世界の3つの場所を見比べてみよう。</p></header>
+<section class="box" id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title"><span class="step" aria-hidden="true">1</span>表で比べよう</h2>
+<table><caption>3つの場所の12月</caption><thead><tr><th scope="col">場所</th><th scope="col">季節や気温</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="place"><span class="icon ice"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32M10 16l28 16M10 32l28-16M20 11l4 4 4-4M20 37l4-4 4 4M11 22l5-2-1-5M37 26l-5 2 1 5M11 26l5 2-1 5M37 22l-5-2 1-5"/></g></svg></span><span class="place-text">日本の日本海側<small><ruby>北半球<rt>ほくはんきゅう</rt></ruby></small></span></span></th><td><strong class="point">冬</strong><span class="sub">雪が多い場所もある。</span></td></tr>
+<tr><th scope="row"><span class="place"><span class="icon sun"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 7v5m0 24v5M7 24h5m24 0h5M12 12l4 4m16 16 4 4m0-24-4 4M16 32l-4 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="place-text"><span>オーストラリア<wbr>南部</span><small><ruby>南半球<rt>みなみはんきゅう</rt></ruby></small></span></span></th><td><strong class="point">夏</strong><span class="sub">12月から2月ごろが夏。</span></td></tr>
+<tr><th scope="row"><span class="place"><span class="icon eq"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="7" ry="15"/><path d="M10 24h28"/></g></svg></span><span class="place-text">シンガポール<small><ruby>赤道<rt>せきどう</rt></ruby>の近く</small></span></span></th><td><strong class="point">気温が高め</strong><span class="sub">季節で気温が大きく変わりにくい。</span></td></tr>
+</tbody></table>
+<p class="compare-note">赤道は、地球の真ん中をぐるっと一周する線。北半球と南半球は、その線より北と南の半分のこと。</p>
+<dl class="words"><div><dt>天気</dt><dd>今日の空のようす</dd></div><div><dt>気候（きこう）</dt><dd>長い間の天気の特徴</dd></div></dl>
+<details><summary>なぜ違う？ ＋ 出典</summary>
+<p>地球のじくはかたむいている。12月ごろ、南半球では北半球より太陽の光が高い角度で当たりやすい。だから、日本が冬のころにオーストラリア南部は夏になる。</p>
+<p>オーストラリアの中でも、北部の熱帯地域には、雨が多い時期と少ない時期で季節を表す場所があるよ。</p>
+<ul><li><a href="https://www.data.jma.go.jp/cpd/longfcst/en/tourist_japan.html">気象庁：日本の気候</a></li>
+<li><a href="https://www.bom.gov.au/news-and-media/solstices-equinoxes-and-the-seasons">オーストラリア気象局：季節</a></li>
+<li><a href="https://www.weather.gov.sg/climate-climate-of-singapore/">シンガポール気象局：シンガポールの気候</a></li></ul>
+</details></section>
+<section class="box" aria-labelledby="quiz-title">
+<h2 id="quiz-title"><span class="step" aria-hidden="true">2</span>クイズでたしかめよう</h2>
+<div id="quiz" hidden>
+<div class="quiz-top"><span id="position"></span><progress id="progress" value="0" max="10" aria-label="答えた問題数"></progress></div>
+<h3 id="prompt" tabindex="-1"></h3>
+<div class="options" id="choices"></div><div id="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><a id="hint-link" href="#compare">表をもう一度見る</a><button id="next" type="button" class="primary" disabled>次の問題</button><button id="restart" type="button" hidden>もう一度やる</button></div>
+</div>
+<noscript><ol><li>オーストラリア南部の12月は、どんな季節？<details><summary>答えを見る</summary>夏。南部の夏は12月から2月ごろ。日本の冬とは反対だね。</details></li><li>日本海側には、冬に何が多く降る場所がある？<details><summary>答えを見る</summary>雪。冬の日本海側には、雪が多い場所があるよ。</details></li><li>シンガポールは、地球のどのあたり？<details><summary>答えを見る</summary>赤道の近く。シンガポールは、地球の真ん中を一周する線「赤道」の近くだよ。</details></li><li>シンガポールは、一年の気温がどうなりやすい？<details><summary>答えを見る</summary>一年を通して高め。赤道近くのシンガポールは、一年を通して気温が高めだよ。</details></li><li>「今日、雨がふった」はどちら？<details><summary>答えを見る</summary>天気。今日の空のようすは「天気」だよ。</details></li><li>「何年も調べると、雨が多い時期がある」はどちら？<details><summary>答えを見る</summary>気候。長い間の天気の特徴をまとめたものが「気候」だよ。</details></li><li>明日、かさがいるか知りたい。どの情報を見る？<details><summary>答えを見る</summary>明日の天気予報。明日のことは、明日の天気予報でたしかめよう。</details></li><li>12月の日本海側とオーストラリア南部。正しい組み合わせは？<details><summary>答えを見る</summary>日本海側は冬、オーストラリア南部は夏。同じ12月でも、日本海側は冬、オーストラリア南部は夏だよ。</details></li><li>2つの町の12月の気候を比べるなら、どれを見る？<details><summary>答えを見る</summary>両方の12月の平均気温。同じ月の同じ種類の記録を比べると、違いが分かりやすいよ。</details></li><li>12月に日本海側とオーストラリア南部へ行く。服を決める前に、何をする？<details><summary>答えを見る</summary>行く町の気温と天気を調べる。同じ月でも季節は違う。出かける町の天気を見て、服を決めよう。</details></li></ol></noscript>
+</section>
+<section class="box takeaway" aria-labelledby="takeaway-title">
+<h2 id="takeaway-title"><span class="step" aria-hidden="true">3</span>これだけ覚えよう</h2>
+<ul><li>同じ12月でも、場所によって季節は違う。</li><li>天気は今日のようす。気候は長い間の特徴。</li><li>町どうしは、同じ月の同じ記録で比べよう。</li></ul>
+</section>
+<footer><a href="./#world">← 一覧に戻る</a></footer>
+</main>
+<script>
+(() => {
+const data = [["オーストラリア南部の12月は、どんな季節？",["夏","冬","春"],0,"南部の夏は12月から2月ごろ。日本の冬とは反対だね。"],["日本海側には、冬に何が多く降る場所がある？",["砂","雪","花びら"],1,"冬の日本海側には、雪が多い場所があるよ。"],["シンガポールは、地球のどのあたり？",["北極の近く","南極の近く","赤道の近く"],2,"シンガポールは、地球の真ん中を一周する線「赤道」の近くだよ。"],["シンガポールは、一年の気温がどうなりやすい？",["夏でも雪が降る","12月だけとても低い","一年を通して高め"],2,"赤道近くのシンガポールは、一年を通して気温が高めだよ。"],["「今日、雨がふった」はどちら？",["天気","気候","季節の名前"],0,"今日の空のようすは「天気」だよ。"],["「何年も調べると、雨が多い時期がある」はどちら？",["気候","今日の予報","きのうの天気"],0,"長い間の天気の特徴をまとめたものが「気候」だよ。"],["明日、かさがいるか知りたい。どの情報を見る？",["一年の平均気温","明日の天気予報","去年の雨の記録"],1,"明日のことは、明日の天気予報でたしかめよう。"],["12月の日本海側とオーストラリア南部。正しい組み合わせは？",["どちらも冬","日本海側は冬、オーストラリア南部は夏","どちらも夏"],1,"同じ12月でも、日本海側は冬、オーストラリア南部は夏だよ。"],["2つの町の12月の気候を比べるなら、どれを見る？",["町の名前の長さ","片方だけの今日の気温","両方の12月の平均気温"],2,"同じ月の同じ種類の記録を比べると、違いが分かりやすいよ。"],["12月に日本海側とオーストラリア南部へ行く。服を決める前に、何をする？",["国名だけで服を決める","12月だから両方とも冬服にする","行く町の気温と天気を調べる"],2,"同じ月でも季節は違う。出かける町の天気を見て、服を決めよう。"]];
+const byId = id => document.getElementById(id);
+const quiz = byId("quiz"), prompt = byId("prompt"), choices = byId("choices"), feedback = byId("feedback"), next = byId("next"), restart = byId("restart");
+let index = 0, score = 0;
+function render(moveFocus) {
+ const [question, options, key, reason] = data[index];
+ let answered = false;
+ byId("position").textContent = (index + 1) + "問目 ／ " + data.length + "問";
+ byId("progress").value = index;
+ prompt.textContent = question;
+ choices.replaceChildren();
+ feedback.textContent = "";
+ next.hidden = restart.hidden = true;
+ next.disabled = true;
+ options.forEach((option, i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "ABC"[i] + "　" + option;
+  button.addEventListener("click", () => {
+   if (answered) return;
+   answered = true;
+   if (i === key) score++;
+   for (const [j, control] of Array.from(choices.children).entries()) {
+    control.disabled = true;
+    if (j === key) control.dataset.mark = "right";
+    else if (j === i) control.dataset.mark = "wrong";
+   }
+   feedback.textContent = (i === key ? "正解！ " : "答えは「" + options[key] + "」。") + reason;
+   byId("progress").value = index + 1;
+   next.textContent = index + 1 === data.length ? "結果を見る" : "次の問題";
+   next.disabled = next.hidden = false;
+   next.focus();
+  });
+  choices.append(button);
+ });
+ if (moveFocus) prompt.focus();
+}
+next.addEventListener("click", () => {
+ if (++index < data.length) return render(true);
+ byId("position").textContent = "クイズ終了";
+ prompt.textContent = data.length + "問のうち " + score + "問 正解！";
+ choices.replaceChildren();
+ feedback.textContent = "下の「これだけ覚えよう」も見てみよう。";
+ next.hidden = next.disabled = true;
+ restart.hidden = false;
+ prompt.focus();
+});
+restart.addEventListener("click", () => {index = score = 0; render(true);});
+render(false);
+quiz.hidden = false;
+})();
+</script>
+</body>
+</html>

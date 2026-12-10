@@ -23,7 +23,7 @@ $("draftStarter").addEventListener("click", () => {
   draft.focus();
 });
 $("exportDraft").addEventListener("click", () => {
-  if (!val("draft")) { $("draftNotice").textContent = "先に英語原稿を書こう。"; draft.focus(); return; }
+  if (!val("draft")) { $("draftNotice").textContent = "英語の原稿を入力してください。"; draft.focus(); return; }
   const contents = [val("title"), val("draft")].filter(Boolean).join("\n\n");
   const url = URL.createObjectURL(new Blob([contents], {type:"text/plain;charset=utf-8"}));
   const link = document.createElement("a");
@@ -150,7 +150,7 @@ const questions = [
 let qa = 0;
 function showQuestion(focus = false){
   const [en,ja,hint] = questions[qa];
-  $("qaNumber").textContent = "QUESTION " + (qa+1) + " / " + questions.length;
+  $("qaNumber").textContent = "質問 " + (qa+1) + " / " + questions.length;
   $("questionText").textContent = en; $("questionJa").textContent = ja; $("hintText").textContent = hint;
   $("answerTip").open = false;
   if(focus) $("questionText").focus();

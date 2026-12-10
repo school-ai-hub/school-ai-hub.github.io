@@ -12,6 +12,7 @@ const GRADE_LEVELS=[
 const SITE_GRADE_NOTE='各学年の細かな学習順序は、このサイト独自の目安です。学校や教科書によって学ぶ順序は異なります。';
 const MEXT_STAGE_NOTE='文部科学省の資料は小3・4、小5・6、中学校という学校段階で目標を示しています。学年ごとの文法項目や単語数を必修として指定するものではありません。';
 function questionGrades(game,q){
+ if(q.practiceGrade)return [q.practiceGrade];
  const l=q.level;
  if(game==='fighter'||game==='invaders')return ({1:[5,6],2:[6,7],3:[7,8],4:[9]})[l]||[5];
  if(game==='blocks'||game==='jump')return ({1:[7],2:[7,8],3:[8,9],4:[9]})[l]||[7];
@@ -26,8 +27,11 @@ for(const [game,questions] of Object.entries(BANK))for(const q of questions){
 }
 function questionComplexity(game,q){if(game==='maze')return q.route.length*2+new Set(q.route).size+(q.en.match(/Then|First|After that|To reach/g)||[]).length*2;if(game==='quest')return q.en.length+(q.level-1)*5;if(game==='fighter'||game==='invaders')return q.en.length;if(game==='blocks'||game==='jump')return (q.tokens?.length||q.en.split(' ').length)*2+(q.level-1)*5;return q.en.length;}
 const DIFFICULTIES=['やさしい','ふつう','チャレンジ'];
-for(const [game,questions] of Object.entries(BANK))for(const grade of GRADE_LEVELS.map(x=>x.grade)){const pool=questions.filter(q=>q.grades.includes(grade)).sort((a,b)=>questionComplexity(game,a)-questionComplexity(game,b)||a.id.localeCompare(b.id));pool.forEach((q,i)=>{const tier=Math.min(2,Math.floor(i*3/pool.length));(q.difficultyByGrade??={})[grade]=DIFFICULTIES[tier];});}
-for(const [game,questions] of Object.entries(BANK))for(const q of questions)q.difficulty=q.difficultyByGrade[q.grade];
+for(const [game,questions] of Object.entries(BANK))for(const grade of GRADE_LEVELS.map(x=>x.grade)){const pool=questions.filter(q=>q.grades.includes(grade)&&!q.practiceGrade).sort((a,b)=>questionComplexity(game,a)-questionComplexity(game,b)||a.id.localeCompare(b.id));pool.forEach((q,i)=>{const tier=Math.min(2,Math.floor(i*3/pool.length));(q.difficultyByGrade??={})[grade]=DIFFICULTIES[tier];});}
+for(const [game,questions] of Object.entries(BANK))for(const q of questions){
+ if(q.practiceGrade)q.difficultyByGrade={[q.practiceGrade]:q.practiceTier};
+ q.difficulty=q.difficultyByGrade[q.grade];
+}
 function gamesForGrade(g){return Object.keys(titles).filter(k=>BANK[k].some(q=>q.grades.includes(g)));}
 function questionsFor(game,g,difficulty,topic=null,review=false){return BANK[game].filter(q=>q.grades.includes(g)&&q.difficultyByGrade[g]===difficulty&&(!topic||q.topic===topic)&&(!review||record.weak[q.id]>0)).map(q=>({...q,grade:g,difficulty}));}
 function selectedGradeLabel(g){const row=GRADE_LEVELS.find(x=>x.grade===g)||GRADE_LEVELS[0];return `${row.grade}年生（${row.grade<=6?`小学${row.grade}年`:`中学${row.grade-6}年`}）`;}

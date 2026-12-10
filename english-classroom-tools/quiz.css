@@ -110,3 +110,42 @@ body:has(#quiz) {
 
 /* Keep reading passages and their questions visually separate. */
 #question-text, #quiz-answer { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Projector board: use the vertical space left after settings and scores. */
+:is(:fullscreen, .presentation) .quiz-layout #quiz > h2 {
+  display: none; /* The page title remains visible above. */
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz .table-wrap {
+  flex: 1 0 0;
+  min-height: 0;
+  display: flex;
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz-board {
+  flex: 1;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: clamp(.15rem, .8vmin, .65rem);
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz-board thead th {
+  height: 1px; /* Take only the height needed by the category label. */
+  overflow-wrap: anywhere;
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz-board tbody td {
+  position: relative;
+  padding: 0;
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz #quiz-board td button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  font-size: clamp(1.2rem, min(7dvh, 9vw), 5.25rem);
+  line-height: 1;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+:is(:fullscreen, .presentation) .quiz-layout #quiz #quiz-board td button:disabled {
+  font-size: clamp(.62rem, min(3dvh, 3.3vw), 1.5rem);
+}

@@ -57,9 +57,9 @@ When they showed the map in class, one student wanted to keep all the places qui
 The market manager decided to try a “quiet half hour.” During the first half hour of one morning, the music stopped. This time was chosen because most sellers were ready, but the market was not yet crowded. Ava thought the change would make the market empty. Instead, a few people arrived early so that they could talk with sellers. A visitor told Ava that she was happy to ask about a fruit that she had never seen before.
 
 After a month, the manager checked the results. On some Saturdays, few people came early because of rain. He did not count those days when comparing the numbers. On dry days, the number of early visitors was a little higher than it had been before the change. Still, the manager did not make a rule for every hour. He kept the early time quiet and invited visitors to give their opinions again before winter.`],[
-["I want to know (　) the next bus arrives.",["that","what","when","which"],2,"到着する時刻を聞く間接疑問。"],
+["「次のバスがいつ来るのか知りたいです。」 I want to know (　) the next bus arrives.",["that","what","when","which"],2,"到着する時刻を聞く間接疑問。"],
 ["Have you ever (　) the sound of a fox?",["heard","hear","hearing","hears"],0,"have + 過去分詞で経験を表す。"],
-["We couldn’t hear the guide (　) the music was too loud.",["before","unless","though","because"],3,"音楽が大きすぎたことが理由。"],
+["「音楽が大きすぎたので、ガイドの声が聞こえませんでした。」 We couldn’t hear the guide (　) the music was too loud.",["before","unless","though","because"],3,"音楽が大きすぎたことが理由。"],
 ["The park (　) by many families every weekend.",["visit","is visited","has visiting","visited"],1,"公園は訪れる側でなく訪れられる側。"],
 ["This is the best place (　) the school band.",["hearing","hear","heard","to hear"],3,"to hear が place の用途を説明する。"]
 ],[
@@ -93,7 +93,7 @@ The students did not know whether people would enjoy being served in this way. T
 The next day the group wrote a plan for the following event. They wrote that offering small servings may prevent waste, but that visitors need to know they can ask for more. They also decided to place extra bowls near the table before lunch began. One of the volunteers explained, “If we only look at what is left, we will miss what happened while people were eating.”`],[
 ["There (　) fewer rolls on the shelf today than yesterday.",["is","are","has","been"],1,"複数の rolls を受ける。"],
 ["Ken asked me (　) some soup to the table.",["bringing","brought","to bring","bring"],2,"ask + 人 + to 不定詞。"],
-["I didn't know (　) to make bread until I joined the class.",["how","what time","whose","who"],0,"how to + 原形で方法を表す。"],
+["I didn't know (　) to make bread until I joined the class.",["how","what","whose","who"],0,"how to + 原形で方法を表す。"],
 ["The bread (　) this morning is ready to sell.",["making","make","makes","made"],3,"made this morning が bread を後ろから修飾する。"],
 ["Would you like (　) one more piece of cake?",["to have","have","having","had"],0,"Would you like to …? で希望をたずねる。"]
 ],[
@@ -125,10 +125,10 @@ Min remembered that the group could not see the hall from the entrance, so she p
 One group suggested changing the plan. They would use a large picture for each scene and repeat one important line in several languages. They kept the other sentences short. They also put a small symbol in the corner of each picture to show which characters were speaking. The class practiced the new plan once before a group of younger students.
 
 Afterward, Ms. Mori asked the younger students to put three pictures in story order. Almost everyone put the first and last pictures in the right places. But about half the students missed the middle one. When Maria asked what was confusing, one child said that the two characters in that scene looked too much alike. The class then changed the color of one character's hat and practiced again. Maria had first thought their main problem was language. Now she knew that the design of a picture could also change how much someone understood.`],[
-["Please tell us (　) we should meet after the show.",["who","what","which","where"],3,"会う場所をたずねるので where。"],
+["「ショーのあと、どこで集まるか教えてください。」 Please tell us (　) we should meet after the show.",["who","what","which","where"],3,"会う場所をたずねるので where。"],
 ["I have a friend (　) family speaks three languages.",["whose","whom","which","what"],0,"friend と family の所有関係には whose。"],
 ["The visitors looked (　) when they found the correct room.",["happily","happy","more happily","happiness"],1,"look + 形容詞 で「〜に見える」。"],
-["I sent the picture (　) our teacher this morning.",["with","at","to","from"],2,"send + 物 + to + 相手 の形。"],
+["「今朝、私は先生にその写真を送りました。」 I sent the picture (　) our teacher this morning.",["with","at","to","from"],2,"send + 物 + to + 相手 の形。"],
 ["You can use this card (　) you don’t know the word.",["if","before","while to","than"],0,"「その単語を知らなければ」という条件。"]
 ],[
 ["『これは私たちが使った地図です』 (is / map / this / used / the / we)",["this is the map we used"],"the map の後ろに we used を置く。"],

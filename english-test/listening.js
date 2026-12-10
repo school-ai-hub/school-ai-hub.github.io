@@ -193,7 +193,7 @@ window.ET_LISTEN = [
                 "copies"
               ]
             ],
-            "explain": "I made copies of three objects と聞こえます。",
+            "explain": "I made copies of three objects がスクリプトにあります。",
             "blanks": true
           },
           {
@@ -660,7 +660,7 @@ window.ET_LISTEN = [
                 "to"
               ]
             ],
-            "explain": "talk with his neighbor が放送中にあります。",
+            "explain": "talk with his neighbor がスクリプトにあります。",
             "blanks": true
           },
           {
@@ -1124,7 +1124,7 @@ window.ET_LISTEN = [
                 "vegetables"
               ]
             ],
-            "explain": "cook the hard ones first が放送中の表現です。",
+            "explain": "cook the hard ones first がスクリプトにあります。",
             "blanks": true
           },
           {
@@ -2100,7 +2100,7 @@ window.ET_LISTEN = [
       {
         "title": "1｜短い質問と応答",
         "intro": "各問の英文を読み、質問に合う応答を一つ選びなさい。",
-        "transcript": "(1) Is there a grocery store near your house?\n　ア (A) I like the store at night.\n　イ (B) No, there wasn't a grocery bag.\n　ウ (C) Yes, there's one across the street.\n　エ (D) Yes, I often go home.\n(2) When did you get your first bicycle?\n　ア (A) I got a blue one.\n　イ (B) On my way to school.\n　ウ (C) At the bicycle shop.\n　エ (D) On my tenth birthday.\n(3) Can you tell me the way to the bank?\n　ア (A) The bank bought a new sign.\n　イ (B) I went to the bank yesterday.\n　ウ (C) I have some money.\n　エ (D) Go straight and turn left.",
+        "transcript": "(1) Is there a grocery store near your house?\n　ア (A) I like the store at night.\n　イ (B) No, there wasn't a grocery bag.\n　ウ (C) Yes, there's one across the street.\n　エ (D) Yes, I often go home.\n(2) When did you get your first bicycle?\n　ア (A) I got a blue one.\n　イ (B) I rode it to school.\n　ウ (C) At the bicycle shop.\n　エ (D) On my tenth birthday.\n(3) Can you tell me the way to the bank?\n　ア (A) The bank bought a new sign.\n　イ (B) I went to the bank yesterday.\n　ウ (C) I have some money.\n　エ (D) Go straight and turn left.",
         "questions": [
           {
             "id": "l11",

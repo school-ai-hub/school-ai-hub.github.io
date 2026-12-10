@@ -646,7 +646,7 @@ const AR_DIALOGUE = {
   const index=tokens.indexOf(answer);
   if(index<0 || new Set([answer,wrongA,wrongB]).size!==3) throw Error('Bad practice gap: '+en);
   const q={id:`exam-order-${g}-${i}`,...meta(Number(g),i,rows.length),topic,en,ja,tokens,explain,hints:[explain,`最初の2語：${tokens.slice(0,2).join(' ')}`,`前半：${tokens.slice(0,Math.ceil(tokens.length/2)).join(' ')}`]};
-  BANK.blocks.push(q);
+  BANK.blocks.push(en === "We met at the station yesterday." ? {...q, ja: ja + "（yesterday は文の最後）"} : q);
   BANK.jump.push({...q,id:`exam-gap-${g}-${i}`,answer,choices:[answer,wrongA,wrongB],prompt:tokens.map((token,k)=>k===index?'_____':token).join(' ')+en.slice(-1)});
  });
  for(const [g,rows] of Object.entries(AR_DIALOGUE))rows.forEach(([scene,npc,npcJa,ja,en,wrongA,wrongB,explain],i)=>{

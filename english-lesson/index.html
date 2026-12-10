@@ -879,11 +879,20 @@ function sectionMaterial(grade, unit, section) {
     const [pages, goal, goalEnglish, first, second, vocabulary, textbook, practice] = introduction[section];
     const entries = vocabulary.split(", ");
     const words = entries.map(entry => entry.split("｜")[0]);
+    const reviewCues = [
+      ["私は福岡に住んでいます。", "私は泳げます。"],
+      ["元気ですか。", "私は少し疲れています。"],
+      ["誕生日はいつですか。", "何色が好きですか。"],
+      ["私は公園に行きました。", "楽しかったです。"],
+      ["私は絵を描けます。", "私は美術部に入りたいです。"],
+      ["どんなスポーツが好きですか。", "私はテニスが好きです。"],
+      ["私は音楽が好きです。", "私はギターを弾きたいです。"]
+    ];
     const questions = section === 7 ? words.map(word =>
       word + " の最初の文字を大文字・小文字で書こう。 | " + word[0].toUpperCase() + " / " + word[0]
     ) : [
-      "今日の表現①を英語で書こう。 | " + first,
-      "今日の表現②を英語で書こう。 | " + second,
+      "「" + reviewCues[section][0] + "」を、今日習った表現で書こう。 | " + first,
+      "「" + reviewCues[section][1] + "」を、今日習った表現で書こう。 | " + second,
       "授業で聞こえた語句を一つ英語で書こう。 | 例 " + words[0],
       "今日の活動で使った語句を一つ英語で書こう。 | 例 " + words[1],
       "今日の活動で言ったことを英語で一文書こう。 | 例 " + second

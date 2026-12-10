@@ -84,7 +84,7 @@ On the path, one person will carry a bag. The other will mark on a map where the
 
 At eleven thirty, each pair will return to the meeting point. We will use the maps to see where to put signs next month. The group has only two signs, so we may not choose the places with the most pieces of litter. For example, we might choose a place where a sign is easy to see from both directions.`),
 q:[
-g('We stayed at home ___ it was raining hard.',['because','before','although','until'],0,'外出せず家にいた理由を導く because。'),
+g('「激しい雨が降っていたので、私たちは家にいました。」 We stayed at home ___ it was raining hard.',['because','before','although','until'],0,'外出せず家にいた理由を導く because。'),
 g('___ of the two notebooks is yours?',['Whose','Who','Where','Which'],3,'二つのうちどちらかを尋ねる Which。'),
 g('My uncle has taught science ___ 2019.',['for','since','during','at'],1,'2019年は起点なので since。'),
 g('There ___ a lot of people at the station yesterday.',['is','was','were','are'],2,'過去を表す yesterday と複数 people に合わせて were。'),

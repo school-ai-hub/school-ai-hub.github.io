@@ -4,7 +4,8 @@ const val = id => $(id).value.trim();
 const draft = $("draft");
 draft.addEventListener("input", () => {
   const words = draft.value.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
-  $("words").textContent = words.length + "語（目安）";
+  $("words").textContent = words.length + "語（上限400語）" + (words.length > 400 ? "：上限を超えています" : "");
+  $("words").classList.toggle("word-limit",words.length > 400);
   $("draftNotice").textContent = "";
 });
 $("outlineBuild").addEventListener("click", () => {
@@ -41,6 +42,12 @@ function paint(){
   const label = [Math.floor(elapsed/60),elapsed%60].map(t => String(t).padStart(2,"0")).join(":");
   // A timer should not announce every second to screen readers.
   if ($("timer").textContent !== label) $("timer").textContent = label;
+  const guide = $("contestTime");
+  const band = elapsed === 0 ? "ready" : elapsed < 150 ? "short" : elapsed === 150 ? "edge" : elapsed <= 180 ? "fit" : "long";
+  if (guide.dataset.timeState !== band) {
+    guide.dataset.timeState = band;
+    guide.textContent = ({ready:"大会の目安：2分30秒〜3分",short:"2分30秒まで",edge:"2分30秒に到達。練習では2分40秒〜2分55秒を目安に。",fit:"大会の目安の範囲内",long:"3分を超えました。長いところを短くして練習しましょう。"})[band];
+  }
   const goal = target();
   $("pace").max = goal; $("pace").value = Math.min(elapsed, goal);
   if (elapsed >= goal && !reached) {
@@ -159,26 +166,28 @@ $("nextQuestion").addEventListener("click", () => {qa=(qa+1)%questions.length; s
 showQuestion();
 
 const criteria = [
- ["伝えたいこと","一番伝えたい文に線を引き、はじめか終わりでも伝えよう。"],
- ["具体的な体験","「いつ・どこで・何をしたか」のうち、伝わりにくい部分に一つ具体例を足そう。"],
- ["分かりやすい順番","体験 → 気づき → 伝えたいことの順で、つながりを見直そう。"],
- ["声・間・強調","聞いてほしい言葉の前で少し間を取り、その言葉をゆっくり言ってみよう。"],
- ["時間内に話す","言い直すより、長い文を短くしてもう一度時間を計ろう。"]
+ ["発音","語の終わりの音や、隣の語とのつながりを録音で確かめる。"],
+ ["流暢さ","一語ずつ区切らず、意味のまとまりで話す。速すぎるところは少し落とす。"],
+ ["発表での表現","顔を上げ、一番伝えたい言葉を強める。自然な間や表情を使う。"],
+ ["構成","はじめの主張、体験、むすびが同じ話題でつながっているかを確かめる。"],
+ ["英語の表現・文法","時制・主語と動詞・語順を見直す。難しい言い方は自然で短い文にする。"],
+ ["独創性","自分が見たりしたりしたことと、そこから考えたことが入っているかを確かめる。"]
 ];
-for (const [i,[title]] of criteria.entries()){
+for (const [i,[title,tip]] of criteria.entries()){
  const label = document.createElement("label");
  label.textContent = title;
+ const help = document.createElement("small");
+ help.textContent = tip;help.className = "small";help.style.display = "block";
  const select = document.createElement("select");
- select.name = "criterion-" + i; select.required = true;
- for (const [value, text] of [["","選んでください"],["1","1：これから"],["2","2：もう少し"],["3","3：できた"]]) select.add(new Option(text,value));
- label.append(select); $("criteria").append(label);
+ select.name = "criterion-" + i;select.required = true;
+ for (const [value,text] of [["","選んでください"],["2","2：これから"],["4","4：一部できた"],["6","6：おおむねできた"],["8","8：よくできた"],["10","10：自信をもってできた"]]) select.add(new Option(text,value));
+ label.append(help,select); $("criteria").append(label);
 }
 $("rubric").addEventListener("submit", event => {
   event.preventDefault();
   const scores = [...$("criteria").querySelectorAll("select")].map(s=>Number(s.value));
-  const total = scores.reduce((a,b)=>a+b,0);
-  const weakest = scores.indexOf(Math.min(...scores));
-  $("reviewResult").textContent = "自己評価：" + total + " / 15。 " + (total===15 ? "次は原稿を見ずに、聞く人に語りかける練習をしよう。" : "次は「" + criteria[weakest][0] + "」から。 " + criteria[weakest][1]);
+  const total = scores.reduce((a,b)=>a+b,0), weakest = scores.indexOf(Math.min(...scores));
+  $("reviewResult").textContent = "自己評価：" + total + " / 60 点（時間は別）。" + (total===60 ? " 次は目標時間内で、聞く人に語りかける練習をしましょう。" : " 次は「" + criteria[weakest][0] + "」を見直します。" + criteria[weakest][1]);
   $("reviewResult").hidden = false;
 });
 $("rubric").addEventListener("reset", () => { $("reviewResult").hidden = true; $("reviewResult").textContent = ""; });

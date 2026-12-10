@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="中学生の英語スピーチ練習。原稿づくり、タイマー、録音、英語の質疑応答をひとつのページで。"><meta name="theme-color" content="#f8f4e9"><title>English Speech Studio | 英語スピーチ練習</title><link rel="stylesheet" href="style.css"><script defer src="studio.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23162238'/%3E%3Crect x='21' y='9' width='22' height='33' rx='11' fill='%23ffbb67'/%3E%3Cpath d='M13 29a19 19 0 0038 0M32 48v8m-9 0h18' stroke='%23fff8ec' fill='none' stroke-width='4'/%3E%3C/svg%3E"></head>
+<body><header class="bar"><div class="wrap"><a href="../">← School AI Hub</a><span lang="en">PRACTICE STUDIO</span></div></header>
+<main class="wrap">
+<header class="hero"><div><p class="eyebrow">考える → 書く → 話してみる</p><h1 lang="en">English Speech<br>Studio</h1><p class="lead">自分の体験を、自分の英語で。原稿づくりから本番前の練習まで。</p></div>
+<svg viewBox="0 0 220 170" class="hero-art" aria-hidden="true"><path d="M0 28H220M0 57H220M0 85H220M0 113H220M0 142H220M37 0V170M73 0V170M110 0V170M147 0V170M183 0V170" stroke="#612e22" opacity=".18"/><rect x="86" y="23" width="48" height="83" rx="24" fill="#17263e"/><path d="M72 76a38 38 0 0076 0M110 115v26M85 141h50M43 72h20M157 72h20" stroke="#17263e" stroke-width="6" fill="none"/><path d="M94 48h19m-19 14h19m-19 14h19" stroke="#ffbb67" stroke-width="4"/></svg></header>
+<nav class="jump" aria-label="練習メニュー"><a href="#outline">01 原稿を作る</a><a href="#models">02 見本を読む</a><a href="#rehearse">03 声に出す</a><a href="#questions">04 質問に答える</a><a href="#review">05 振り返る</a></nav>
+<noscript><p>原稿づくり・タイマー・録音・採点の操作にはJavaScriptが必要です。下の原稿見本はそのまま読めます。</p></noscript>
+<section class="panel" id="outline"><h2><span class="num">01</span>自分の話を見つけよう</h2>
+<p class="muted">メモは日本語でもOK。固有名詞や個人が分かる情報は、練習では使わなくて大丈夫。</p>
+<div class="fields">
+<label>話題を選ぶ（練習例）<select id="topic"><option value="">自分で決める</option><option>小さな挑戦</option><option>誰かから学んだこと</option><option>学校をよくするアイデア</option><option>町で見つけた大切なこと</option></select></label>
+<label>タイトル（英語）<input id="title" maxlength="100" placeholder="例：One Small Change"></label>
+<label>伝えたいことを一つ<textarea id="message" rows="2" maxlength="800" placeholder="例：小さく分けると、難しいことも始められる。"></textarea></label>
+<label>それが分かる自分の体験<textarea id="story" rows="2" maxlength="800" placeholder="いつ・何をした？ そのときに見たことや聞いたことを一つ。"></textarea></label>
+<label>その前と後で何が変わった？<textarea id="change" rows="2" maxlength="800" placeholder="前はどう思っていた？ 今はどう考える？"></textarea></label>
+<label>聞く人に伝えたい最後のひと言<textarea id="end" rows="2" maxlength="800" placeholder="聞いた人に、どんなことを覚えておいてほしい？"></textarea></label>
+</div>
+<div class="tools"><button id="outlineBuild" class="primary" type="button">構成メモを作る</button><a href="#models">先に見本を見る ↓</a></div>
+<div id="plan" class="note" hidden><h3>英語にする前の構成メモ</h3><pre id="planText"></pre></div>
+<label for="draft" class="draft-label">自分の英語原稿 <span id="words">0語</span></label>
+<textarea id="draft" rows="9" maxlength="20000" lang="en" placeholder="Have you ever …?&#10;One day, …&#10;At first, … But later, …&#10;I learned that …"></textarea>
+<p class="small" id="draftHint">メモは自動翻訳しません。見本の表現を使って、知っている英語で原稿にしてみよう。原稿は自動保存されません。</p>
+<div class="tools"><button id="draftStarter" type="button">英語の書き出し例を入れる</button><button id="exportDraft" type="button">原稿をテキストで保存</button><span id="draftNotice" role="status"></span></div>
+</section>
+<section class="panel" id="models"><h2><span class="num">02</span>見本から表現を借りよう</h2><p class="muted">台本の「／」は短い間。文字どおり発音せず、話の区切りで一呼吸。太字は伝えたい言葉の例です。</p>
+<details open><summary>小さな挑戦 <span lang="en">One Page at a Time</span></summary>
+<div class="sample" lang="en"><p>Have you ever wanted to stop before you even started? ／ That was me last spring.</p><p>I wanted to read an English book, but the first page looked too hard. My friend said, “Why not read just <strong>one page</strong> today?” So I did. I did not look up every word. I used the pictures and kept reading.</p><p>The next day, I read one more page. ／ Two weeks later, I finished the book. I was not a fast reader. But I was a reader who <strong>did not stop</strong>.</p><p>If something feels too big, try one small step today. ／ What is <strong>your</strong> first step?</p></div>
+<p class="small">冒頭は聞く人への質問。本文は友だちの一言と「毎日1ページ」の行動。最後は聞く人が試せる一歩を示しています。</p></details>
+<details><summary>学校をよくする <span lang="en">A Sign That Helped</span></summary>
+<div class="sample" lang="en"><p>At our school festival, I saw two visitors looking for the gym. The map was only in Japanese, so they could not find it.</p><p>At first, I tried to explain the way in long sentences. That did not work. Then my friend drew an <strong>arrow</strong> and wrote <strong>“Gym”</strong> on a piece of paper. ／ The visitors smiled and followed the sign.</p><p>That small sign changed my idea of communication. We do not always need more words. Sometimes we need <strong>clearer</strong> words, or even a picture.</p><p>Next year, I want to make simple signs before the festival starts. ／ What could we make clearer at your school?</p></div>
+<p class="small">困った場面 → 試したこと → 気づき → 次の行動。聞き手が場面を想像できる具体的な言葉に注目。</p></details>
+<details><summary>誰かから学んだこと <span lang="en">The Empty Seat</span></summary>
+<div class="sample" lang="en"><p>One day at lunch, a new student sat alone. I wanted to say hello, but I did not know how to start.</p><p>My classmate moved her bag from an empty chair. She said, <strong>“You can sit here.”</strong> ／ It was a very short sentence. But a little later, all three of us were talking about our favorite food.</p><p>Before that day, I thought helping someone meant doing something big. Now I think a small invitation can be enough to <strong>open a door</strong>.</p><p>The next time I see an empty seat, I will remember those four words. ／ You can sit here.</p></div>
+<p class="small">最後に本文の言葉をもう一度使うと、伝えたいことが残りやすくなります。最後の文は少しゆっくり。</p></details>
+</section>
+<section class="panel" id="rehearse"><h2><span class="num">03</span>本番のつもりで話そう</h2><p class="muted">目標時間は練習用です。大会の制限時間や原稿のルールは、参加する大会の募集要項で確認してください。</p>
+<div class="timer-grid"><div class="limit"><label>目標（分）<input id="mins" type="number" value="2" min="0" max="30" inputmode="numeric"></label><label>目標（秒）<input id="secs" type="number" value="0" min="0" max="59" inputmode="numeric"></label></div><output id="timer" aria-label="経過時間" aria-live="off">00:00</output></div>
+<progress id="pace" value="0" max="120" aria-label="目標時間に対する経過時間"></progress>
+<div class="tools"><button class="primary" id="timerToggle" type="button">計測開始</button><button id="timerReset" type="button">やり直し</button><span id="timerNotice" role="status"></span></div>
+<div class="capture"><h3>録音して聞く</h3><p class="small">押したときだけマイクの許可を求めます。録音は送信・自動保存されず、ページを閉じると消えます。</p><div class="tools"><button id="record" type="button">録音を始める</button><button id="stop" type="button" disabled>録音を止める</button><button id="discard" type="button" hidden>録音を消す</button></div><audio id="player" controls preload="metadata" hidden aria-label="練習の録音"></audio><p id="recordStatus" role="status" class="small"></p></div>
+</section>
+<section class="panel" id="questions"><h2><span class="num">04</span>英語の質問に答えよう</h2><p class="muted">自分の原稿について質問されたと思って、まず声に出そう。答え → 理由や例の順で、1〜2文から。</p>
+<div class="note"><p id="qaNumber" class="eyebrow"></p><h3 id="questionText" lang="en" tabindex="-1">Why did you choose this topic?</h3><p id="questionJa">どうしてこの話題を選びましたか。</p><details id="answerTip"><summary>答え方のヒントを見る</summary><p id="hintText" lang="en">I chose this topic because …</p></details></div>
+<div class="tools"><button class="primary" id="nextQuestion" type="button">次の質問へ</button></div>
+</section>
+<section class="panel" id="review"><h2><span class="num">05</span>次の練習で直すところ</h2><p class="muted">練習に使う自己評価です。大会の採点ではありません。各項目を自分で確かめましょう。</p>
+<form id="rubric">
+<div id="criteria" class="fields"></div>
+<div class="tools"><button class="primary" type="submit">振り返りを出す</button><button type="reset">評価をリセット</button></div>
+</form><div id="reviewResult" class="note" role="status" hidden></div>
+</section>
+<footer><a href="../">← School AI Hub</a><p>ログイン・提出はありません。入力した文章や録音はサーバーへ送信しません。機器を共有する場合は、練習後にページを閉じてください。</p></footer>
+</main></body></html>

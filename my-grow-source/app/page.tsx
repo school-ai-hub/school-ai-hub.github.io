@@ -72,7 +72,7 @@ export default function Studio() {
         return; const n = JSON.parse(JSON.stringify(u)); if (duplicate) {
         n.id = makeId();
         n.config.title += '（コピー）';
-    } setUnit(n); setConfig(n.config); setTab('plan'); setIndex(0); setEdit(false); nav('workspace'); }
+    } setUnit(n); setConfig(n.config); setTab('plan'); setIndex(0); setEdit(false); nav('workspace'); return true; }
     function removeUnit(u: any) { if (!confirm('「' + u.config.title + '」を保存済みの一覧から削除しますか？'))
         return; const next = saved.filter(x => x.id !== u.id); try {
         localStorage.setItem(KEY, JSON.stringify(next));
@@ -113,23 +113,37 @@ export default function Studio() {
         const data = JSON.parse(await f.text());
         if (data.schema !== 1 || !Array.isArray(data.units) || !data.units.every(validateUnit) || (data.draft && !validateUnit(data.draft)))
             throw Error('My Growの教材バックアップを選んでください。');
-        const list = [...saved];
+        const stored = JSON.parse(localStorage.getItem(KEY) || '[]');
+        const list = Array.isArray(stored) ? stored.filter(validateUnit) : [];
+        const content = ({ id, updated, ...rest }: any) => JSON.stringify(rest);
+        const importedIds = new Map<string, string>();
         for (const u of data.units) {
-            const n = JSON.parse(JSON.stringify(u));
-            if (list.some(x => x.id === n.id))
-                n.id = makeId();
+            const duplicate = list.find(existing => content(existing) === content(u));
+            if (duplicate) {
+                importedIds.set(u.id, duplicate.id);
+                continue;
+            }
+            const n = list.some(x => x.id === u.id) ? { ...u, id: makeId() } : u;
             list.push(n);
+            importedIds.set(u.id, n.id);
         }
-        if (data.draft) {
-            const n = JSON.parse(JSON.stringify(data.draft));
-            n.id = makeId();
-            list.push(n);
+        let draft = data.draft;
+        if (draft) {
+            const id = importedIds.get(draft.id);
+            if (id) draft = { ...draft, id };
+            else if (list.some(x => x.id === draft.id)) draft = { ...draft, id: makeId() };
         }
         localStorage.setItem(KEY, JSON.stringify(list));
         setSaved(list);
         setStorage(true);
-        notify('バックアップを取り込みました。同じIDの単元は別の単元として追加しています。');
-        nav('saved');
+        const prefix = data.units.length ? '保存済みの単元を読み込みました。' : 'バックアップに保存済みの単元はありません。';
+        if (draft) {
+            notify(prefix + (loadUnit(draft) ? '下書きは「編集中の単元」に復元しました。' : '現在の下書きは変更していません。'));
+        } else {
+            setAnnualIds(list.map(x => x.id));
+            nav('annual');
+            notify(prefix);
+        }
     }
     catch (err: any) {
         notify(err.message || '取り込みに失敗しました。');

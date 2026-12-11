@@ -33,7 +33,14 @@ for(const [game,questions] of Object.entries(BANK))for(const q of questions){
  q.difficulty=q.difficultyByGrade[q.grade];
 }
 function gamesForGrade(g){return Object.keys(titles).filter(k=>BANK[k].some(q=>q.grades.includes(g)));}
-function questionsFor(game,g,difficulty,topic=null,review=false){return BANK[game].filter(q=>q.grades.includes(g)&&q.difficultyByGrade[g]===difficulty&&(!topic||q.topic===topic)&&(!review||record.weak[q.id]>0)).map(q=>({...q,grade:g,difficulty}));}
+function matchesTopic(game,q,topic){
+ if(!topic)return true;
+ if(game!=='quest')return q.topic===topic;
+ if(topic.startsWith('scene:'))return q.sceneIndex===+topic.slice(6);
+ if(topic==='会話・道案内')return q.topic===topic||q.scene==='道案内'||q.scene?.startsWith('道案内・');
+ return q.topic===topic||'会話・'+q.scene===topic;
+}
+function questionsFor(game,g,difficulty,topic=null,review=false){return BANK[game].filter(q=>q.grades.includes(g)&&q.difficultyByGrade[g]===difficulty&&matchesTopic(game,q,topic)&&(!review||record.weak[q.id]>0)).map(q=>({...q,grade:g,difficulty}));}
 function selectedGradeLabel(g){const row=GRADE_LEVELS.find(x=>x.grade===g)||GRADE_LEVELS[0];return `${row.grade}年生（${row.grade<=6?`小学${row.grade}年`:`中学${row.grade-6}年`}）`;}
 
 // Display labels only; saved difficulty values and question routing stay stable.

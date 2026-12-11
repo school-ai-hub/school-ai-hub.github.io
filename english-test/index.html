@@ -2,8 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="福岡県立高校入試の出題形式を参考にしたオリジナル英語模試10回と、受験準備の練習サイト。">
+<meta name="description" content="福岡県立高校と近大福岡の高校入試英語を練習するサイト。">
 <title>English Test｜高校入試対策</title><link rel="icon" href="./icon.svg?v=script-20261210" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=schools-20261210">
+<script src="./legacy.js?v=1"></script>
 <script defer src="./listening.js?v=20261210-audit"></script><script defer src="./written8.js"></script><script defer src="./written7.js"></script><script defer src="./test.js?v=script-20261210"></script>
 </head>
 <body>
@@ -11,15 +12,14 @@
 <main class="wrap" id="content">
 <div id="home">
 <header class="hero">
-<div><p class="kicker">高校入試・英語</p><h1 lang="en">English Test</h1><p class="lede">高校別の英語練習と、推薦・面接の準備。</p></div>
+<div><p class="kicker">高校入試・英語</p><h1 lang="en">English Test</h1><p class="lede">高校入試の英語を、問題を解きながら練習。</p></div>
 <svg class="hero-art" viewBox="0 0 200 136" aria-hidden="true"><path d="M0 34h200M0 68h200M0 102h200M40 0v136m40-136v136m40-136v136m40-136v136" fill="none" stroke="#638b9b" stroke-opacity=".3"/><path d="M67 22h66v92H67z" fill="#fff" stroke="#14181a" stroke-width="3"/><path d="M81 46h38m-38 17h38m-38 19h38m-38 17h26" stroke="#14181a" stroke-width="3"/><path d="m115 100 10 9 20-24" fill="none" stroke="#23718d" stroke-width="4"/></svg>
 </header>
-<nav class="quick-nav" id="schools" aria-label="高校・入試方式">
-<a href="#fukuoka">福岡県立高校</a><a href="./admissions.html#feature">特色化選抜</a><a href="./admissions.html#recommend">推薦</a><a href="#kindai">近大福岡</a><a href="#iizuka">飯塚高校</a><a href="./interview.html">面接</a>
+<nav class="quick-nav" id="schools" aria-label="高校別の英語対策">
+<a href="#fukuoka">福岡県立高校</a><a href="#kindai">近大福岡</a><a href="#iizuka">飯塚高校</a>
 </nav>
 <section class="panel" id="general" aria-labelledby="general-heading">
 <div class="section-heading" id="fukuoka"><div><p class="kicker">福岡県立高校</p><h2 id="general-heading">一般入試｜英語模試</h2></div><div id="home-progress" class="stamp">0 / 10 回</div></div>
-<div class="toolbar school-links"><a class="button" href="./admissions.html#feature">特色化選抜</a><a class="button" href="./admissions.html#recommend">推薦</a><a class="button" href="./interview.html">面接の流れ</a></div>
 <p>第1〜5回は令和8年度、第6〜10回は令和7年度を参考にした、各60点の練習問題です。リスニングの問題は音声を使わず、英文スクリプトを読んで解きます。</p>
 <p class="shared-note"><strong>飯塚高校を受ける人も、ここにある10回分を英語の練習に使えます。</strong> 飯塚高校の実際の入試問題・試験時間とは異なります。<a href="#iizuka">飯塚高校の案内へ</a></p>
 <div class="toolbar"><button type="button" id="show-review">弱点対策</button></div>
@@ -31,19 +31,12 @@
 <section class="panel" id="kindai" aria-labelledby="kindai-heading">
 <h2 id="kindai-heading">近大福岡</h2>
 <p>近畿大学附属福岡高等学校の英語対策。筆記だけのオリジナル練習を10回分。英語以外の教科は扱いません。</p>
-<div class="toolbar school-links"><a class="button primary" href="./admissions.html#private">英語の練習10回</a><a class="button" href="./admissions.html?school=kindai#recommend">専願・特別推薦生の準備</a><a class="button" href="./interview.html">面接の流れ</a></div>
-<p class="muted">特別推薦生は独立した推薦入試ではなく、専願入試の制度です。<a href="https://www.fhs.kindai.ac.jp/scholarship/">学校公式：部活動奨学生・特別推薦生</a></p>
+<div class="toolbar school-links"><a class="button primary" href="./admissions.html#private">英語の練習10回</a></div>
 </section>
 <section class="panel" id="iizuka" aria-labelledby="iizuka-heading">
 <h2 id="iizuka-heading">飯塚高校</h2>
 <p>英語の練習は、上の福岡県立高校向けと<strong>同じ10回分</strong>を使えます。飯塚高等学校の過去問や、本番と同じ形式の模試ではありません。令和9年度の一般入試は、英語45分です。</p>
-<div class="toolbar school-links"><a class="button primary" href="#general">県立向けと同じ英語問題を解く</a><a class="button" href="./admissions.html?school=iizuka#recommend">推薦・作文の準備</a><a class="button" href="./interview.html">面接の流れ</a></div>
-<p class="muted">令和9年度の推薦入試は作文と集団面接、専願入試にも集団面接があります。<a href="https://iizuka.ed.jp/wp-content/uploads/2026/10/R9_Student_Application_Guidelines.pdf">学校公式：募集要項</a></p>
-</section>
-<section class="panel" id="interviews" aria-labelledby="interviews-heading">
-<h2 id="interviews-heading">面接</h2>
-<p>案内を待つところから、入室・着席・回答・退室までを確認できます。特色化選抜・推薦のほか、一般入試でも学校や学科によって面接があります。</p>
-<div class="toolbar school-links"><a class="button primary" href="./interview.html">入室から退室まで</a><a href="https://www.pref.fukuoka.lg.jp/site/kyouiku/09youkou.html">福岡県の選抜要項</a></div>
+<div class="toolbar school-links"><a class="button primary" href="#general">県立向けと同じ英語問題を解く</a></div>
 </section>
 <section class="panel" id="about">
 <h2>出題の参考・データの扱い</h2>

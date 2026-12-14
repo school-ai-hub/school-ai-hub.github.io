@@ -74,7 +74,7 @@ Aya, please show the first group the map at the entrance. Lewis, please meet the
 The last tour finishes at noon. Bring your lunch only if you plan to stay for the afternoon workshop. There will be water, but there will not be a place to buy food.`}
 },
 q:[
- grammar('空欄に入る最も適切な語は？　Could you tell me ___ younger students can join this club?',['whose','whether','which','what'],1,'whether は「〜かどうか」。後ろには younger students can join の語順。'),
+ grammar('年下の生徒がこの部に入れるかどうか、教えていただけますか。　Could you tell me ___ younger students can join this club?',['whose','whether','which','what'],1,'whether は「〜かどうか」。後ろには younger students can join の語順。'),
  grammar('空欄に入る最も適切な語は？　The boy ___ my brother a pencil is from another class.',['gave','was giving','giving','give'],2,'giving ... が直前の boy を説明し、文全体の動詞は is。'),
  grammar('空欄に入る最も適切な語は？　This is the first time I ___ a star through a telescope.',['have seen','see yesterday','have seeing','am seen'],0,'This is the first time … は「…するのは初めて」。今までの経験なので have seen。'),
  grammar('空欄に入る最も適切な語は？　I would go to the library with you if I ___ time now.',['will have','have had','has','had'],3,'今は時間がない想定の if 節で、仮定の過去形 had を使う。'),

@@ -947,6 +947,172 @@ grammarSets.forEach((sets, gradeIndex) => {
   sets.push(...sets.map((base, index) => entranceSet(base, gradeIndex * 5 + index)));
 });
 
+// Original mixed-skill entrance practice; the Kanji Challenge is a bonus.
+const mixedEntranceNames = ["Words in Context", "Grammar", "Dialogue", "Reading", "Word Order", "Writing", "Kanji Challenge"];
+const mixedEntranceBoards = [
+  [
+    [
+      ["Complete: We put the books back on the ___. (shelf / roof / road)", "shelf"],
+      ["Complete: The station is far away, so we will ___ a bus. (take / wear / open)", "take"],
+      ["Complete: Please speak more ___. I cannot hear you. (loudly / early / slowly)", "loudly"],
+      ["Complete: This bag is too ___ for me to carry. (heavy / sweet / empty)", "heavy"],
+      ["Complete: Bring a bottle you can use ___. We do not need a new one each time. (again / outside / yesterday)", "again"]
+    ],
+    [
+      ["Choose the correct form: Aya ___ soccer after school every Tuesday. (plays / play / playing)", "plays"],
+      ["Write the negative form with do not: I watch TV before school.", "I do not watch TV before school."],
+      ["Complete with the past form of bring: I ___ lunch from home yesterday.", "brought"],
+      ["Complete to mean 「机の上に本が2冊あります。」: There ___ two books on the desk. (is / are)", "are"],
+      ["Choose the correct form: Look! The children ___ in the park now. (run / ran / are running)", "are running"]
+    ],
+    [
+      ["A: Is this your umbrella?\nB: ___\nSay no, then say it belongs to Mei.", "Example: No, it isn't. It's Mei's."],
+      ["A: When do you practice the piano?\nB: ___\nSay after dinner.", "Example: I practice the piano after dinner."],
+      ["A: The library opens at nine.\nB: ___\nAsk what time it closes.", "Example: What time does it close?"],
+      ["A: Can I try this game?\nB: ___\nSay yes and ask A to wait one minute.", "Example: Yes, you can. Please wait a minute."],
+      ["A: I don't know where to put this box.\nB: ___\nSay you can help and tell A to put it by the door.", "Example: I can help. Please put it by the door."]
+    ],
+    [
+      ["Art Club: Tuesday, 4:00 p.m. Bring a pencil. Meet in Room 3.\nWhere do club members meet?", "They meet in Room 3."],
+      ["Store notice: Open from 10 a.m. to 6 p.m. Closed on Monday.\nOn which day is the store closed?", "It is closed on Monday."],
+      ["Kenji and Mina planned to play outside. Then it started to rain. Kenji found a deck of cards, and they played a game indoors.\nWhat did they do after it started to rain?", "They played a card game indoors."],
+      ["Hi, Eli. I have your blue notebook. I will give it to you at lunch. Please come to the library at 12:40. — Maki\nWhy does Maki want to meet Eli?", "Maki wants to give Eli the blue notebook back."],
+      ["Nao went to the gym to meet her sister. A sign said the gym was closed. Then Nao saw her sister's message: 'I'm by the school gate. Please come here.'\nWhere should Nao go next?", "She should go to the school gate."]
+    ],
+    [
+      ["Put all the words in order: under / the / is / cat / the / chair\nStart with The cat.", "The cat is under the chair."],
+      ["Put all the words in order: play / can / your / guitar / brother / the\nMake a yes-or-no question.", "Can your brother play the guitar?"],
+      ["Put all the words in order: does / home / time / what / she / get\nMake a question.", "What time does she get home?"],
+      ["Put all the words in order: not / lunch / they / eating / are\nStart with They.", "They are not eating lunch."],
+      ["Put all the words in order: yesterday / you / the / did / find / key / where\nMake a question.", "Where did you find the key yesterday? (Accept natural placement of 'yesterday'.)"]
+    ],
+    [
+      ["Write one sentence about a food you like. Begin with I like.", "Example: I like strawberries."],
+      ["Write one sentence inviting a friend to play a game with you. Begin with Let's.", "Example: Let's play cards."],
+      ["Write two sentences about yesterday. Say what you did and where you did it.", "Example: I read a book yesterday. I read it at home."],
+      ["Write a two-sentence message to a friend. Say where to meet and what time to meet.", "Example: Let's meet at the bike rack. Please come at three."],
+      ["Tell a new classmate about one thing in your classroom. Write two sentences about where it is and how people use it.", "Example: A large map is near the front door. We use it in our geography lessons."]
+    ],
+    [
+      ["How do you read 「木漏れ日」?", "こもれび", "葉の間を通ってさす光"],
+      ["How do you read 「一輪車」?", "いちりんしゃ", "車輪が一つの乗り物"],
+      ["How do you read 「灯台」?", "とうだい", "海を行く船の目印"],
+      ["How do you read 「七夕」?", "たなばた", "短冊に願いを書く行事"],
+      ["How do you read 「五月雨」?", "さみだれ", "梅雨のころの雨"]
+    ]
+  ],
+  [
+    [
+      ["Complete: Please ___ the window before you leave. (close / lend / invite)", "close"],
+      ["Complete: The teacher will ___ our group into two teams. (divide / follow / remember)", "divide"],
+      ["Complete: It was ___ to read the sign because the room was dark. (difficult / ready / useful)", "difficult"],
+      ["Complete: The bus was late, so we did not ___ at the stadium until noon. (arrive / agree / return)", "arrive"],
+      ["Complete: The desk was too wide to go ___ the doorway. (through / toward / around)", "through"]
+    ],
+    [
+      ["Choose the correct form: I want ___ how to make bread. (learn / learning / to learn)", "to learn"],
+      ["Complete to mean 「この川はあの川より長いです。」: This river is ___ than that one. (longer / longest / as long)", "longer"],
+      ["Choose the correct form: You ___ touch this painting. It is against the rules. (mustn't / should / may)", "mustn't"],
+      ["Complete: When my father called at seven, I ___ dinner. (was cooking / am cooking / cook)", "was cooking"],
+      ["Complete with one word to mean 「駅に行く道を教えてください。」: Please tell me ___ to get to the station.", "how"]
+    ],
+    [
+      ["A: Could you open the window?\nB: ___\nSay yes politely.", "Example: Of course."],
+      ["A: I have a stomachache.\nB: ___\nSuggest that A talk to the school nurse.", "Example: You should talk to the school nurse."],
+      ["A: Why did you bring two pencils?\nB: ___\nExplain that one is for a friend.", "Example: Because one is for my friend."],
+      ["A: Which bus should I take to the sports center?\nB: ___\nTell A to take Bus 2 and get off at North Park.", "Example: Take Bus 2 and get off at North Park."],
+      ["A: I can't come to the meeting on Friday.\nB: ___\nTry moving the meeting to Monday, and ask whether that works.", "Example: How about moving the meeting to Monday? Would that work for you?"]
+    ],
+    [
+      ["Museum Workshop: Family tickets are available at the door until 1 p.m. The workshop starts at 1:30 p.m.\nCan you buy a ticket at the door at 1:15 p.m.?", "No. You can buy a ticket at the door only until 1 p.m."],
+      ["Riku wanted to buy a sandwich. The shop had none left, so he bought rice balls instead.\nWhat did he buy?", "He bought rice balls."],
+      ["Library volunteers check books at 3:15 on Thursday. If you want to volunteer, send an email to Ms. Kim before Wednesday.\nYou want to volunteer. What must you do, and by when?", "Email Ms. Kim before Wednesday."],
+      ["Ada was going to draw a map for visitors. Instead, she took photos of the doors on the route. At each turn, she added an arrow to show where to go.\nWhat did Ada use instead of a map?", "She used photos with arrows."],
+      ["The club usually practices outside on Fridays. This Friday the field will be wet, so the first team will practice inside from three to four. The second team can enter only after the first team has finished.\nWhat is the earliest time the second team can enter?", "At four o'clock (4 p.m.)."]
+    ],
+    [
+      ["Put all the words in order: to / wants / the / he / join / club / drama", "He wants to join the drama club."],
+      ["Put all the words in order: cooking / when / the / was / doorbell / rang / Mika\nStart with Mika.", "Mika was cooking when the doorbell rang."],
+      ["Use all the words except one: to / can / help / could / you / me / bus / stop / find / the\nMake a polite question. Start with Could.", "Could you help me to find the bus stop? (Extra word: can.)"],
+      ["Put all the words in order: than / this / mine / much / camera / smaller / is\nStart with This.", "This camera is much smaller than mine."],
+      ["Put all the words in order: me / where / you / could / the / tell / washroom / is\nStart with Could.", "Could you tell me where the washroom is?"]
+    ],
+    [
+      ["Write one sentence about what you want to learn this year. Begin with I want to.", "Example: I want to learn to cook pasta."],
+      ["Write two sentences about a useful thing at home. Say what it is and how you use it.", "Example: We have a calendar in the kitchen. I use it to check my family's plans."],
+      ["Tell a friend how to get somewhere in your school. Write two instructions.", "Example: Walk past the main office. Turn right at the stairs."],
+      ["Choose a book or a film to recommend to a friend. Write two sentences, with one reason.", "Example: I recommend the book I read last week. The story made me laugh."],
+      ["Write at least 20 words to a classmate who missed a club meeting. Include what you decided and what your classmate should do next.", "Example: At today's meeting, we decided to make a poster about recycling. Please bring some old magazines on Tuesday so that we can cut out pictures."]
+    ],
+    [
+      ["How do you read 「雨宿り」?", "あまやどり", "雨がやむまで屋根の下にいること"],
+      ["How do you read 「素足」?", "すあし", "靴下などを着けていない足"],
+      ["How do you read 「時雨」?", "しぐれ", "秋の終わりから冬の初めにさっと降る雨"],
+      ["How do you read 「春雨」? Read it as the weather word.", "はるさめ", "春にしとしと降る雨"],
+      ["How do you read 「山車」?", "だし", "祭りで引き回す飾りのある車"]
+    ]
+  ],
+  [
+    [
+      ["Complete: Could you ___ the difference between the two plans? (explain / spend / forget)", "explain"],
+      ["Complete: We did not have enough seats, so we asked the library to ___ six extra chairs. (provide / prevent / protect)", "provide"],
+      ["Complete: The instructions were ___, so several people took the wrong path. (unclear / unfair / unusual)", "unclear"],
+      ["Complete: The students collected ___ before deciding which design worked best. (evidence / advice / equipment)", "evidence"],
+      ["Complete: The meeting is ___: you can attend if you want but do not have to. (optional / necessary / suitable)", "optional"]
+    ],
+    [
+      ["Choose the correct form: I have ___ the same dictionary since April. (use / using / used)", "used"],
+      ["Choose the correct form: The letters ___ by our class yesterday. (wrote / were written / have written)", "were written"],
+      ["Choose the word that fits: This is the friend ___ helped me find my bike. (who / where / when)", "who"],
+      ["Complete the second sentence to keep the same meaning. Use one word.\nThe box is so heavy that I cannot lift it.\nThe box is ___ heavy for me to lift.", "too"],
+      ["Complete the question without adding words other than the correct form of leave: Do you know what time the first train usually ___ in the morning?", "leaves"]
+    ],
+    [
+      ["A: How long have you played the guitar?\nB: ___\nAnswer using for and two years.", "Example: I have played it for two years."],
+      ["A: I missed what you said about tomorrow's trip.\nB: ___\nOffer to send the schedule and ask for A's email address.", "Example: I can send you the schedule. Could you give me your email address?"],
+      ["A: The sign says 'No Food or Drinks.' Is water OK?\nB: ___\nSay you aren't sure and suggest asking a staff member.", "Example: I'm not sure. Let's ask a staff member."],
+      ["A: Can we meet at one on Saturday?\nB: I have basketball practice until two. ___\nSuggest three o'clock and ask A if it works.", "Example: How about three? Does that work for you?"],
+      ["A: We should put all our posters near the gym.\nB: ___\nSuggest putting some at the main entrance instead and give a reason.", "Example: Let's also put some at the main entrance. Visitors can see them when they arrive."]
+    ],
+    [
+      ["Cycling Workshop: Sign in at the green tent before you go to the practice area. You do not need to bring a bike, but everyone must bring a helmet.\nWhat must participants bring?", "A helmet."],
+      ["Sora was going to give up on a paper bridge. It held only two coins. Then her partner folded the edges and showed her that the same sheet could hold eight coins.\nWhat change made the bridge stronger?", "Folding the edges of the sheet."],
+      ["Tomo's group first made a video showing every step of their project. Some students who watched it could not find the instructions they needed. The group divided the video into short parts and gave each part a clear title.\nHow did the group make the video easier to use?", "They divided it into short parts and gave each part a clear title."],
+      ["A reading club gave new members long novels first, hoping they would enjoy a challenge. Few of them finished. The club began by offering a choice of short stories. More members finished a story, and several later asked to try longer books.\nWhat change helped new members start to read more?", "Offering a choice of short stories first."],
+      ["For a science project, Saki compared two seedlings. Both had the same soil and were given the same amount of water at the same time each day. One was placed under a lamp and the other was placed away from it. After two weeks, the plant nearer the lamp was taller.\nWhich condition did Saki change? Explain why she kept the other conditions the same.", "She changed the plants' positions relative to the lamp. Keeping other conditions the same helped her test the effect of that change."]
+    ],
+    [
+      ["Put all the words in order: was / this / made / wood / of / box\nStart with This.", "This box was made of wood."],
+      ["Use all the words except one: the / I / book / during / costs / much / need / know / to / how\nStart with I.", "I need to know how much the book costs. (Extra word: during.)"],
+      ["Put all the words in order: picture / the / she / took / saw / I\nStart with I and make one sentence.", "I saw the picture she took."],
+      ["Put all the words in order: studied / your / has / French / long / sister / how\nAsk about the length of time.", "How long has your sister studied French?"],
+      ["Put all the words in order: nobody / was / when / the / posted / message / knows\nStart with Nobody.", "Nobody knows when the message was posted."]
+    ],
+    [
+      ["Write one sentence about a place you have never visited but would like to visit.", "Example: I have never visited Okinawa, but I would like to go there."],
+      ["Write a short note to a teacher. Say what you have lost and where you think you left it.", "Example: I have lost my pencil case. I think I left it in the science room."],
+      ["Write two sentences suggesting one change to make the school easier for new students to use. Give one reason.", "Example: We should add a simple map at the entrance. It would help new students find their rooms."],
+      ["Write at least 25 words to a friend who wants to reduce waste at lunch. Suggest one specific action and explain how it would help.", "Example: You could bring a cloth bag for your lunch instead of using a new plastic bag each day. You can wash it and use it again."],
+      ["Should students choose some of the books they read in class? Take a position, give a reason, and add a specific example. Write at least 30 words.", "Example: I think students should choose some of their books. They will find it easier to keep reading if the topic interests them. A student who loves sports could choose a story about a team."]
+    ],
+    [
+      ["How do you read 「海原」?", "うなばら", "広く見渡せる海"],
+      ["How do you read 「暁」?", "あかつき", "夜が明けるころ"],
+      ["How do you read 「徒然」?", "つれづれ", "することがなく、もの思いにふけるさま"],
+      ["How do you read 「名残」?", "なごり", "過ぎたあとに残るもの"],
+      ["How do you read 「言質」?", "げんち", "後から証拠となる言葉"]
+    ]
+  ]
+];
+mixedEntranceBoards.forEach((categories, gradeIndex) => {
+  grammarSets[gradeIndex].push({
+    label: "Entrance Prep: Mixed Skills",
+    note: "New original review across six English skills. Give teams extra time to read and write. Kanji is a bonus, not part of the English exam.",
+    names: mixedEntranceNames,
+    categories
+  });
+});
+
 const scores = [0, 0, 0, 0];
 const team = byId("quiz-team");
 const grade = byId("quiz-grade");

@@ -2,15 +2,42 @@
   const list = document.querySelector(".guide-review .review-questions");
   if (!list) return;
   const rows = Array.from(list.children);
-  const data = rows.map(row => {
+  const base = rows.map(row => {
     const prompt = row.querySelector("h3")?.textContent.trim();
     const choices = JSON.parse(row.dataset.choices || "[]");
     const key = Number(row.dataset.key);
     const reason = row.querySelector("details p")?.textContent.trim() || "";
     return {prompt, choices, key, reason};
   });
-  if (!data.length || !data.every(({prompt, choices, key}) =>
+  if (base.length < 10 || !base.every(({prompt, choices, key}) =>
     prompt && choices.length === 3 && new Set(choices).size === 3 && choices[key])) return;
+
+  const attemptSize = 10;
+  const comparable = value => value.normalize("NFKC").replace(/[。.！!？?\s]/g, "");
+  const topic = location.pathname.split("/").at(-1).replace(/\.html$/i, "");
+  const extra = window.EnglishReferenceExtraQuizzes?.[topic];
+  const bank = base.slice();
+  const usedPrompts = new Set(base.map(q => comparable(q.prompt)));
+  if (Array.isArray(extra)) {
+    for (const row of extra) {
+      if (!Array.isArray(row) || row.length !== 5 || row.some(x => typeof x !== "string" || !x.trim())) continue;
+      const [prompt, correct, wrong1, wrong2, reason] = row;
+      const choices = [correct, wrong1, wrong2];
+      const normalized = comparable(prompt);
+      if (usedPrompts.has(normalized) || new Set(choices.map(comparable)).size !== 3) continue;
+      usedPrompts.add(normalized);
+      bank.push({prompt, choices, key: 0, reason});
+    }
+  }
+
+  function shuffled(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
 
   function element(tag, props = {}) {
     return Object.assign(document.createElement(tag), props);
@@ -19,7 +46,7 @@
     return element("button", {type: "button", textContent, className});
   }
   const label = element("span");
-  const progress = element("progress", {max: data.length, value: 0});
+  const progress = element("progress", {max: attemptSize, value: 0});
   progress.setAttribute("aria-label", "答えた問題数");
   const top = element("div", {className: "quiz-top"});
   top.append(label, progress);
@@ -37,8 +64,27 @@
   const quiz = element("div", {className: "choice-quiz"});
   quiz.append(top, heading, options, feedback, actions);
 
-  let index = 0, score = 0;
-  const comparable = value => value.normalize("NFKC").replace(/[。.！!？?\s]/g, "");
+  let index = 0, score = 0, data = [], recent = new Set();
+  function startAttempt(moveFocus) {
+    let selected = bank.slice(0, attemptSize);
+    if (bank.length > attemptSize) {
+      const newItems = shuffled(bank.filter(q => !recent.has(q)));
+      const oldItems = shuffled(bank.filter(q => recent.has(q)));
+      selected = shuffled([...newItems, ...oldItems].slice(0, attemptSize));
+    }
+    recent = new Set(selected);
+    // Balance the three positions (4/3/3 in random order) and shuffle distractors as well.
+    const offset = Math.floor(Math.random() * 3);
+    const positions = shuffled(Array.from({length: attemptSize}, (_, i) => (i + offset) % 3));
+    data = selected.map(({prompt, choices, key, reason}, i) => {
+      const answer = choices[key], distractors = shuffled(choices.filter((_, j) => j !== key));
+      const movedKey = positions[i];
+      distractors.splice(movedKey, 0, answer);
+      return {prompt, choices: distractors, key: movedKey, reason};
+    });
+    index = score = 0;
+    render(moveFocus);
+  }
   function render(moveFocus) {
     const {prompt, choices, key, reason} = data[index];
     let answered = false;
@@ -86,8 +132,11 @@
     restart.hidden = false;
     heading.focus();
   });
-  restart.addEventListener("click", () => { index = score = 0; render(true); });
-  render(false);
+  restart.addEventListener("click", () => startAttempt(true));
+  startAttempt(false);
   list.replaceWith(quiz);
-  quiz.parentElement.querySelector(".guide-callout").textContent = "3つの中から答えを1つ選ぼう。";
+  const callout = quiz.parentElement.querySelector(".guide-callout");
+  if (callout) callout.textContent = bank.length > attemptSize
+    ? "3つの中から答えを1つ選ぼう。1回10問。もう一度やると問題の組み合わせが変わるよ。"
+    : "3つの中から答えを1つ選ぼう。";
 })();

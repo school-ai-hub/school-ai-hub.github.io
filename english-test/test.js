@@ -17,6 +17,8 @@ const tags={
  'short-write':['短い英語記述','疑問詞に合わせて、主語＋動詞の短い文を作る。','question-words.html'],
  essay:['30語以上の英作文','意見 → 理由 → 具体例の順で組み立て、足りない語数を具体例で補う。','sentence-building.html']
 };
+const focused=(window.ET_FOCUSED_PRACTICE||[]).flatMap(group=>group.questions.map(q=>({group,q,set:null})));
+const focusedFor=tag=>focused.filter(({q})=>q.tag===tag);
 const groupQs=set=>set.groups.flatMap((g,gi)=>g.questions.map((q,qi)=>({...q,gi,qi})));
 const sum=(a,fn)=>a.reduce((s,o)=>s+fn(o),0);
 const fmt=n=>String(n).padStart(2,'0'), choiceMark=i=>'アイウエオカキクケコ'[i]||String(i+1);
@@ -162,16 +164,17 @@ function renderExam(){
  const done=el('span',groupQs(s).filter(q=>filled(state.ans[q.id])).length+' / '+groupQs(s).length+' 入力済み');done.id='answer-count';
  const clock=el('span',state.timed?'00:00':'時間制限なし','clock');clock.id='time-left';strip.append(part,clock,done);wrapper.append(strip);
  const nav=el('nav',null,'tabbar');nav.setAttribute('aria-label','大問を選ぶ');
- for(let j=0;j<(state.part?8:4);j++){const label=j<4?'読 '+(j+1):'筆 '+(j-3);
+ const firstGroup=state.timed&&state.part?4:0;
+ for(let j=firstGroup;j<(state.part?8:4);j++){const label=j<4?'読 '+(j+1):'筆 '+(j-3);
   const b=btn(label,()=>{state.active=j;renderExam();});b.setAttribute('aria-current',String(j===gi));b.dataset.examNav='1';nav.append(b);
  }wrapper.append(nav);
  const p=el('div',null,'panel'),h=el('h2',g.title);p.append(h);material(g,p);addScript(g,p);
  g.questions.forEach((q,qi)=>p.append(answerField({...q,qi},state.ans[q.id],v=>saveAnswer(q,v))));
  const control=el('div',null,'toolbar');
  const navButton=(t,fn,cls)=>{const a=btn(t,fn,cls);a.dataset.examNav='1';return a;};
- if(gi>0)control.append(navButton('前の大問',()=>{state.active=gi-1;renderExam();}));
+ if(gi>firstGroup)control.append(navButton('前の大問',()=>{state.active=gi-1;renderExam();}));
  if(gi<(state.part?7:3))control.append(navButton('次の大問 →',()=>{state.active=gi+1;renderExam();},'primary'));
- else if(!state.part)control.append(navButton('筆記へ進む →',()=>{if(!state.timed||confirm('筆記の40分を開始しますか？'))moveWritten();},'primary'));
+ else if(!state.part)control.append(navButton('筆記へ進む →',()=>{if(!state.timed||confirm('筆記の40分を開始しますか？ スクリプト読解には戻れません。'))moveWritten();},'primary'));
  else control.append(navButton('提出して答え合わせ',()=>submit(false),'primary'));
  if(state.part&&gi!==7)control.append(navButton('提出して答え合わせ',()=>submit(false)));
  p.append(control);wrapper.append(p);display(wrapper);refreshClock();
@@ -299,11 +302,17 @@ function openReview(filter){
   const cards=el('div',null,'review-grid');
   for(const [key,items] of entries){const [label,tip,reference]=tags[key]||['その他の問題','根拠を見つけて解き直そう。'];const card=el('article',null,'review-card');
    card.append(el('h3',label+' ｜ '+items.length+'問'),txt(tip),btn('この種類を解き直す →',()=>openDrill(key,items,0,filter),'primary'));
+   const extra=focusedFor(key);if(extra.length)card.append(btn('新しい練習問題 '+extra.length+'問 →',()=>openDrill(key,extra,0,filter)));
    if(reference)card.append(txt(''),link('English Referenceで確認する','../english-reference/'+reference));
    cards.append(card);
   }
   p.append(cards);
  }else p.append(txt(n?'成績から選ばれた復習問題はありません。未採点の記述を確認するか、次の模試を選ぼう。':'まずは模試を1回解くと、間違いに合わせた練習がここに出ます。','notice'));
+ if(!filter&&focused.length){
+  const d=el('details'),u=el('div',null,'toolbar');d.append(el('summary','分野を選んで追加練習（全'+focused.length+'問）'),txt('模試の受験前でも利用できます。追加練習は模試の得点に入りません。'));
+  for(const [tag,[label]] of Object.entries(tags)){const items=focusedFor(tag);if(items.length)u.append(btn(label+'（'+items.length+'問）',()=>openDrill(tag,items,0)));}
+  d.append(u);p.append(d);
+ }
  if(n===10&&!filter){
   const d=el('details'),u=el('div',null,'toolbar');d.append(el('summary','分野を選んで総仕上げする'));
   for(const [tag,[label]] of Object.entries(tags)){
@@ -315,7 +324,7 @@ function openReview(filter){
 }
 function openDrill(key,items,index,filter){
  const p=appPanel((index+1)+' / '+items.length+' 問',tags[key]?.[0]||'解き直し','弱点対策へ戻る',()=>openReview(filter));const {set,q,group}=items[index];
- p.append(txt('第'+set.n+'回｜'+group.title,'muted'));material(group,p);addScript(group,p);
+ p.append(txt((set?'第'+set.n+'回':'追加練習')+'｜'+group.title,'muted'));material(group,p);addScript(group,p);
  let value;const field=answerField(q,undefined,v=>{value=v;},'drill');p.append(field);
  const feedback=el('div');feedback.setAttribute('role','status');
  const row=el('div',null,'toolbar'),check=btn('答え合わせ',()=>{

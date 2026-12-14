@@ -38,12 +38,13 @@ let tick = null, startedAt = 0, carry = 0, reached = false;
 function clamp(n, min, max){ return Math.min(max, Math.max(min, Math.trunc(Number(n) || 0))); }
 function target(){ return Math.max(1, clamp($("mins").value,0,30)*60 + clamp($("secs").value,0,59)); }
 function paint(){
-  const elapsed = Math.floor((carry + (tick !== null ? performance.now() - startedAt : 0))/1000);
+  const elapsedMs = carry + (tick !== null ? performance.now() - startedAt : 0);
+  const elapsed = Math.floor(elapsedMs/1000);
   const label = [Math.floor(elapsed/60),elapsed%60].map(t => String(t).padStart(2,"0")).join(":");
   // A timer should not announce every second to screen readers.
   if ($("timer").textContent !== label) $("timer").textContent = label;
   const guide = $("contestTime");
-  const band = elapsed === 0 ? "ready" : elapsed < 150 ? "short" : elapsed === 150 ? "edge" : elapsed <= 180 ? "fit" : "long";
+  const band = elapsed === 0 ? "ready" : elapsed < 150 ? "short" : elapsed === 150 ? "edge" : elapsedMs <= 180000 ? "fit" : "long";
   if (guide.dataset.timeState !== band) {
     guide.dataset.timeState = band;
     guide.textContent = ({ready:"大会の目安：2分30秒〜3分",short:"2分30秒まで",edge:"2分30秒に到達。練習では2分40秒〜2分55秒を目安に。",fit:"大会の目安の範囲内",long:"3分を超えました。長いところを短くして練習しましょう。"})[band];

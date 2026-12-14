@@ -9,18 +9,18 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
     @font-face {
-      font-family: "Barlow Semi Condensed";
-      src: url("./assets/fonts/barlow-semi-condensed/barlow-semi-condensed-bold-latin.woff2") format("woff2");
+      font-family: "Audiowide";
+      src: url("./assets/fonts/audiowide/audiowide-regular-latin.woff2") format("woff2");
       font-style: normal;
-      font-weight: 700;
+      font-weight: 400;
       font-display: swap;
     }
-    :root { color-scheme: light; --ink: #111; --paper: #fff; --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif; }
+    :root { color-scheme: light; --ink: #111; --paper: #fff; --display: "Audiowide", "Arial Narrow", system-ui, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 "BIZ UDPGothic", "Yu Gothic", Meiryo, system-ui, sans-serif; }
     .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
     header { padding-block: clamp(2.75rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem); }
-    h1 { margin: 0; font: 700 clamp(2.6rem, 8vw, 6.5rem)/.98 var(--display); letter-spacing: -.025em; }
+    h1 { margin: 0; font: 400 clamp(min(2.6rem, 11vw), 8vw, 6.5rem)/.98 var(--display); letter-spacing: -.025em; }
     header p { margin: 1rem 0 0; }
     main { border-top: 1px solid var(--ink); padding-block: 1rem 4rem; }
     h2 { font-size: .9rem; margin: 0 0 1rem; }
@@ -28,7 +28,7 @@
     li a { height: 100%; min-height: 9rem; padding: 1.1rem; border: 1px solid var(--ink); color: inherit; background: var(--paper); text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(2.4em, auto) auto; align-content: start; gap: .55rem .7rem; font-size: clamp(1.2rem, 2.1vw, 1.6rem); }
     li a:hover { background: var(--ink); color: var(--paper); }
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    li h3 { grid-column: 1; grid-row: 1; margin: 0; font-family: var(--display); font-size: inherit; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    li h3 { grid-column: 1; grid-row: 1; margin: 0; font-family: var(--display); font-size: inherit; font-weight: 400; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
     li p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: .88rem; }
     .arrow { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; font-size: 1.25rem; line-height: 1; }
     @media (max-width: 740px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,3 @@
+# Keep the Vite source in Git, but publish only the built My Grow app.
+exclude:
+  - my-grow-source

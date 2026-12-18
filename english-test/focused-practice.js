@@ -10,7 +10,7 @@ const add=(tag,title,items)=>items.forEach(([prompt,answers,key,explain,material
 });
 const sources=(...items)=>({passages:items.map(([title,text])=>({title,text}))});
 add('dialogue','返事を選ぶ',[
-['Hana: I can help until four, but I can’t stay any longer.\nDiego: The last group leaves at half past four.\nHana: ___（4時までに終わる役割を申し出る。）',['I’ll take the last group around.','Can I greet the first group at the door?','Can I come after the last group leaves?','I’ll wait until everyone has left.'],1,'4時までしか残れないので、最初のグループを迎える役割なら引き受けられます。'],
+['Hana: I can help until four, but I can’t stay any longer.\nDiego: The first group arrives at three. The last group leaves at half past four.\nHana: ___（4時までに終わる役割を申し出る。）',['I’ll take the last group around.','Can I greet the first group at the door?','Can I come after the last group leaves?','I’ll wait until everyone has left.'],1,'最初のグループは3時に来るので、4時までに入口で迎えられます。'],
 ['A: Could you send me the picture we took today?\nB: ___（明日送ると伝え、遅れる理由も言う。）',['Yes, I sent it yesterday.','I can take your picture tomorrow.','Sorry, I forgot to bring the picture today.','Sure. I’ll send it tomorrow because my phone isn’t working now.'],3,'いつ送るかと、今送れない理由の両方を伝えています。'],
 ['A: Would you like to join us for lunch?\nB: ___（誘いを断り、その理由も伝える。）',['I’d love to, but I have a club meeting at lunch.','Yes. Let’s meet in front of the gym.','I ate with you yesterday, right?','I haven’t chosen what to eat.'],0,'I’d love to, but … は理由を伝えながら丁寧に断る表現です。'],
 ['A: There are two maps on the table. Which one shows the new bus stop?\nB: ___','The one with a green cover. / It took about twenty minutes. / At the stop near your house. / I’ll come by bus tomorrow.'.split(' / '),0,'Which one? に、地図を特定する The one … で答えます。']

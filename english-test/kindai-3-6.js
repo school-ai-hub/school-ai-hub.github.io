@@ -125,7 +125,7 @@ g('A new library ___ next to our school last year.',['builds','was built','is bu
 o('どの本を買うべきか彼女は私に教えました。','which / me / to / she / book / told / buy',['She told me which book to buy'],'told＋人＋which book to buy。'),
 o('今週は先週よりも本を多く読みました。','more books / than last week / I / this week / read',['I read more books this week than last week','This week, I read more books than last week'],'more books と than last week で冊数を比較。'),
 o('彼女が英語で書いた手紙を読みました。','the letter / in English / read / she / wrote / I / that',['I read the letter that she wrote in English'],'that she wrote in English が手紙を説明する。'),
-o('子どもたちに走らないよう言ってください。','not / tell / run / please / the children / to',['Please tell the children not to run','Tell the children not to run please'],'tell＋人＋not to＋原形。please は文頭・文末とも置ける。'),
+o('子どもたちに走らないよう言ってください。','not / tell / run / please / the children / to',['Please tell the children not to run','Tell the children not to run please','Tell the children, please, not to run'],'tell＋人＋not to＋原形。please は文頭・文末だけでなく、途中に挿入する言い方もある。'),
 e('「私は一度も海外に行ったことがありません。」I で始め、never, be, abroad を使い、現在完了で書きなさい。',['I have never been abroad',"I've never been abroad"],'経験の現在完了 have been。never は have と been の間。'),
 e('「この本を明日返さなくてはなりません。」I で始め、must, return this book, tomorrow の順に使ってください。',['I must return this book tomorrow'],'must に動詞の原形 return を続ける。'),
 r('司書が新しい本を話題別にも並べた目的はどれか。',['古い本しか借りられないようにするため','古い本を売る値段を決めるため','読者が本を見つけやすい並べ方を調べるため','寄贈された本の所有者を推定するため'],2,'which arrangement helped readers find more titles を確かめようとした。'),

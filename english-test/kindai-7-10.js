@@ -27,7 +27,7 @@ At the next art class, the group left both the old and new cases on a table. Vis
 ["We have waited here (　) twenty minutes.",["since","at","for","by"],2,"時間の長さには for を使う。"],
 ["The sign (　) by two members of the club yesterday.",["makes","was making","was made","has made"],2,"昨日作られた、は過去の受け身。"]
 ],[
-["『どの道具を使えばよいか教えてください』 (tool / me / to / which / tell / use / please)",["please tell me which tool to use","tell me which tool to use please"],"疑問詞 + 名詞 + to 不定詞。"],
+["『どの道具を使えばよいか教えてください』 (tool / me / to / which / tell / use / please)",["please tell me which tool to use","tell me which tool to use please","Tell me, please, which tool to use"],"which tool to use は「どの道具を使えばよいか」。please は文頭・文末や、Tell me のあとにも置ける。"],
 ["『私は彼が鍵を探すのを手伝いました』 (find / him / helped / key / I / the)",["i helped him find the key"],"help + 人 + 動詞の原形。"],
 ["『これは父が昨日直した椅子です』 (fixed / this / yesterday / the / father / is / my / chair)",["this is the chair my father fixed yesterday"],"目的格の関係代名詞を省いた文。"],
 ["『私が帰ったとき、弟は机を作っていました』 (making / when / desk / my / got / home / I / a / brother / was)",["my brother was making a desk when i got home","when i got home my brother was making a desk"],"was making は過去のある時点で進行中。"]

@@ -135,9 +135,27 @@ function showTask(place) {
   byId("board-task-example").textContent = example;
   byId("board-task-hint").open = false;
 }
+const exampleDialog = byId("board-example-dialog");
+exampleDialog.addEventListener("keydown", event => {
+  if (event.key === "Escape") event.stopPropagation();
+});
+exampleDialog.addEventListener("click", event => {
+  if (event.target !== exampleDialog) return;
+  const bounds = exampleDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) exampleDialog.close();
+});
+function openExample(place) {
+  const [title, prompt, example] = tasks[place];
+  if (!example || !positions.includes(place) || exampleDialog.open) return;
+  byId("board-example-title").textContent = `Space ${place}: ${title}`;
+  byId("board-example-prompt").textContent = prompt;
+  byId("board-example-answer").textContent = example;
+  exampleDialog.showModal();
+}
 const illustrations = ["🏁", "🎨", "😊", "🍎", "⭐", "🕒", "🎂", "📅", "📚", "🎵", "☀️", "💬", "🐱", "🍞", "⚽", "🏠", "🌦️", "🎒", "🍁", "🗺️", "🍇", "🎁", "🚲", "🧭", "🏙️", "🚀", "🤝", "✏️", "👏", "🏆"];
 function renderBoard() {
-  byId("board-grid").replaceChildren(...tasks.map(([title, , , themeIcon], pos) => {
+  byId("board-grid").replaceChildren(...tasks.map(([title, , example, themeIcon], pos) => {
     const item = document.createElement("li");
     const row = Math.floor(pos / 6);
     const offset = pos % 6;
@@ -171,6 +189,16 @@ function renderBoard() {
       others.className = "piece";
       others.textContent = "+" + (players.length - visible.length) + " more";
       item.append(others);
+    }
+    if (players.length && example) {
+      const show = document.createElement("button");
+      show.className = "board-example-button";
+      show.type = "button";
+      show.textContent = "Example";
+      show.setAttribute("aria-label", `Show example for space ${pos}: ${title}`);
+      show.setAttribute("aria-haspopup", "dialog");
+      show.addEventListener("click", () => openExample(pos));
+      item.append(show);
     }
     return item;
   }));

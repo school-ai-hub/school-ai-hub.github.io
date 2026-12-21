@@ -1,0 +1,57 @@
+.board-example-button {
+  display: block;
+  margin-top: .25rem;
+  padding: .12em .42em;
+  min-height: 0;
+  border: 1px solid #075945;
+  border-radius: .25rem;
+  background: #fff;
+  color: #075945;
+  font: inherit;
+  font-size: .76em;
+  line-height: 1.3;
+}
+.board-grid .board-example-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.board-example-button:hover:enabled, .board-example-button:active:enabled {
+  transform: none;
+  background: #e0f8eb;
+}
+.board-example-button:focus-visible::before {
+  outline: 3px solid #075945;
+  outline-offset: 2px;
+}
+html:is(:fullscreen, .presentation) .board-grid .board-example-button {
+  min-height: 0;
+  padding: .05em .35em;
+  margin-top: .1rem;
+}
+#board-example-dialog {
+  box-sizing: border-box;
+  width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  border: 2px solid #075945;
+  border-radius: .75rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  color: #18362f;
+}
+#board-example-dialog::backdrop { background: rgb(9 31 27 / .62); }
+#board-example-dialog h2 { margin: 0 0 .6rem; }
+#board-example-dialog p { margin: .6rem 0 1rem; }
+#board-example-dialog .board-example-answer {
+  border-left: .25rem solid #075945;
+  background: #eaf7f1;
+  padding: .7rem .9rem;
+  font-size: clamp(1.18rem, 4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#board-example-dialog form { text-align: right; }

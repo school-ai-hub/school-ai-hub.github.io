@@ -19,3 +19,17 @@ body.adventure-mode :is(#adventureEvent,#adventureJournalPanel)>.rpg-portrait:is
 /* Up-facing idle frame [82,1093,198,308] from the SAME hero atlas. */
 .home-protagonist.hero-portrait:before{width:calc(var(--sprite-height)*3.525974026);height:calc(var(--sprite-height)*4.701298701);left:calc(50% - var(--sprite-height)*.587662338);top:calc(var(--sprite-height)*-3.548701299)}
 @media(max-width:650px){.adventure-hero{min-height:580px}.rpg-hero-background{object-position:90% center}.home-protagonist.hero-portrait{--sprite-height:120px;right:12%;bottom:18px}}
+
+/* Leave enough of the illustrated path and sky visible in the wide hero crop. */
+@media (min-width: 1000px) {
+  .adventure-hero { aspect-ratio: 1.88; }
+  .rpg-hero-background { object-position: center 34%; }
+}
+@media (max-width: 650px) {
+  .adventure-hero { min-height: 610px; padding-top: 19px; }
+  .adventure-copy { align-self: flex-start; }
+}
+@media (max-width: 360px) {
+  .adventure-hero { min-height: 685px; }
+  .adventure-copy h1 { font-size: 30px; }
+}

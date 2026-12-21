@@ -1,42 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Pick an English question for classroom conversation."><title>Talk Topic Picker｜English Classroom Tools</title>
-<link rel="stylesheet" href="./style.css?v=20261209b"><link rel="stylesheet" href="./theme.css?v=20261203"><script defer src="./fullscreen.js?v=20261209b"></script><script defer src="./topics.js?v=20261209b"></script><link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=20261209b"><link rel="stylesheet" href="./theme.css?v=20261203"><script defer src="./fullscreen.js?v=20261209b"></script><link rel="stylesheet" href="./topics.css?v=20261221"><script defer src="./topics-data.js?v=20261221"></script><script defer src="./topics.js?v=20261221"></script><link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
 <link rel="icon" href="./favicon-32.png?v=20261203" type="image/png" sizes="32x32">
 <link rel="shortcut icon" href="./favicon.ico?v=20261203">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261203" sizes="180x180">
 </head>
-<body><div class="wrap"><div class="tool-page"><div class="toolbar"><a class="back" href="./">← All Tools</a><button type="button" id="fullscreen" aria-pressed="false">Full Screen</button></div><h1>Talk Topic Picker</h1><main><section id="topics"><h2>Talk Topic Picker</h2><p>Ask and answer with a partner. You can add one question per line.</p>
-<label for="topic-list">Questions</label><textarea id="topic-list" rows="7" lang="en">What do you like to do after school?
-What food do you like?
-Can you play a musical instrument?
-What did you do last weekend?
-Where would you like to go?
-What are you going to do this weekend?
-What is your favorite school subject? Why?
-What makes you happy?
-What do you usually eat for breakfast?
-How do you come to school?
-What time do you usually get up on Sunday?
-What do you do on rainy days?
-What is your favorite place at school?
-What club activity or hobby do you enjoy?
-Who is your favorite character? Why?
-What kind of music do you listen to?
-What movie would you watch again?
-What game do you like to play?
-What sport would you like to try?
-What can you cook?
-What would you like to learn to do?
-What is your favorite room in your home? Why?
-What is a good place to visit in your town?
-What animal would you like to see up close?
-What did you eat for dinner yesterday?
-What was the best part of your day yesterday?
-What are you going to do during your next school break?
-What would you like to do on a sunny day?
-What season do you like best? Why?
-What food would you recommend to a visitor to Japan?
-If you could go anywhere in Japan, where would you go?
-What is one thing you are proud of?</textarea>
-<div class="controls"><button id="topic-draw" type="button">Pick a Topic</button></div><p class="result" id="topic-result" role="status" lang="en">—</p></section></main></div></div></body></html>
+<body><div class="wrap"><div class="tool-page">
+<div class="toolbar"><a class="back" href="./">← All Tools</a><button type="button" id="fullscreen" aria-pressed="false">Full Screen</button></div>
+<h1>Talk Topic Picker</h1>
+<main><section id="topics" aria-label="Talk Topic Picker">
+<div class="topic-filters" aria-label="Topic filters">
+<label for="topic-grade">Grade <small lang="ja">学年</small>
+<select id="topic-grade"><option value="">All grades</option><option value="1" selected>JHS 1 / 中1</option><option value="2">JHS 2 / 中2</option><option value="3">JHS 3 / 中3</option></select></label>
+<label for="topic-level">Level <small lang="ja">難易度</small>
+<select id="topic-level"><option value="">All levels</option><option value="0">Easy</option><option value="1">Standard</option><option value="2">Challenge</option></select></label>
+<label for="topic-scene">Situation <small lang="ja">場面</small>
+<select id="topic-scene"><option value="">All situations</option><option value="0">School / 学校</option><option value="1">Home / 家</option><option value="2">Free time / 余暇</option><option value="3">Food / 食事</option><option value="4">Around town / まち</option><option value="5">Travel / 旅行</option></select></label>
+</div>
+<div class="controls topic-actions">
+<button type="button" id="topic-today" aria-pressed="true">Today's Question</button>
+<button type="button" id="topic-draw" aria-pressed="false">Pick a Topic</button>
+<span id="topic-count"></span>
+</div>
+<div class="topic-card">
+<div class="topic-meta"><strong id="topic-mode">Today's Question</strong><time id="topic-date"></time><span id="topic-tags"></span></div>
+<h2 id="topic-result" aria-live="polite" aria-atomic="true">Loading…</h2>
+<div id="topic-support" class="topic-support" hidden>
+<p class="topic-kicker">Answer frame <small lang="ja">答え方の型</small></p>
+<p id="topic-frame" class="topic-frame"></p>
+<p class="topic-kicker" id="topic-choices-label">Try a word or phrase <small lang="ja">語句を選ぼう</small></p>
+<div class="topic-choices" id="topic-choices" role="group" aria-labelledby="topic-choices-label"></div>
+<p id="topic-example" class="topic-example" role="status" aria-atomic="true" hidden></p>
+</div>
+</div>
+<details class="topic-custom">
+<summary>Use Your Own Questions</summary>
+<p>Enter one question per line. The built-in filters and answer frames apply to the built-in questions only.</p>
+<label for="topic-list">Your Questions</label>
+<textarea id="topic-list" rows="3" lang="en" placeholder="What do you like to do after school?"></textarea>
+<div class="controls"><button type="button" id="topic-custom-draw">Pick My Question</button><span id="topic-custom-note" role="status"></span></div>
+</details>
+<noscript><p>Please turn on JavaScript to use this tool.</p></noscript>
+</section></main></div></div></body></html>

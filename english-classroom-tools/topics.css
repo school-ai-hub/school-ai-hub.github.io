@@ -1,0 +1,59 @@
+/* This tool keeps its layout rules separate from the other classroom tools. */
+.topic-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+}
+.topic-filters label { min-width: 0; }
+.topic-filters small, .topic-kicker small { font-weight: 500; color: var(--muted); }
+.topic-filters select { display: block; width: 100%; margin: .22rem 0 0; }
+#topic-count { color: var(--muted); font-size: .88rem; }
+#topics .topic-actions button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+#topics .topic-actions button[aria-pressed="false"] { background: #fff; color: var(--accent); border-color: var(--accent); }
+#topics .topic-actions button[aria-pressed="false"]:hover { background: var(--pale); }
+.topic-card {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  padding: clamp(.8rem, 2.5vw, 1.6rem);
+  min-width: 0;
+}
+.topic-meta { display: flex; flex-wrap: wrap; gap: .2rem .65rem; font-size: .89rem; color: var(--muted); align-items: baseline; }
+.topic-meta strong, .topic-kicker { color: var(--accent); }
+#topic-result {
+  display: block;
+  margin: .4rem 0 0;
+  font-size: clamp(1.45rem, 3.2vw, 2.9rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.topic-support { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .6rem; }
+.topic-support p { margin: 0; }
+.topic-support .topic-kicker { font-size: .9rem; font-weight: 700; }
+.topic-support .topic-frame { margin: .15rem 0 .65rem; font-size: clamp(1.15rem, 2.2vw, 1.85rem); font-weight: 700; overflow-wrap: anywhere; }
+.topic-blank { color: var(--accent); letter-spacing: .05em; }
+.topic-choices { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+.topic-choices button { text-align: start; overflow-wrap: anywhere; }
+.topic-choices button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.topic-support .topic-example {
+  margin-top: .5rem;
+  background: #fff;
+  border-radius: .45rem;
+  padding: .45rem .6rem;
+  font-size: clamp(1.13rem, 2vw, 1.65rem);
+  overflow-wrap: anywhere;
+}
+.topic-example .topic-kicker { display: block; }
+.topic-example strong { color: var(--accent); }
+.topic-custom { margin-top: .75rem; }
+.topic-custom summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 44px; padding: .5rem 0; }
+@media (max-width: 520px) {
+  .topic-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topic-filters label:last-child { grid-column: 1 / -1; }
+}
+:is(:fullscreen, .presentation) #topics .topic-custom:not([open]) { display: none; }
+:is(:fullscreen, .presentation) #topics .topic-support { margin-top: .5rem; padding-top: .45rem; }
+:is(:fullscreen, .presentation) #topics .topic-frame { margin-block: .15rem .45rem; }
+:is(:fullscreen, .presentation) #topics .topic-card { padding: clamp(.5rem, 1.5vmin, 1rem); }
+:is(:fullscreen, .presentation) #topics #topic-result { font-size: clamp(1.35rem, 5vmin, 4.5rem); }
+:is(:fullscreen, .presentation) #topics .topic-filters select { margin-top: .15rem; }

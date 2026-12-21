@@ -9,13 +9,14 @@
 <link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css?v=20261209b">
 <link rel="stylesheet" href="./theme.css?v=20261203">
-<link rel="stylesheet" href="./games.css?v=20261221">
+<link rel="stylesheet" href="./games.css?v=20261221b">
+<link rel="stylesheet" href="./classroom-grid.css?v=20261221b">
 <link rel="stylesheet" href="./game-spelling.css?v=20261221">
 <link rel="stylesheet" href="./game-puzzles.css?v=20261221">
 <script defer src="./game-speaking.js?v=20261221"></script>
-<script defer src="./game-spelling.js?v=20261221"></script>
+<script defer src="./game-spelling.js?v=20261221b"></script>
 <script defer src="./game-puzzles.js?v=20261221"></script>
-<script defer src="./games.js?v=20261221"></script>
+<script defer src="./games.js?v=20261221b"></script>
 </head>
 <body>
 <div class="wrap">
@@ -33,10 +34,28 @@
       <noscript><p>Turn on JavaScript to play.</p></noscript>
     </div>
     <div id="gd-play" hidden>
-      <a class="back" href="#" id="gd-back">← All Games</a>
+      <a class="back gd-all-games" href="#" id="gd-back">← Game List</a>
       <p class="gd-kicker" id="gd-label"></p>
       <h1 id="gd-title" tabindex="-1"></h1>
       <p id="gd-description"></p>
+      <details id="gd-instructions" class="gd-instructions" open>
+        <summary>How to Play</summary>
+        <p id="gd-rule"></p>
+      </details>
+      <div id="gd-clock" class="gd-clock" data-state="ready">
+        <div class="gd-time-readout"><span id="gd-time-name">Time left</span> <time id="gd-time" role="timer" aria-labelledby="gd-time-name">1:00</time></div>
+        <div class="gd-time-controls">
+          <label for="gd-duration">Time limit</label>
+          <select id="gd-duration">
+            <option value="30">30 sec</option><option value="60">1 min</option>
+            <option value="90">1 min 30 sec</option><option value="120">2 min</option>
+            <option value="180">3 min</option><option value="300">5 min</option>
+          </select>
+          <button type="button" id="gd-time-toggle">Start</button>
+          <button type="button" id="gd-time-reset">Reset timer</button>
+        </div>
+        <p id="gd-time-message" role="status"></p>
+      </div>
       <button type="button" id="gd-help-jump" class="gd-help-jump" hidden>Go to Hints ↓</button>
       <div class="gd-layout">
         <section class="gd-game" id="gd-game" aria-label="Play the game"></section>

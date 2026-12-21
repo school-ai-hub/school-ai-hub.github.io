@@ -257,7 +257,7 @@
       const r=races[round];
       roundLabel(root,round,races.length);
       heading(root,`Start with ${r.letter}`);
-      add(root,"p","Write one English word in each category. There is no timer in this demo.");
+      add(root,"p","Write one English word in each category.");
       const form=add(root,"form",null,"gd-stack");
       const boxes=r.cats.map(([label])=>input(form,label));
       submit(form,"Check words");

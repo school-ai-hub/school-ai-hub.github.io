@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="授業と校務に使えるWebサイトの一覧。">
-  <meta name="theme-color" content="#17377f">
+  <meta name="theme-color" content="#171717">
   <title>School AI Hub｜授業・校務ポータル</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/audiowide/audiowide-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,39 +18,38 @@
     }
     :root {
       color-scheme: light;
-      --blue: #17377f;
-      --blue-deep: #10285f;
-      --cream: #fff8e8;
-      --orange: #b63a16;
+      --ink: #171717;
+      --ink-soft: #333333;
+      --paper: #ffffff;
       --display: "Audiowide", "Arial Narrow", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      color: var(--blue);
-      background: var(--cream);
+      color: var(--ink);
+      background: var(--paper);
       font: 1rem/1.6 "BIZ UDPGothic", "Yu Gothic", Meiryo, system-ui, sans-serif;
     }
     .wrap { width: min(100% - clamp(2rem, 6vw, 5rem), 82rem); margin-inline: auto; }
     header {
-      background: var(--blue);
-      color: var(--cream);
-      padding-block: clamp(1.7rem, 4vw, 3.5rem) clamp(1.1rem, 2.8vw, 2.2rem);
+      background: var(--ink);
+      color: var(--paper);
+      padding-block: clamp(.65rem, 1.7vw, 1.45rem);
     }
     h1 {
       margin: 0;
-      font: 400 clamp(2rem, 7.8vw, 6.5rem)/.98 var(--display);
+      font: 400 clamp(1.6rem, 5.5vw, 4.1rem)/.98 var(--display);
       letter-spacing: -.035em;
     }
-    .mastline { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); align-items: end; margin-top: clamp(.65rem, 1.8vw, 1.1rem); }
-    .mastline p { margin: 0; flex-shrink: 0; font-size: clamp(.95rem, 2.3vw, 1.65rem); font-weight: 700; }
+    .mastline { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); align-items: end; margin-top: clamp(.3rem, 1vw, .65rem); }
+    .mastline p { margin: 0; flex-shrink: 0; font-size: clamp(.85rem, 1.45vw, 1.15rem); font-weight: 700; }
     .mastline .route-line { height: 1.55rem; margin-bottom: .25rem; }
-    main { padding-block: clamp(.9rem, 2.3vw, 1.6rem) clamp(2rem, 4vw, 3.5rem); }
+    main { padding-block: clamp(.55rem, 1.2vw, 1rem); }
     h2 { font-size: .9rem; margin: 0 0 .6rem; }
     ul {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(.65rem, 1.35vw, 1.1rem);
+      gap: clamp(.35rem, 1vw, .75rem);
       margin: 0;
       padding: 0;
     }
@@ -59,35 +58,36 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: .55rem;
+      gap: .25rem;
       height: 100%;
-      min-height: clamp(10rem, 16vw, 14.25rem);
-      padding: clamp(.85rem, 1.7vw, 1.4rem);
-      border: clamp(2px, .27vw, 4px) solid var(--blue);
-      background: var(--cream);
-      color: var(--blue);
+      min-height: clamp(5.8rem, 11vh, 8rem);
+      padding: clamp(.4rem, 1.05vw, .85rem);
+      border: clamp(2px, .27vw, 4px) solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
       text-decoration: none;
     }
-    li:first-child a, li a:hover { background: var(--blue); color: var(--cream); }
-    li:first-child a:hover { border-color: var(--blue-deep); background: var(--blue-deep); }
-    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    li:first-child a, li a:hover { background: var(--ink); color: var(--paper); }
+    li:first-child a:hover { border-color: var(--ink-soft); background: var(--ink-soft); }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     li h3 {
       margin: 0;
-      font: 400 clamp(1.25rem, 2.65vw, 2.55rem)/1.07 var(--display);
+      font: 400 clamp(1.1rem, 2.15vw, 1.95rem)/1.07 var(--display);
       letter-spacing: -.025em;
       overflow-wrap: anywhere;
     }
     li p { margin: 0; font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; }
-    .tile-route { display: flex; gap: .65rem; align-items: center; margin-top: auto; padding-top: .4rem; }
+    .tile-route { display: flex; gap: .65rem; align-items: center; margin-top: auto; padding-top: .12rem; }
     .tile-number {
       min-width: 2.7rem;
       padding: .15rem .55rem;
-      background: var(--orange);
-      color: var(--cream);
+      background: var(--ink);
+      color: var(--paper);
       clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
       text-align: center;
       font: 400 .9rem/1.32 var(--display);
     }
+    li:first-child .tile-number, li a:hover .tile-number { background: var(--paper); color: var(--ink); }
     .route-line { display: block; height: 1rem; flex: 1 1 auto; min-width: .9rem; position: relative; }
     .route-line::before {
       content: "";
@@ -108,17 +108,20 @@
       transform: translateY(-50%) rotate(45deg);
     }
     .mastline .route-line::after { width: .94rem; height: .94rem; }
-    @media (max-width: 740px) {
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 1.25rem); }
       ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      li h3 { font-size: clamp(1.2rem, 3.5vw, 1.7rem); }
-    }
-    @media (max-width: 480px) {
-      ul { grid-template-columns: minmax(0, 1fr); }
-      li a { min-height: 7.5rem; }
-      li h3 { font-size: clamp(1.2rem, 5.3vw, 1.6rem); }
+      li:last-child { grid-column: 1 / -1; }
+      li a { min-height: 5.5rem; border-width: 2px; }
+      li h3 { font-size: clamp(.94rem, 3.7vw, 1.45rem); }
+      li p { font-size: .8125rem; line-height: 1.35; }
+      .tile-number { min-width: 2rem; padding: .06rem .35rem; font-size: .76rem; }
       .mastline .route-line { height: .85rem; }
       .mastline .route-line::after { width: .62rem; height: .62rem; }
       .mastline .route-line::before { top: calc(50% - 3px); height: 6px; }
+    }
+    @media (max-width: 18rem) {
+      ul { grid-template-columns: minmax(0, 1fr); }
     }
     @media (forced-colors: active) {
       .tile-number { border: 1px solid currentColor; clip-path: none; }

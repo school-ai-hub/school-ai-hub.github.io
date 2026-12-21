@@ -123,6 +123,231 @@
       "前の英単語の最後の文字を見て、その文字で始まる別の英単語を入力します。2文字以上で、すでに出た単語は使えません。"
     ]
   };
+  const steps = {
+    "taboo": [
+      [
+        "Look at the card",
+        "Give English clues",
+        "Mark a correct guess"
+      ],
+      [
+        "カードを見る",
+        "英語でヒントを出す",
+        "正解を記録する"
+      ]
+    ],
+    "hedbanz": [
+      [
+        "Show the class",
+        "Ask yes/no questions",
+        "Guess the word"
+      ],
+      [
+        "ほかの人にカードを見せる",
+        "はい・いいえの質問をする",
+        "英語で答える"
+      ]
+    ],
+    "guesswho": [
+      [
+        "Tap a question",
+        "Cross out a person",
+        "Check your guess"
+      ],
+      [
+        "質問をタップする",
+        "合わない人物を外す",
+        "答えを確認する"
+      ]
+    ],
+    "draw": [
+      [
+        "Read the card",
+        "Draw without letters",
+        "Guess the word"
+      ],
+      [
+        "描く人だけカードを見る",
+        "文字なしで絵を描く",
+        "英語で答える"
+      ]
+    ],
+    "oneClue": [
+      [
+        "Pick one guesser",
+        "Write one-word clues",
+        "Pass the screen"
+      ],
+      [
+        "答える人を決める",
+        "一語のヒントを書く",
+        "答える人に画面を渡す"
+      ]
+    ],
+    "wordLinks": [
+      [
+        "Read the clue",
+        "Pick three words",
+        "Try again if needed"
+      ],
+      [
+        "ヒントを読む",
+        "単語を三つ選ぶ",
+        "合わなければ選び直す"
+      ]
+    ],
+    "crossTiles": [
+      [
+        "Read the clue",
+        "Tap two tiles",
+        "Check the word"
+      ],
+      [
+        "ヒントを読む",
+        "文字を二つタップする",
+        "単語を確認する"
+      ]
+    ],
+    "letterGrid": [
+      [
+        "Look for a word",
+        "Tap nearby letters",
+        "Add your word"
+      ],
+      [
+        "単語を見つける",
+        "となり合う文字を押す",
+        "できた単語を追加する"
+      ]
+    ],
+    "tileDash": [
+      [
+        "Look at five letters",
+        "Put tiles on the grid",
+        "Check your board"
+      ],
+      [
+        "五つの文字を見る",
+        "マスにタイルを置く",
+        "できた単語を確認する"
+      ]
+    ],
+    "categoryRace": [
+      [
+        "Look at the letter",
+        "Write three words",
+        "Check your words"
+      ],
+      [
+        "最初の文字を見る",
+        "単語を三つ書く",
+        "答えを確認する"
+      ]
+    ],
+    "crossword": [
+      [
+        "Read a clue",
+        "Type one letter per box",
+        "Check the letters"
+      ],
+      [
+        "ヒントを読む",
+        "1マスに1文字ずつ書く",
+        "文字を確認する"
+      ]
+    ],
+    "wordSearch": [
+      [
+        "Pick a word to find",
+        "Tap first and last letters",
+        "Find all the words"
+      ],
+      [
+        "探す単語を一つ選ぶ",
+        "最初と最後の文字を押す",
+        "すべての単語を見つける"
+      ]
+    ],
+    "wordChain": [
+      [
+        "Look at the last letter",
+        "Type a new word",
+        "Add it to the chain"
+      ],
+      [
+        "最後の文字を見る",
+        "新しい単語を書く",
+        "しりとりにつなげる"
+      ]
+    ]
+  };
+  const soloCopy = {
+    "taboo": [
+      [
+        "Guess a word from an English clue.",
+        "Read the clue. Pick a word that matches it. If you are not sure, open an English hint.",
+        "Read the clue",
+        "Pick a word",
+        "Try another round"
+      ],
+      [
+        "英文のヒントから単語を当てよう。",
+        "ヒントを読み、当てはまる英単語を選びます。迷ったら、英語のヒントを開けます。",
+        "ヒントを読む",
+        "単語を選ぶ",
+        "次の問題に進む"
+      ]
+    ],
+    "hedbanz": [
+      [
+        "Find your mystery word by asking yes/no questions.",
+        "Tap an English question to see Yes or No. Use the answers to pick the mystery word.",
+        "Tap a question",
+        "Read Yes or No",
+        "Pick your word"
+      ],
+      [
+        "はい・いいえの質問でお題を当てよう。",
+        "英語の質問をタップすると、YesかNoで答えが出ます。それを手がかりにお題を選びます。",
+        "質問を選ぶ",
+        "YesかNoを読む",
+        "お題を答える"
+      ]
+    ],
+    "draw": [
+      [
+        "Look at a drawing and guess the English word.",
+        "Look at the little picture. Pick its English name from the three choices.",
+        "Look at the picture",
+        "Pick the English word",
+        "Try another picture"
+      ],
+      [
+        "絵を見て英語で答えよう。",
+        "絵を見て、当てはまる英単語を三つの中から選びます。",
+        "絵を見る",
+        "英単語を選ぶ",
+        "次の絵に進む"
+      ]
+    ],
+    "oneClue": [
+      [
+        "Guess a word from three one-word clues.",
+        "Read three short English clues. Pick a word that fits all three.",
+        "Read the three clues",
+        "Pick a word",
+        "Try another round"
+      ],
+      [
+        "三つの短いヒントからお題を当てよう。",
+        "三つの英単語を読み、すべてに合うお題を選びます。",
+        "三つのヒントを読む",
+        "単語を選ぶ",
+        "次の問題に進む"
+      ]
+    ]
+  };
+  const soloGames = window.ClassroomSolo;
   const play = $("gd-play");
   const root = $("gd-game");
   const hintList = $("gd-hints");
@@ -135,6 +360,7 @@
   let hintIndex = 0;
   let japaneseText = "";
   let rulesInJapanese = false;
+  let solo = false;
 
   function offerHints(english, japanese = "") {
     // Do not render the Japanese hint until the learner requests it after the English hints.
@@ -177,13 +403,17 @@
   const ruleLanguage = $("gd-rule-language");
   function renderInstructions() {
     const game = demos[current];
+    const lang = rulesInJapanese ? 1 : 0;
     const [descriptionJa, ruleJa] = japaneseCopy[current];
+    const own = solo ? soloCopy[current][lang] : null;
+    const labels = own ? own.slice(2) : steps[current][lang];
+    $("gd-steps").querySelectorAll("li span").forEach((node,i)=>node.textContent=labels[i]);
     const rules = $("gd-instructions");
     const description = $("gd-description");
     description.lang = rules.lang = rulesInJapanese ? "ja" : "en";
-    description.textContent = rulesInJapanese ? descriptionJa : game.desc;
+    description.textContent = own ? own[0] : (rulesInJapanese ? descriptionJa : game.desc);
     $("gd-rule-title").textContent = rulesInJapanese ? "遊び方" : "How to Play";
-    $("gd-rule").textContent = rulesInJapanese ? ruleJa : settings[current].rule;
+    $("gd-rule").textContent = own ? own[1] : (rulesInJapanese ? ruleJa : settings[current].rule);
     ruleLanguage.lang = rulesInJapanese ? "en" : "ja";
     ruleLanguage.textContent = rulesInJapanese ? "Read in English" : "日本語で読む";
   }
@@ -193,6 +423,32 @@
     renderInstructions();
     $("gd-instructions").open = true;
   });
+
+  function mountGame() {
+    const game = demos[current];
+    root.classList.remove("gd-stack");
+    root.replaceChildren();
+    offerHints([]);
+    $("gd-modes").hidden = !soloGames?.has(current);
+    $("gd-solo").setAttribute("aria-pressed", String(solo));
+    $("gd-friends").setAttribute("aria-pressed", String(!solo));
+    renderInstructions();
+    if (solo) {
+      soloGames.play(current,{root,hint:offerHints});
+      cleanup = undefined;
+    } else {
+      cleanup = game.mount({root,hint:offerHints});
+    }
+  }
+  function setMode(next) {
+    if (!current || !soloGames?.has(current) || solo === next) return;
+    if (typeof cleanup === "function") cleanup();
+    solo = next;
+    resetClock(settings[current].seconds);
+    mountGame();
+  }
+  $("gd-solo").addEventListener("click",()=>setMode(true));
+  $("gd-friends").addEventListener("click",()=>setMode(false));
 
   function route() {
     const id = location.hash.slice(1);
@@ -205,17 +461,16 @@
     if (typeof cleanup === "function") cleanup();
     current = id;
     const game = demos[id];
-    root.replaceChildren();
-    offerHints([]);
     resetClock(settings[id].seconds);
     play.dataset.color = settings[id].color;
     play.hidden = false;
     rulesInJapanese = false;
-    renderInstructions();
+    solo = Boolean(soloGames?.has(id));
     $("gd-instructions").open = true;
     $("gd-label").textContent = game.group === "speaking" ? "TALK & GUESS" : "WORDS & PUZZLES";
     $("gd-title").textContent = game.title;
-    cleanup = game.mount({root, hint: offerHints});
+    $("gd-title-icon").setAttribute("href","./classroom-icons.svg?v=20261221d#"+id);
+    mountGame();
     $("gd-title").focus({preventScroll: true});
     window.scrollTo(0, 0);
   }

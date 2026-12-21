@@ -10,13 +10,15 @@
 <link rel="stylesheet" href="./style.css?v=20261209b">
 <link rel="stylesheet" href="./theme.css?v=20261203">
 <link rel="stylesheet" href="./games.css?v=20261221b">
-<link rel="stylesheet" href="./classroom-grid.css?v=20261221c">
+<link rel="stylesheet" href="./classroom-grid.css?v=20261221d">
 <link rel="stylesheet" href="./game-spelling.css?v=20261221">
 <link rel="stylesheet" href="./game-puzzles.css?v=20261221">
 <script defer src="./game-speaking.js?v=20261221"></script>
 <script defer src="./game-spelling.js?v=20261221b"></script>
 <script defer src="./game-puzzles.js?v=20261221"></script>
-<script defer src="./games.js?v=20261221c"></script>
+<link rel="stylesheet" href="./classroom-play.css?v=20261221d">
+<script defer src="./game-solo.js?v=20261221d"></script>
+<script defer src="./games.js?v=20261221d"></script>
 </head>
 <body>
 <div class="wrap">
@@ -29,13 +31,25 @@
     <noscript><p>Turn on JavaScript to play.</p></noscript>
     <div id="gd-play" hidden>
       <p class="gd-kicker" id="gd-label"></p>
-      <h1 id="gd-title" tabindex="-1"></h1>
+      <div class="gd-title-row">
+        <svg class="gd-title-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use id="gd-title-icon"/></svg>
+        <h1 id="gd-title" tabindex="-1"></h1>
+      </div>
       <div class="gd-description-row">
         <p id="gd-description"></p>
         <button type="button" id="gd-rule-language" aria-controls="gd-description gd-instructions" lang="ja">日本語で読む</button>
       </div>
+      <div id="gd-modes" role="group" aria-label="Play mode" class="gd-modes" hidden>
+        <button type="button" id="gd-solo" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="./classroom-icons.svg?v=20261221d#person"/></svg> Play Solo</button>
+        <button type="button" id="gd-friends" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="./classroom-icons.svg?v=20261221d#friends"/></svg> Play with Friends</button>
+      </div>
       <details id="gd-instructions" class="gd-instructions" open>
         <summary id="gd-rule-title">How to Play</summary>
+        <ol class="gd-steps" id="gd-steps">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="./classroom-icons.svg?v=20261221d#read"/></svg><span></span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="./classroom-icons.svg?v=20261221d#hand"/></svg><span></span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="./classroom-icons.svg?v=20261221d#check"/></svg><span></span></li>
+        </ol>
         <p id="gd-rule"></p>
       </details>
       <div id="gd-clock" class="gd-clock" data-state="ready">
@@ -52,9 +66,9 @@
         </div>
         <p id="gd-time-message" role="status"></p>
       </div>
-      <button type="button" id="gd-help-jump" class="gd-help-jump" hidden>Go to Hints ↓</button>
       <div class="gd-layout">
         <section class="gd-game" id="gd-game" aria-label="Play the game"></section>
+        <button type="button" id="gd-help-jump" class="gd-help-jump" hidden>Go to Hints ↓</button>
         <aside class="gd-help" id="gd-help" aria-labelledby="gd-help-title" hidden>
           <h2 id="gd-help-title" tabindex="-1">Need a hint?</h2>
           <p class="gd-tip">Try it first. Open one hint at a time.</p>

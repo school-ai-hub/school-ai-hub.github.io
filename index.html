@@ -43,7 +43,21 @@
     }
     .mastline { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); align-items: end; margin-top: clamp(.3rem, 1vw, .65rem); }
     .mastline p { margin: 0; flex-shrink: 0; font-size: clamp(.85rem, 1.45vw, 1.15rem); font-weight: 700; }
-    .mastline .route-line { height: 1.55rem; margin-bottom: .25rem; }
+    .mast-arrow {
+      display: flex;
+      flex: 1 1 0;
+      min-width: 20px;
+      height: 20px;
+      align-self: center;
+      align-items: center;
+    }
+    .mast-arrow::before {
+      content: "";
+      flex: 1 1 auto;
+      height: 10px;
+      border-block: 2px solid currentColor;
+    }
+    .mast-arrow svg { display: block; flex: none; margin-inline-start: -1px; }
     main { padding-block: clamp(.55rem, 1.2vw, 1rem); }
     h2 { font-size: .9rem; margin: 0 0 .6rem; }
     ul {
@@ -72,10 +86,13 @@
     a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     li h3 {
       margin: 0;
-      font: 400 clamp(1.1rem, 2.15vw, 1.95rem)/1.07 var(--display);
+      --tile-title-size: clamp(1.1rem, 2.15vw, 1.95rem);
+      font: 400 var(--tile-title-size)/1.07 var(--display);
       letter-spacing: -.025em;
       overflow-wrap: anywhere;
     }
+    .classroom-tile { container-type: inline-size; }
+    .classroom-tile h3 { font-size: min(var(--tile-title-size), max(.625rem, 7.4cqi)); }
     li p { margin: 0; font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; }
     .tile-route { display: flex; gap: .65rem; align-items: center; margin-top: auto; padding-top: .12rem; }
     .tile-number {
@@ -95,7 +112,6 @@
       inset: calc(50% - 1px) 2px auto 0;
       border-top: 2px solid currentColor;
     }
-    .mastline .route-line::before { top: calc(50% - 4px); height: 8px; border-block: 2px solid currentColor; }
     .route-line::after {
       content: "";
       position: absolute;
@@ -107,7 +123,6 @@
       border-right: 2px solid currentColor;
       transform: translateY(-50%) rotate(45deg);
     }
-    .mastline .route-line::after { width: .94rem; height: .94rem; }
     @media (max-width: 700px) {
       .wrap { width: calc(100% - 1.25rem); }
       ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -117,12 +132,9 @@
       li a { min-height: 5.5rem; border-width: 2px; padding: .28rem .4rem; gap: .12rem; }
       .tile-route { padding-top: .12rem; }
       .tile-route .route-line { height: .8rem; }
-      li h3 { font-size: clamp(.94rem, 3.7vw, 1.45rem); }
+      li h3 { --tile-title-size: clamp(.94rem, 3.7vw, 1.45rem); }
       li p { font-size: .8125rem; line-height: 1.25; }
       .tile-number { min-width: 2rem; padding: 0 .35rem; font-size: .76rem; }
-      .mastline .route-line { height: .85rem; }
-      .mastline .route-line::after { width: .62rem; height: .62rem; }
-      .mastline .route-line::before { top: calc(50% - 3px); height: 6px; }
     }
     @media (max-width: 18rem) {
       ul { grid-template-columns: minmax(0, 1fr); }
@@ -153,7 +165,7 @@
   <header>
     <div class="wrap">
       <h1 lang="en">School AI Hub</h1>
-      <div class="mastline"><p>授業・校務ポータル</p><span class="route-line" aria-hidden="true"></span></div>
+      <div class="mastline"><p>授業・校務ポータル</p><span class="mast-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><path d="M0 6H8V1L18 10L8 19V14H0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
     </div>
   </header>
   <main class="wrap">
@@ -161,47 +173,47 @@
     <ul role="list">
       <li><a href="./edu-ai-teachers-portal/">
         <h3>Edu AI Teachers Portal</h3>
-        <p>生成AIの基本と授業・校務での活用</p>
+        <p>学校で使う生成AI</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">01</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./my-grow/">
         <h3>My Grow</h3>
-        <p>探究・キャリア教育のワークシート</p>
+        <p>探究・進路のワークシート</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">02</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./career-pathways/">
         <h3 lang="en">Career Pathways</h3>
-        <p>進路学習・職業調べ・高校比較・面接と作文</p>
+        <p>高校選びと進路学習</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">03</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-lesson/">
         <h3>Lesson Notes</h3>
-        <p>Here We Go! に合わせた授業ノート作成</p>
+        <p>教科書に合わせた授業ノート</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">04</span><span class="route-line"></span></span>
       </a></li>
-      <li><a href="./english-classroom-tools/">
+      <li><a href="./english-classroom-tools/" class="classroom-tile">
         <h3 lang="en">English Classroom Tools</h3>
-        <p>英語のクイズ・すごろく・授業用ルーレット</p>
+        <p>授業で使う英語ツール</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">05</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-reference/">
         <h3 lang="en">English Reference</h3>
-        <p>英語の自学資料・アメリカの行事・世界の暮らし比べ</p>
+        <p>英語と世界の暮らしの資料集</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">06</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-arcade/">
         <h3>English Arcade</h3>
-        <p>英単語・英語表現の練習ゲーム</p>
+        <p>ゲームで英語を練習</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">07</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-test/">
         <h3 lang="en">English Test</h3>
-        <p>高校入試の英語模試・学校別の英語対策と弱点対策</p>
+        <p>高校入試の英語対策</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">08</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-speech/">
         <h3 lang="en">English Speech Studio</h3>
-        <p>スピーチコンテストに向けた原稿づくり・録音・質疑応答</p>
+        <p>英語スピーチの原稿と練習</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">09</span><span class="route-line"></span></span>
       </a></li>
     </ul>

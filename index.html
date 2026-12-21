@@ -49,6 +49,7 @@
     ul {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
       gap: clamp(.35rem, 1vw, .75rem);
       margin: 0;
       padding: 0;
@@ -67,8 +68,7 @@
       color: var(--ink);
       text-decoration: none;
     }
-    li:first-child a, li a:hover { background: var(--ink); color: var(--paper); }
-    li:first-child a:hover { border-color: var(--ink-soft); background: var(--ink-soft); }
+    li a:hover { background: var(--ink); color: var(--paper); }
     a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     li h3 {
       margin: 0;
@@ -87,7 +87,7 @@
       text-align: center;
       font: 400 .9rem/1.32 var(--display);
     }
-    li:first-child .tile-number, li a:hover .tile-number { background: var(--paper); color: var(--ink); }
+    li a:hover .tile-number { background: var(--paper); color: var(--ink); }
     .route-line { display: block; height: 1rem; flex: 1 1 auto; min-width: .9rem; position: relative; }
     .route-line::before {
       content: "";
@@ -111,17 +111,25 @@
     @media (max-width: 700px) {
       .wrap { width: calc(100% - 1.25rem); }
       ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      li:last-child { grid-column: 1 / -1; }
-      li a { min-height: 5.5rem; border-width: 2px; }
+      header { padding-block: .4rem; }
+      main { padding-block: .4rem; }
+      h2 { margin-bottom: .3rem; }
+      li a { min-height: 5.5rem; border-width: 2px; padding: .28rem .4rem; gap: .12rem; }
+      .tile-route { padding-top: .12rem; }
+      .tile-route .route-line { height: .8rem; }
       li h3 { font-size: clamp(.94rem, 3.7vw, 1.45rem); }
-      li p { font-size: .8125rem; line-height: 1.35; }
-      .tile-number { min-width: 2rem; padding: .06rem .35rem; font-size: .76rem; }
+      li p { font-size: .8125rem; line-height: 1.25; }
+      .tile-number { min-width: 2rem; padding: 0 .35rem; font-size: .76rem; }
       .mastline .route-line { height: .85rem; }
       .mastline .route-line::after { width: .62rem; height: .62rem; }
       .mastline .route-line::before { top: calc(50% - 3px); height: 6px; }
     }
     @media (max-width: 18rem) {
       ul { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (hover: none) {
+      li a:hover { background: var(--paper); color: var(--ink); }
+      li a:hover .tile-number { background: var(--ink); color: var(--paper); }
     }
     @media (forced-colors: active) {
       .tile-number { border: 1px solid currentColor; clip-path: none; }
@@ -161,34 +169,34 @@
         <p>探究・キャリア教育のワークシート</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">02</span><span class="route-line"></span></span>
       </a></li>
+      <li><a href="./career-pathways/">
+        <h3 lang="en">Career Pathways</h3>
+        <p>進路学習・職業調べ・高校比較・面接と作文</p>
+        <span class="tile-route" aria-hidden="true"><span class="tile-number">03</span><span class="route-line"></span></span>
+      </a></li>
       <li><a href="./english-lesson/">
         <h3>Lesson Notes</h3>
         <p>Here We Go! に合わせた授業ノート作成</p>
-        <span class="tile-route" aria-hidden="true"><span class="tile-number">03</span><span class="route-line"></span></span>
-      </a></li>
-      <li><a href="./english-reference/">
-        <h3 lang="en">English Reference</h3>
-        <p>英語の自学資料・アメリカの行事・世界の暮らし比べ</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">04</span><span class="route-line"></span></span>
-      </a></li>
-      <li><a href="./english-arcade/">
-        <h3>English Arcade</h3>
-        <p>英単語・英語表現の練習ゲーム</p>
-        <span class="tile-route" aria-hidden="true"><span class="tile-number">05</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-classroom-tools/">
         <h3 lang="en">English Classroom Tools</h3>
         <p>英語のクイズ・すごろく・授業用ルーレット</p>
+        <span class="tile-route" aria-hidden="true"><span class="tile-number">05</span><span class="route-line"></span></span>
+      </a></li>
+      <li><a href="./english-reference/">
+        <h3 lang="en">English Reference</h3>
+        <p>英語の自学資料・アメリカの行事・世界の暮らし比べ</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">06</span><span class="route-line"></span></span>
+      </a></li>
+      <li><a href="./english-arcade/">
+        <h3>English Arcade</h3>
+        <p>英単語・英語表現の練習ゲーム</p>
+        <span class="tile-route" aria-hidden="true"><span class="tile-number">07</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-test/">
         <h3 lang="en">English Test</h3>
         <p>高校入試の英語模試・学校別の英語対策と弱点対策</p>
-        <span class="tile-route" aria-hidden="true"><span class="tile-number">07</span><span class="route-line"></span></span>
-      </a></li>
-      <li><a href="./career-pathways/">
-        <h3 lang="en">Career Pathways</h3>
-        <p>進路学習・職業調べ・高校比較・面接と作文</p>
         <span class="tile-route" aria-hidden="true"><span class="tile-number">08</span><span class="route-line"></span></span>
       </a></li>
       <li><a href="./english-speech/">

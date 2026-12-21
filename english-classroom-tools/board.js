@@ -12,7 +12,6 @@ function registerPlayers() {
   tokens = positions.map((_, index) => tokens[index] ?? tokenIcons[index % tokenIcons.length]);
   playerSelect.replaceChildren(...positions.map((_, index) => new Option(playerLabel(index), index)));
   syncToken();
-  showTask(0);
   renderBoard();
 }
 byId("board-players").addEventListener("submit", event => {
@@ -25,7 +24,6 @@ function syncToken() {
 }
 playerSelect.addEventListener("change", () => {
   syncToken();
-  showTask(positions[Number(playerSelect.value)]);
   renderBoard();
 });
 tokenSelect.addEventListener("change", () => {
@@ -122,19 +120,10 @@ themeSelect.addEventListener("change", () => {
       ])),
     everydayTasks.at(-1),
   ] : everydayTasks;
-  showTask(positions[Number(playerSelect.value)]);
   byId("board-status").textContent = `Theme: ${themeSelect.selectedOptions[0].textContent}.`;
   renderBoard();
 });
 
-function showTask(place) {
-  const [title, prompt, example] = tasks[place];
-  byId("board-task").hidden = !prompt;
-  byId("board-task-title").textContent = title;
-  byId("board-task-prompt").textContent = prompt;
-  byId("board-task-example").textContent = example;
-  byId("board-task-hint").open = false;
-}
 const exampleDialog = byId("board-example-dialog");
 exampleDialog.addEventListener("keydown", event => {
   if (event.key === "Escape") event.stopPropagation();
@@ -216,12 +205,10 @@ byId("roll").addEventListener("click", () => {
   const place = positions[team];
   byId("board-status").textContent = playerLabel(team) + " rolled a " + roll + ". " +
     (place === goal ? "You reached the finish!" : "Space " + place + ": " + tasks[place][0]);
-  showTask(place);
   renderBoard();
 });
 byId("board-reset").addEventListener("click", () => {
   positions.fill(0);
-  showTask(0);
   byId("board-status").textContent = "Everyone is back at Start.";
   renderBoard();
 });

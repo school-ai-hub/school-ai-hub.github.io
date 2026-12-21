@@ -1,0 +1,26 @@
+/* Words and different symbols accompany colour. No flashing or focus-stealing overlay. */
+.gd-game [data-answer="correct"] { --gf-ink:#075a38; --gf-bg:#def6e7; }
+.gd-game [data-answer="retry"] { --gf-ink:#90273e; --gf-bg:#ffedf1; }
+.gd-game [data-answer="partial"] { --gf-ink:#765009; --gf-bg:#fff3cc; }
+.gd-game [data-answer="review"] { --gf-ink:#23518e; --gf-bg:#e8f1ff; }
+.gd-page .gd-game :is(p, li)[data-answer] {
+  background:var(--gf-bg); color:var(--gf-ink);
+  border:2px solid var(--gf-ink); border-inline-start:.35rem solid var(--gf-ink);
+  display:flex; gap:.62rem; align-items:center; padding:.48rem .65rem;
+  min-height:3.1rem; font-weight:800; line-height:1.35;
+}
+.gd-game li[data-answer] + li[data-answer] { margin-block-start:.35rem; }
+.gd-game .gf-mark {
+  flex:none; display:inline-grid; place-items:center;
+  inline-size:1.6rem; block-size:1.6rem; border-radius:50%;
+  font:900 1.18rem/1 system-ui,sans-serif; color:#fff; background:var(--gf-ink);
+}
+.gd-page .gd-game button[data-answer] {
+  background:var(--gf-bg); color:var(--gf-ink); border-color:var(--gf-ink); opacity:1;
+}
+.gd-game button[data-answer]::before {
+  padding-inline-end:.28em; font-weight:950; content:"✓";
+}
+.gd-game button[data-answer="retry"]::before { content:"×"; }
+.gd-game button[data-answer="review"]::before { content:"i"; }
+.gd-game .gp-cross-cell input[aria-invalid="true"] { background:#ffedf1; border-color:#90273e; color:#90273e; }

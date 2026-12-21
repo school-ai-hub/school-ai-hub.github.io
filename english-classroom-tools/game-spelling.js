@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const showResult = window.ClassroomFeedback.set;
 
   const words = new Set(("ant ape apple arm art ask at back bag ball bat bear bed bee bell best bike bird black blue boat book box boy bread bus cake call can cap car card cat chair clap class clean clock cloud coat cold color cook cow cup cut desk dog door draw dry duck ear eat egg end eye face farm fast fish flag fly food foot fox frog fun game gate girl give go gold good green hair hand hat head help hill home hop hot ice jam jar job jump key kid king kite lake leaf leg lemon light like lion log look low map mat milk moon mouse name nest net new night nose note now nut oak old one open owl page pan park pen pet pig pink play pond pot rain read red rest rice ring road rock room rose run sad salt sand sea seat see send ship shoe shop sing sit sky sleep snow sock song star stop sun swim table talk tall tea team ten tent test thin time toe top toy tree try two use van vest walk wall warm wash watch water way wet white wind wing word work yak yellow yes zoo").split(" "));
   const normalize = value => value.trim().toLowerCase();
@@ -20,7 +21,7 @@
   function notice(root) {
     const status = add(root, "p", "", "gd-notice sp-status");
     status.setAttribute("role", "status");
-    return text => { status.textContent = text; };
+    return (text,state) => showResult(status,text,state);
   }
   function board(root, width, name) {
     const div = add(root, "div", null, "sp-grid");
@@ -80,7 +81,7 @@
       button(actions, "Check", () => {
         if (entered.length !== end.length) return status("Fill both spaces first.");
         const assembled = r.across[r.at] + entered.map(i => r.tiles[i]).join("");
-        status(assembled === r.down ? `Well done! ${assembled} crosses ${r.across}.` : "Not yet. Read the clue and try a different order.");
+        status(assembled === r.down ? `Well done! ${assembled} crosses ${r.across}.` : "Not yet. Read the clue and try a different order.",assembled===r.down?"correct":"retry");
       });
       button(actions, "Next round", () => { round = (round + 1) % crossing.length; start(); });
       const status = notice(root);
@@ -141,10 +142,10 @@
         const word=spell().toLowerCase();
         if (word.length<3) return status("Choose at least three letters.");
         if (found.has(word)) return status("You already found that word.");
-        if (!override&&!words.has(word)) return status("That is not in the demo word list. Try another word or ask your teacher.");
+        if (!override&&!words.has(word)) return status("That is not in the demo word list. Try another word or ask your teacher.","review");
         found.add(word);path.length=0;render();
         list.textContent=`Words found (${found.size}): ${[...found].map(showWord).join(", ")}`;
-        status(`Nice find: ${showWord(word)}!`);
+        status(`Nice find: ${showWord(word)}!`,"correct");
       }
       render();
       hint([ `Start in the top left with ${r.sample[0][0].toUpperCase()}.`, `Go right. The first two letters are ${r.sample[0].slice(0,2).toUpperCase()}.` ], r.jp);
@@ -212,7 +213,7 @@
           }
           flush();
         }
-        if(found.length<2||used.size!==occupied.length)return status("Make two or more words. Every tile must be part of a word.");
+        if(found.length<2||used.size!==occupied.length)return status("Make two or more words. Every tile must be part of a word.","retry");
         const checked=new Set([occupied[0]]), queue=[occupied[0]];
         while(queue.length){
           const i=queue.shift(), row=Math.floor(i/5),col=i%5;
@@ -221,10 +222,10 @@
             if(y>=0&&y<5&&x>=0&&x<5&&cells[n]!==null&&!checked.has(n)){checked.add(n);queue.push(n);}
           }
         }
-        if(checked.size!==occupied.length)return status("Join the words so they share a letter.");
+        if(checked.size!==occupied.length)return status("Join the words so they share a letter.","retry");
         const unknown=found.filter(w=>!words.has(w.toLowerCase()));
-        if(unknown.length&&!override)return status(`Check these words: ${unknown.join(", ")}. The demo list is small; a teacher can accept real words.`);
-        status(`Nice crossword: ${found.join(" + ")}!`);
+        if(unknown.length&&!override)return status(`Check these words: ${unknown.join(", ")}. The demo list is small; a teacher can accept real words.`,"review");
+        status(`Nice crossword: ${found.join(" + ")}!`,"correct");
       }
       render();
       const shared=[...r.first].find(ch=>r.second.includes(ch));
@@ -275,15 +276,15 @@
         let points=0;
         boxes.forEach((box,i)=>{
           const value=normalize(box.value), [label,accepted]=r.cats[i];
-          let feedback;
+          let feedback, state="partial";
           if(!value)feedback="Write a word.";
-          else if(!/^[a-z]+(?: [a-z]+)*$/.test(value))feedback="Use English letters.";
-          else if(value[0]!==r.letter.toLowerCase())feedback=`Start with ${r.letter}.`;
-          else if(accepted.includes(value)||override){points++;feedback=`OK: ${value}`;}
-          else feedback="Not in the demo list. Ask your teacher if it fits the category.";
-          add(answer,"li",`${label}: ${feedback}`);
+          else if(!/^[a-z]+(?: [a-z]+)*$/.test(value)){feedback="Use English letters.";state="retry";}
+          else if(value[0]!==r.letter.toLowerCase()){feedback=`Start with ${r.letter}.`;state="retry";}
+          else if(accepted.includes(value)||override){points++;feedback=`OK: ${value}`;state="correct";}
+          else {feedback="Not in the demo list. Ask your teacher if it fits the category.";state="review";}
+          showResult(add(answer,"li"),`${label}: ${feedback}`,state);
         });
-        status(`Score: ${points} / ${boxes.length}.`);
+        status(`Score: ${points} / ${boxes.length}.`,points===boxes.length?"correct":"partial");
       }
       hint([r.guide.join(" "),`Try these starts: ${r.cats.map(x=>x[1][0].slice(0,2).toUpperCase()).join(" / ")}.`],r.jp);
     }
@@ -329,10 +330,10 @@
       function save(override){
         const word=normalize(box.value), last=chain.at(-1).at(-1);
         if(!alpha(word)||word.length<2)return status("Type an English word with at least two letters.");
-        if(word[0]!==last)return status(`Your word needs to start with ${last.toUpperCase()}.`);
+        if(word[0]!==last)return status(`Your word needs to start with ${last.toUpperCase()}.`,"retry");
         if(chain.includes(word))return status("That word is already in the chain.");
-        if(!words.has(word)&&!override)return status("Not in the demo word list. Try a different word or ask your teacher.");
-        chain.push(word);box.value="";render();status(`Good link! ${chain.length-1} ${chain.length===2?"word":"words"} added.`);
+        if(!words.has(word)&&!override)return status("Not in the demo word list. Try a different word or ask your teacher.","review");
+        chain.push(word);box.value="";render();status(`Good link! ${chain.length-1} ${chain.length===2?"word":"words"} added.`,"correct");
       }
       render();
     }

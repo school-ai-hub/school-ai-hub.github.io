@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const showResult = window.ClassroomFeedback.set;
   function el(tag, text, cls) {
     const n = document.createElement(tag);
     if (text !== undefined && text !== null) n.textContent = text;
@@ -89,7 +90,7 @@
         fields.forEach((f,k)=>{const val=f.value, ok=val===cells.get(k).letter; if(val)filled++;if(ok)right++;
           f.classList.toggle('gp-good',ok);if(val&&!ok)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');
         });
-        feedback.textContent=right===fields.size?'Well done! All letters are right.':right+' letters are right. '+(filled<fields.size?'Fill in the empty spaces.':'Look at the marked letters and try again.');
+        showResult(feedback,right===fields.size?'Well done! All letters are right.':right+' letters are right. '+(filled<fields.size?'Fill in the empty spaces.':'Look at the marked letters and try again.'),right===fields.size?'correct':right||filled<fields.size?'partial':'retry');
       });
       hint(['Across goes right. Down goes down. Start where you see the clue number.',words.map(([w],i)=>(i+1)+'. '+w[0]+'…').join('  ')],words.map((item,i)=>(i+1)+'. '+item[5]).join(' / '));
       root.replaceChildren(title,el('p','Read each clue. Put one letter in each space.'),board,clues,bar(check),feedback,resetControls(()=>{round=(round+1)%cross.length;paint(true);},()=>paint(true)));
@@ -116,22 +117,22 @@
       const key=(r,c)=>r+','+c;
       function select(r,c){
         const current=buttons.get(key(r,c));
-        if(!first){first=[r,c];current.classList.add('gp-picked');current.setAttribute('aria-pressed','true');feedback.textContent='Now choose the last letter.';return;}
+        if(!first){first=[r,c];current.classList.add('gp-picked');current.setAttribute('aria-pressed','true');showResult(feedback,'Now choose the last letter.');return;}
         const [a,b]=first;
         const prev=buttons.get(key(a,b)); prev.classList.remove('gp-picked');prev.setAttribute('aria-pressed','false');first=null;
         const dr=r-a,dc=c-b, len=Math.max(Math.abs(dr),Math.abs(dc));
-        if(!len){feedback.textContent='Selection cleared. Choose a new first letter.';return;}
-        if(dr&&dc&&Math.abs(dr)!==Math.abs(dc)){feedback.textContent='Choose a straight line. Try again.';return;}
+        if(!len){showResult(feedback,'Selection cleared. Choose a new first letter.');return;}
+        if(dr&&dc&&Math.abs(dr)!==Math.abs(dc)){showResult(feedback,'Choose a straight line. Try again.','retry');return;}
         const line=Array.from({length:len+1},(_,i)=>[a+i*Math.sign(dr),b+i*Math.sign(dc)]);
         const text=line.map(([x,y])=>rows[x][y]).join('');
         const item=words.find(([w])=>w===text||w===[...text].reverse().join(''));
-        if(!item){feedback.textContent='That is not a word on this list. Try again.';return;}
+        if(!item){showResult(feedback,'That is not a word on this list. Try again.','retry');return;}
         const [word]=item;
-        if(found.has(word)){feedback.textContent='You found '+word+' already.';return;}
+        if(found.has(word)){showResult(feedback,'You found '+word+' already.');return;}
         found.add(word);
         line.forEach(([x,y])=>buttons.get(key(x,y)).classList.add('gp-found'));
         labels.get(word).textContent=word+' ✓';
-        feedback.textContent=found.size===words.length?'Well done! You found all the words.':'You found '+word+'! '+(words.length-found.size)+' left.';
+        showResult(feedback,found.size===words.length?'Well done! You found all the words.':'You found '+word+'! '+(words.length-found.size)+' left.','correct');
       }
       rows.forEach((row,r)=>[...row].forEach((ch,c)=>{
         const n=btn(ch,()=>select(r,c)); n.setAttribute('aria-label',ch+', row '+(r+1)+', column '+(c+1));n.setAttribute('aria-pressed','false');buttons.set(key(r,c),n);board.append(n);
@@ -186,7 +187,9 @@
           form(guess,()=>{const v=clean(guess.value);if(!v){status.textContent='Write a guess first.';return;}last=v;swap('answer');},'Check Guess'),bar(btn('See Answer',()=>swap('answer')))];
       }else{
         hint(['Read the word aloud.', 'Make a short sentence with the word.'], '単語を声に出して読み、短い文を作ってみましょう。');
-        body=[el('p',last===data.word?'You got it!':last?'Good try. Here is the answer.':'Here is the answer.'),el('p',data.word.toUpperCase(),'gp-secret'),resetControls(next,restart)];
+        const result=el('p');
+        showResult(result,last===data.word?'You got it!':last?'Good try. Here is the answer.':'Here is the answer.',last===data.word?'correct':last?'retry':'review');
+        body=[result,el('p',data.word.toUpperCase(),'gp-secret'),resetControls(next,restart)];
       }
       root.replaceChildren(title,...body,status);
       if(moveFocus)title.focus();
@@ -223,15 +226,15 @@
             if(data.targets.includes(word)){
               picked.add(word); choice.textContent='✓ '+word;choice.setAttribute('aria-disabled','true');choice.classList.add('gp-good');
               if(picked.size===3){
-                report.textContent=scoreMessage();
+                showResult(report,scoreMessage(),'correct');
                 for(const tile of board.children)tile.setAttribute('aria-disabled','true');
-              }else report.textContent='Nice! '+picked.size+' of 3 found.';
-            }else {wrong++;report.textContent=word+' does not fit this clue. Try again.';}
+              }else showResult(report,'Nice! '+picked.size+' of 3 found.','correct');
+            }else {wrong++;showResult(report,word+' does not fit this clue. Try again.','retry');}
           });
           if(picked.has(word))choice.classList.add('gp-good');
           choice.setAttribute('aria-disabled',String(picked.has(word)||won));board.append(choice);
         });
-        report.textContent=status||(won?scoreMessage():picked.size+' of 3 found.');
+        showResult(report,status||(won?scoreMessage():picked.size+' of 3 found.'),won?'correct':'');
         hint(data.hints,data.jp);
         root.replaceChildren(title,first,el('p','Clue: '+data.clue+' · 3 words','gp-secret'),board,report,bar(keyBtn),controls);
       }

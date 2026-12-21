@@ -1,6 +1,7 @@
 /* Original classroom sample rounds. No external assets or word lists. */
 (() => {
   'use strict';
+  const showResult = window.ClassroomFeedback.set;
 
   const clueRounds = [
     { word: 'library', blocked: ['book', 'read', 'school'], help: ['Start with: “It is a place.”', 'What can you do there? Try: “You can ___ there.”'], ja: 'どんな場所か、そこで何ができるかを英語で説明してみよう。' },
@@ -90,7 +91,7 @@
       let scored = false;
       const counter = element('p', '', 'gd-notice');
       counter.setAttribute('role', 'status');
-      const update = () => { counter.textContent = 'Round ' + (index + 1) + ' / ' + config.rounds.length + ' · Points: ' + points; };
+      const update = () => showResult(counter, (scored ? 'Correct! ' : '') + 'Round ' + (index + 1) + ' / ' + config.rounds.length + ' · Points: ' + points, scored ? 'correct' : '');
       update();
       const secret = element('div', '', 'gd-notice');
       secret.id = 'gd-speaking-secret';
@@ -110,7 +111,8 @@
         points++;
         update();
         mark.setAttribute('aria-disabled', 'true');
-        mark.textContent = 'Correct ✓';
+        mark.textContent = 'Correct';
+        mark.dataset.answer = 'correct';
       });
       const restart = action(index === config.rounds.length - 1 ? 'Play Again' : 'Next Round', () => {
         if (index === config.rounds.length - 1) { index = 0; points = 0; }
@@ -153,7 +155,7 @@
       let focusButton;
       for (const [key, label] of traits) {
         const ask = action('Do they have ' + label + '?', () => {
-          status.textContent = 'Do they have ' + label + '? ' + (target[key] ? 'Yes, they do.' : 'No, they don’t.');
+          showResult(status, 'Do they have ' + label + '? ' + (target[key] ? 'Yes, they do.' : 'No, they don’t.'));
           ask.setAttribute('aria-pressed', 'true');
         });
         ask.setAttribute('aria-pressed', 'false');
@@ -176,9 +178,9 @@
       guessLabel.append(guess);
       controls.append(guessLabel, action('Check Guess', () => {
         if (guess.value === target.name) {
-          status.textContent = 'Correct! It’s ' + target.name + '.';
+          showResult(status, 'Correct! It’s ' + target.name + '.', 'correct');
         } else {
-          status.textContent = 'Not yet. Ask another question and try again.';
+          showResult(status, 'Not yet. Ask another question and try again.', 'retry');
         }
       }), action(round === mysteryPeople.length - 1 ? 'Play Again' : 'Next Round', () => {
         round = (round + 1) % mysteryPeople.length;

@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const showResult = window.ClassroomFeedback.set;
   const rounds = {
     taboo: [
       {lead:"It is cold and sweet. It can melt.", options:["ice cream","bread","soup"], answer:"ice cream", hint:"You can eat it in a cone.", jp:"暑い日にはとけます。コーンにのせて食べることがあります。"},
@@ -94,7 +95,7 @@
       const reveal = button("Show Answer",() => {
         if (done) return;
         finish(false);
-        status.textContent = "The answer is "+item.answer+".";
+        showResult(status,"The answer is "+item.answer+".","review");
       });
       const finish = correct => {
         done = true;
@@ -102,7 +103,7 @@
         score.textContent="Score: "+points+" / "+set.length;
         for(const b of choices.children) {
           b.disabled=true;
-          if (b.dataset.word===item.answer) b.classList.add("solo-correct");
+          if (b.dataset.word===item.answer) b.dataset.answer=correct?"correct":"review";
         }
         reveal.hidden=true;
         if(index===set.length-1){retry.hidden=false; retry.focus({preventScroll:true});}
@@ -113,9 +114,10 @@
           if(done) return;
           if(word===item.answer){
             finish(true);
-            status.textContent="Correct! "+word+".";
+            showResult(status,"Correct! "+word+".","correct");
           } else {
-            status.textContent="Not quite. Try a different word.";
+            showResult(status,"Not quite. Try a different word.","retry");
+            b.dataset.answer="retry";
             b.disabled=true;
             const nextChoice=Array.from(choices.children).find(x=>!x.disabled);
             nextChoice?.focus({preventScroll:true});

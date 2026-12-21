@@ -2,10 +2,6 @@
   "use strict";
   const demos = window.GameDemos ?? {};
   const $ = id => document.getElementById(id);
-  const tags = [
-    ["speaking", "Talk & Guess", ["taboo", "hedbanz", "guesswho", "draw", "oneClue", "wordLinks"]],
-    ["words", "Words & Puzzles", ["crossTiles", "letterGrid", "tileDash", "categoryRace", "crossword", "wordSearch", "wordChain"]],
-  ];
   const settings = {
     "taboo": {
       "rule": "Let only the speaker see the card. Hide it. Give clues in English without saying the answer or the words on the card.",
@@ -73,8 +69,60 @@
       "color": "yellow"
     }
   };
-  const menu = $("gd-menu");
-  const library = $("gd-library");
+  const japaneseCopy = {
+    "taboo": [
+      "使ってはいけない単語を避けて、お題を英語で伝えよう。",
+      "ヒントを出す人だけがお題カードを見ます。カードを隠し、お題そのものやカードに書かれた禁止ワードを使わずに、英語でヒントを出します。"
+    ],
+    "hedbanz": [
+      "「はい・いいえ」で答えられる質問で、自分のお題を当てよう。",
+      "当てる人は画面を見ないようにします。ほかの人にお題カードを見せたら、カードを隠します。当てる人は、英語で「はい・いいえ」で答えられる質問をします。"
+    ],
+    "guesswho": [
+      "質問の答えを手がかりに、だれかを当てよう。",
+      "帽子・めがね・かばんについて「はい・いいえ」で答えられる質問を選びます。答えに合わない人物のカードをタップして候補から外し、残った中から答えを選びます。"
+    ],
+    "draw": [
+      "絵を手がかりに、お題を英語で当てよう。",
+      "絵をかく人だけがお題カードを見ます。カードを隠し、文字や数字を使わずに絵をかきます。ほかの人はお題を英語で答えます。"
+    ],
+    "oneClue": [
+      "英単語一つのヒントを出し合い、お題を当てよう。",
+      "当てる人を一人決めます。ほかの人は、答えを使わずに英単語一つでヒントを書きます。同じヒントは除かれます。お題を隠してから、当てる人に画面を渡します。"
+    ],
+    "wordLinks": [
+      "一つのヒントに合う英単語を三つ見つけよう。",
+      "ヒントを読み、当てはまる英単語を三つタップします。合わない単語を選んでも、もう一度選べます。"
+    ],
+    "crossTiles": [
+      "横の単語と文字を共有して、縦の単語を作ろう。",
+      "横の英単語とヒントを読みます。交わるマスの文字を使い、残りの文字を二つタップして、縦の英単語を完成させます。"
+    ],
+    "letterGrid": [
+      "となり合う文字をつないで英単語を作ろう。",
+      "となり合うマスを順にタップし、3文字以上の英単語を作ります。ななめにも進めますが、一つの単語で同じマスは二度使えません。"
+    ],
+    "tileDash": [
+      "五つの文字で、小さなクロスワードを作ろう。",
+      "文字タイル、空いているマスの順にタップします。五つすべてを使い、二つ以上の英単語が交わるように置きます。できたら答えを確認します。"
+    ],
+    "categoryRace": [
+      "同じ文字で始まる英単語を、テーマごとに考えよう。",
+      "指定された最初の文字を確認し、食べ物・動物・学校にあるものなど、テーマごとにその文字で始まる英単語を一つずつ書きます。"
+    ],
+    "crossword": [
+      "ヒントを読んで、マスに英単語を入れよう。",
+      "ヒントか最初のマスを選びます。英単語を1マスに1文字ずつ入力し、答えを確認します。"
+    ],
+    "wordSearch": [
+      "文字の表から、リストにある英単語を見つけよう。",
+      "リストにある英単語を探し、最初の文字、最後の文字の順にタップします。最初と最後は一直線に並んでいます。"
+    ],
+    "wordChain": [
+      "英単語の最後の文字で、しりとりをしよう。",
+      "前の英単語の最後の文字を見て、その文字で始まる別の英単語を入力します。2文字以上で、すでに出た単語は使えません。"
+    ]
+  };
   const play = $("gd-play");
   const root = $("gd-game");
   const hintList = $("gd-hints");
@@ -86,10 +134,10 @@
   let hintData = [];
   let hintIndex = 0;
   let japaneseText = "";
-  let intro = true;
+  let rulesInJapanese = false;
 
   function offerHints(english, japanese = "") {
-    // Hints are plain text. Do not put Japanese in the rendered page until the last click.
+    // Do not render the Japanese hint until the learner requests it after the English hints.
     hintData = Array.isArray(english) ? english.filter(Boolean) : [];
     hintIndex = 0;
     japaneseText = japanese;
@@ -126,63 +174,52 @@
     japaneseBtn.textContent = opening ? "Hide Japanese help" : "Japanese help";
   });
 
-  for (const [group, label, ids] of tags) {
-    const section = document.createElement("section");
-    section.className = "gd-collection";
-    section.setAttribute("aria-labelledby", "gd-group-" + group);
-    const title = document.createElement("h2");
-    title.id = "gd-group-" + group;
-    title.textContent = label;
-    const list = document.createElement("ul");
-    list.className = "gd-cards";
-    for (const id of ids) {
-      const game = demos[id];
-      if (!game) continue;
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = "#" + id;
-      link.dataset.game = id;
-      link.dataset.color = settings[id].color;
-      const name = document.createElement("strong");
-      name.textContent = game.title;
-      const desc = document.createElement("span");
-      desc.textContent = game.desc;
-      link.append(name, desc);
-      item.append(link);
-      list.append(item);
-    }
-    section.append(title, list);
-    menu.append(section);
+  const ruleLanguage = $("gd-rule-language");
+  function renderInstructions() {
+    const game = demos[current];
+    const [descriptionJa, ruleJa] = japaneseCopy[current];
+    const rules = $("gd-instructions");
+    const description = $("gd-description");
+    description.lang = rules.lang = rulesInJapanese ? "ja" : "en";
+    description.textContent = rulesInJapanese ? descriptionJa : game.desc;
+    $("gd-rule-title").textContent = rulesInJapanese ? "遊び方" : "How to Play";
+    $("gd-rule").textContent = rulesInJapanese ? ruleJa : settings[current].rule;
+    ruleLanguage.lang = rulesInJapanese ? "en" : "ja";
+    ruleLanguage.textContent = rulesInJapanese ? "Read in English" : "日本語で読む";
   }
+  ruleLanguage.addEventListener("click", () => {
+    if (!current) return;
+    rulesInJapanese = !rulesInJapanese;
+    renderInstructions();
+    $("gd-instructions").open = true;
+  });
+
   function route() {
     const id = location.hash.slice(1);
-    const game = Object.hasOwn(demos, id) ? demos[id] : null;
-    const last = current;
-    if (!intro && last === (game ? id : null)) return;
+    if (!Object.hasOwn(demos, id) || !Object.hasOwn(settings, id)) {
+      stopClock();
+      location.replace("./");
+      return;
+    }
+    if (current === id) return;
     if (typeof cleanup === "function") cleanup();
-    cleanup = undefined;
-    current = game ? id : null;
+    current = id;
+    const game = demos[id];
     root.replaceChildren();
     offerHints([]);
-    library.hidden = Boolean(game);
-    play.hidden = !game;
-    resetClock(game ? settings[id].seconds : Number(duration.value));
-    if (game) {
-      play.dataset.color = settings[id].color;
-      $("gd-rule").textContent = settings[id].rule;
-      $("gd-instructions").open = true;
-      $("gd-label").textContent = game.group === "speaking" ? "TALK & GUESS" : "WORDS & PUZZLES";
-      $("gd-title").textContent = game.title;
-      $("gd-description").textContent = game.desc;
-      cleanup = game.mount({root, hint: offerHints});
-      $("gd-title").focus({preventScroll: true});
-      window.scrollTo(0, 0);
-    } else if (!intro) {
-      const link = last && menu.querySelector('[data-game="' + last + '"]');
-      (link || $("gd-heading")).focus();
-    }
-    intro = false;
+    resetClock(settings[id].seconds);
+    play.dataset.color = settings[id].color;
+    play.hidden = false;
+    rulesInJapanese = false;
+    renderInstructions();
+    $("gd-instructions").open = true;
+    $("gd-label").textContent = game.group === "speaking" ? "TALK & GUESS" : "WORDS & PUZZLES";
+    $("gd-title").textContent = game.title;
+    cleanup = game.mount({root, hint: offerHints});
+    $("gd-title").focus({preventScroll: true});
+    window.scrollTo(0, 0);
   }
+
   const clock = $("gd-clock");
   const time = $("gd-time");
   const duration = $("gd-duration");

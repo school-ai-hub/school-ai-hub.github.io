@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="./style.css?v=20261209b">
 <link rel="stylesheet" href="./theme.css?v=20261203">
 <link rel="stylesheet" href="./games.css?v=20261221b">
-<link rel="stylesheet" href="./classroom-grid.css?v=20261221b">
+<link rel="stylesheet" href="./classroom-grid.css?v=20261221c">
 <link rel="stylesheet" href="./game-spelling.css?v=20261221">
 <link rel="stylesheet" href="./game-puzzles.css?v=20261221">
 <script defer src="./game-speaking.js?v=20261221"></script>
 <script defer src="./game-spelling.js?v=20261221b"></script>
 <script defer src="./game-puzzles.js?v=20261221"></script>
-<script defer src="./games.js?v=20261221b"></script>
+<script defer src="./games.js?v=20261221c"></script>
 </head>
 <body>
 <div class="wrap">
@@ -26,20 +26,16 @@
     <button type="button" id="gd-present" aria-pressed="false">Full Screen</button>
   </header>
   <main id="gd-main">
-    <div id="gd-library">
-      <p class="gd-kicker">CLASSROOM TOOLS / SAMPLE GAMES</p>
-      <h1 id="gd-heading" tabindex="-1">English Games</h1>
-      <p>Try a short game. Start in English. Use a hint if you get stuck.</p>
-      <div id="gd-menu"></div>
-      <noscript><p>Turn on JavaScript to play.</p></noscript>
-    </div>
+    <noscript><p>Turn on JavaScript to play.</p></noscript>
     <div id="gd-play" hidden>
-      <a class="back gd-all-games" href="#" id="gd-back">← Game List</a>
       <p class="gd-kicker" id="gd-label"></p>
       <h1 id="gd-title" tabindex="-1"></h1>
-      <p id="gd-description"></p>
+      <div class="gd-description-row">
+        <p id="gd-description"></p>
+        <button type="button" id="gd-rule-language" aria-controls="gd-description gd-instructions" lang="ja">日本語で読む</button>
+      </div>
       <details id="gd-instructions" class="gd-instructions" open>
-        <summary>How to Play</summary>
+        <summary id="gd-rule-title">How to Play</summary>
         <p id="gd-rule"></p>
       </details>
       <div id="gd-clock" class="gd-clock" data-state="ready">

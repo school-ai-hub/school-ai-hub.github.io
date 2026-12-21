@@ -66,3 +66,15 @@
 .gd-page .gd-head { padding-top:.2rem; }
 .gd-page #gd-description { margin:.35rem 0; }
 .gd-page .gd-help #gd-help-title { display:block; }
+/* Keep the three-column layout, with larger, consistently numbered targets. */
+.ct-home { max-width:72rem; }
+.ct-tile { min-height:5.45rem; padding:.5rem .7rem; row-gap:.2rem; }
+.ct-tile strong { font-size:clamp(.89rem, 2.2vw, 1.24rem); }
+.ct-number { font-size:.74rem; font-variant-numeric:tabular-nums; }
+.gd-description-row { display:flex; align-items:center; gap:.35rem .85rem; flex-wrap:wrap; }
+.gd-description-row #gd-description { flex: 1 1 13rem; }
+.gd-description-row button { flex:none; padding-inline:.62rem; background:var(--ct-base); }
+@media (max-width:620px) {
+  .ct-tile { min-height:4.7rem; padding:.36rem .27rem .36rem .38rem; }
+  .ct-number { font-size:.7rem; }
+}

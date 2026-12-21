@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try 13 short English games with step-by-step hints.">
+<meta name="theme-color" content="#f6f8fa">
+<title>English Games | English Classroom Tools</title>
+<link rel="icon" href="./favicon.svg?v=20261203" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=20261209b">
+<link rel="stylesheet" href="./theme.css?v=20261203">
+<link rel="stylesheet" href="./games.css?v=20261221">
+<link rel="stylesheet" href="./game-spelling.css?v=20261221">
+<link rel="stylesheet" href="./game-puzzles.css?v=20261221">
+<script defer src="./game-speaking.js?v=20261221"></script>
+<script defer src="./game-spelling.js?v=20261221"></script>
+<script defer src="./game-puzzles.js?v=20261221"></script>
+<script defer src="./games.js?v=20261221"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="tool-page gd-page">
+  <header class="gd-head">
+    <a class="back" href="./">← All Tools</a>
+    <button type="button" id="gd-present" aria-pressed="false">Full Screen</button>
+  </header>
+  <main id="gd-main">
+    <div id="gd-library">
+      <p class="gd-kicker">CLASSROOM TOOLS / SAMPLE GAMES</p>
+      <h1 id="gd-heading" tabindex="-1">English Games</h1>
+      <p>Try a short game. Start in English. Use a hint if you get stuck.</p>
+      <div id="gd-menu"></div>
+      <noscript><p>Turn on JavaScript to play.</p></noscript>
+    </div>
+    <div id="gd-play" hidden>
+      <a class="back" href="#" id="gd-back">← All Games</a>
+      <p class="gd-kicker" id="gd-label"></p>
+      <h1 id="gd-title" tabindex="-1"></h1>
+      <p id="gd-description"></p>
+      <button type="button" id="gd-help-jump" class="gd-help-jump" hidden>Go to Hints ↓</button>
+      <div class="gd-layout">
+        <section class="gd-game" id="gd-game" aria-label="Play the game"></section>
+        <aside class="gd-help" id="gd-help" aria-labelledby="gd-help-title" hidden>
+          <h2 id="gd-help-title" tabindex="-1">Need a hint?</h2>
+          <p class="gd-tip">Try it first. Open one hint at a time.</p>
+          <ol id="gd-hints" aria-live="polite"></ol>
+          <div class="gd-actions">
+            <button type="button" id="gd-hint-next" aria-controls="gd-hints">Show a hint</button>
+            <button type="button" id="gd-hint-jp" aria-controls="gd-japanese" aria-expanded="false" hidden>Japanese help</button>
+          </div>
+          <p id="gd-japanese" lang="ja" hidden></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</body>
+</html>

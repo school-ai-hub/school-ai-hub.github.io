@@ -14,7 +14,7 @@
       "color": "blue"
     },
     "guesswho": {
-      "rule": "Ask a yes/no question about the hat, glasses, or bag. Cross out people who do not match. Choose the mystery person.",
+      "rule": "Ask a yes/no question about the hat, glasses, bag, or scarf. Cross out people who do not match. Choose the mystery person.",
       "seconds": 90,
       "color": "purple"
     },
@@ -80,7 +80,7 @@
     ],
     "guesswho": [
       "質問の答えを手がかりに、だれかを当てよう。",
-      "帽子・めがね・かばんについて「はい・いいえ」で答えられる質問を選びます。答えに合わない人物のカードをタップして候補から外し、残った中から答えを選びます。"
+      "帽子・めがね・かばん・マフラーについて「はい・いいえ」で答えられる質問を選びます。答えに合わない人物のカードをタップして候補から外し、残った中から答えを選びます。"
     ],
     "draw": [
       "絵を手がかりに、お題を英語で当てよう。",
@@ -469,7 +469,7 @@
     $("gd-instructions").open = true;
     $("gd-label").textContent = game.group === "speaking" ? "TALK & GUESS" : "WORDS & PUZZLES";
     $("gd-title").textContent = game.title;
-    $("gd-title-icon").setAttribute("href","./classroom-icons.svg?v=20261221d#"+id);
+    $("gd-title-icon").setAttribute("href","./classroom-icons.svg?v=20261222#"+id);
     mountGame();
     $("gd-title").focus({preventScroll: true});
     window.scrollTo(0, 0);

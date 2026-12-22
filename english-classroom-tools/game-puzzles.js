@@ -46,6 +46,13 @@
       ['PIG', 0, 1, 'Down', 'A farm animal that says “oink”.', 'ブタ'],
       ['SUN', 1, 2, 'Down', 'It is bright in the sky in the day.', '太陽'],
     ],
+    [["BREAD",0,0,"Across","Food made from flour.","パン"],["WEB",-2,0,"Down","A thin net made by a spider.","クモの巣"],["DOG",0,4,"Down","A pet that barks.","イヌ"]],
+    [["TRAIN",0,0,"Across","A vehicle that moves on tracks.","電車"],["CAT",-2,0,"Down","A pet that says meow.","ネコ"],["NET",0,4,"Down","You can catch fish with it.","網"]],
+    [["PIANO",0,0,"Across","A musical instrument with black and white keys.","ピアノ"],["CUP",-2,0,"Down","You drink from it.","カップ"],["OWL",0,4,"Down","A bird that often hunts at night.","フクロウ"]],
+    [["LEMON",0,0,"Across","A sour yellow fruit.","レモン"],["BELL",-3,0,"Down","It rings to make a sound.","ベル"],["NEST",0,4,"Down","A bird may lay eggs in it.","巣"]],
+    [["SHEEP",0,0,"Across","A farm animal with wool.","ヒツジ"],["BUS",-2,0,"Down","A vehicle that carries many people.","バス"],["PIG",0,4,"Down","A farm animal that says oink.","ブタ"]],
+    [["CLOUD",0,0,"Across","Water droplets or ice crystals in the sky.","雲"],["MUSIC",-4,0,"Down","Sounds arranged into songs or tunes.","音楽"],["DOG",0,4,"Down","A pet that barks.","イヌ"]],
+    [["MUSIC",0,0,"Across","Sounds arranged into songs or tunes.","音楽"],["JAM",-2,0,"Down","Sweet fruit spread on bread.","ジャム"],["CUP",0,4,"Down","You drink from it.","カップ"]]
   ];
 
   function crossword({root,hint}) {
@@ -102,7 +109,14 @@
   const searches = [
     {title:'Pets and Animals', rows:['CATPX','LIDOE','ACEGM','MRDOG','BIRDY'], words:[['CAT','A pet that says “meow”.','ネコ',[0,0],[0,2]],['DOG','A pet that barks.','イヌ',[3,2],[3,4]],['BIRD','An animal with wings and feathers.','鳥',[4,0],[4,3]]]},
     {title:'Food',rows:['CAKEX','PMLIJ','IRRSU','ZQEGI','ZMLYC','AXTSE'],words:[['CAKE','You may eat it on your birthday.','ケーキ',[0,0],[0,3]],['PIZZA','It is round and often has cheese.','ピザ',[1,0],[5,0]],['JUICE','A drink made from fruit.','ジュース',[1,4],[5,4]]]},
-    {title:'School',rows:['BOOKR','EASKU','PENML','LIXPE','MAPQR'],words:[['BOOK','You read it.','本',[0,0],[0,3]],['PEN','You write with it.','ペン',[2,0],[2,2]],['MAP','It shows where places are.','地図',[4,0],[4,2]],['RULER','It helps you draw straight lines.','定規',[0,4],[4,4]]]}
+    {title:'School',rows:['BOOKR','EASKU','PENML','LIXPE','MAPQR'],words:[['BOOK','You read it.','本',[0,0],[0,3]],['PEN','You write with it.','ペン',[2,0],[2,2]],['MAP','It shows where places are.','地図',[4,0],[4,2]],['RULER','It helps you draw straight lines.','定規',[0,4],[4,4]]]},
+    {"title":"Colors","rows":["PCFGYC","VNNUGL","REDJBU","XRQZLY","KUINUS","NGREEN"],"words":[["RED","A color of ripe strawberries.","赤",[2,0],[2,2]],["BLUE","A color of a clear sky.","青",[2,4],[5,4]],["GREEN","A color of many leaves.","緑",[5,1],[5,5]]]},
+    {"title":"Weather","rows":["NIWCQV","MCWIJJ","PPQSNY","RAINJD","VACOCS","KORWXS"],"words":[["RAIN","Water falling from clouds.","雨",[3,0],[3,3]],["SNOW","White ice crystals that fall in winter.","雪",[2,3],[5,3]],["WIND","Moving air.","風",[0,2],[3,5]]]},
+    {"title":"Family","rows":["MOTHER","QZZYIG","FATHER","SISTER","ANVVBL","WFGBNK"],"words":[["MOTHER","A female parent.","母",[0,0],[0,5]],["FATHER","A male parent.","父",[2,0],[2,5]],["SISTER","A female sibling.","姉・妹",[3,0],[3,5]]]},
+    {"title":"Sports","rows":["RHRNTA","TUQUEH","ZRNQNC","SWIMNH","WFYAIO","ZLWOSR"],"words":[["SWIM","Move through water.","泳ぐ",[3,0],[3,3]],["TENNIS","A sport played with a racket and a net.","テニス",[0,4],[5,4]],["RUN","Move quickly on foot.","走る",[0,0],[2,2]]]},
+    {"title":"At Home","rows":["TDSMJL","ASOOHV","BBAOTG","LYLYRY","ECHAIR","QQFLCS"],"words":[["CHAIR","Something you sit on.","椅子",[4,1],[4,5]],["TABLE","Furniture with a flat top.","机・テーブル",[0,0],[4,0]],["DOOR","You open it to enter a room.","扉",[0,1],[3,4]]]},
+    {"title":"Animals","rows":["LKLYTI","GTQBIZ","LWNTGM","LIONER","FDDGRR","BEARON"],"words":[["LION","A big cat with a mane.","ライオン",[3,0],[3,3]],["TIGER","A big cat with stripes.","トラ",[0,4],[4,4]],["BEAR","A large animal with thick fur.","クマ",[5,0],[5,3]]]},
+    {"title":"Fruit","rows":["PEACHY","OAPPLE","EZOVEH","PWHRMX","MPBNOK","QWEMNN"],"words":[["APPLE","A fruit that can be red or green.","リンゴ",[1,1],[1,5]],["LEMON","A sour yellow fruit.","レモン",[1,4],[5,4]],["PEACH","A soft fruit with fuzzy skin.","モモ",[0,0],[0,4]]]}
   ];
   function wordSearch({root,hint}) {
     let round=0;
@@ -149,6 +163,13 @@
     {word:'apple', hints:['It is a fruit.','It can be red or green. It starts with A.'], jp:'くだものです。赤や緑のものがあります。', example:'fruit', example2:'red'},
     {word:'book', hints:['You can find it in a library.','It has pages. It starts with B.'], jp:'図書館にあります。ページがあります。', example:'pages', example2:'read'},
     {word:'train', hints:['It helps people travel.','It moves on tracks. It starts with T.'], jp:'人を運ぶ乗り物です。線路の上を走ります。', example:'tracks', example2:'station'},
+    {"word":"fish","hints":["It is an animal.","It swims and has fins."],"jp":"水の中をひれで泳ぎます。","example":"water","example2":"fins"},
+    {"word":"pencil","hints":["It is a school thing.","You can erase its marks."],"jp":"書いたものを消しゴムで消せます。","example":"write","example2":"eraser"},
+    {"word":"moon","hints":["It is in the sky.","It can look round at night."],"jp":"夜空に見えます。","example":"night","example2":"sky"},
+    {"word":"cake","hints":["It is sweet.","You may eat it on your birthday."],"jp":"誕生日に食べることがあります。","example":"birthday","example2":"candle"},
+    {"word":"clock","hints":["It is a thing.","It tells you the time."],"jp":"時刻を知る道具です。","example":"time","example2":"wall"},
+    {"word":"dog","hints":["It is an animal.","It says “woof”."],"jp":"ワンワンと鳴く動物です。","example":"pet","example2":"bark"},
+    {"word":"umbrella","hints":["It is a thing.","It keeps rain off your head."],"jp":"雨の日にさします。","example":"rain","example2":"dry"}
   ];
   function oneClue({root,hint}) {
     let round=0, phase='start', clues=[], last='';
@@ -201,6 +222,13 @@
     {clue:'Farm', targets:['cow','pig','horse'], others:['train','apple','hat','moon','bed','pencil'], hints:['Look for animals.', 'One of them gives milk. One says “oink”. You can ride the last one.'], jp:'農場にいる動物を探します。'},
     {clue:'Classroom', targets:['desk','pencil','ruler'], others:['fish','banana','boat','bread','sun','doorbell'], hints:['Look for things students use in class.', 'You sit at one, write with one, and draw lines with one.'], jp:'教室で勉強するときに使う物を探します。'},
     {clue:'Fruit', targets:['apple','banana','grape'], others:['car','cat','shirt','book','egg','desk'], hints:['Look for things that grow on trees or other plants and are often sweet.', 'One can be red, one is long and yellow, and the last grows in bunches.'], jp:'くだものを3つ探します。'},
+    {"clue":"Animals that fly","targets":["eagle","sparrow","bat"],"others":["cat","fish","dog","desk","apple","shoe"],"hints":["They have wings.","Two are birds; the other is a mammal."],"jp":"飛べる動物を探します。"},
+    {"clue":"Winter weather","targets":["snow","ice","frost"],"others":["pencil","banana","shoe","desk","bread","train"],"hints":["Think of cold weather.","Snowflakes, frozen water, and white crystals on cold surfaces."],"jp":"寒い季節に見られるものを選びます。"},
+    {"clue":"Kitchen tools","targets":["spoon","fork","knife"],"others":["shirt","soccer ball","cloud","rabbit","book","shoe"],"hints":["You use them to eat or cut food.","One scoops, one has points, one cuts."],"jp":"食事や調理に使う道具です。"},
+    {"clue":"Vehicles on roads","targets":["car","bus","truck"],"others":["airplane","boat","bicycle helmet","apple","shoes","table"],"hints":["They have wheels and engines.","Think of a family car, public transport and deliveries."],"jp":"道路を走るエンジン付きの乗り物です。"},
+    {"clue":"Things you wear on your feet","targets":["sock","shoe","boot"],"others":["hat","glove","scarf","shirt","desk","clock"],"hints":["They go on your feet.","One is soft cloth, one is everyday footwear, one may cover your ankle."],"jp":"足に身に付けるものです。"},
+    {"clue":"Musical instruments","targets":["piano","guitar","drum"],"others":["desk","clock","apple","bicycle","shoe","train"],"hints":["You make music with them.","Keys, strings and a surface you hit."],"jp":"音楽を演奏する楽器です。"},
+    {"clue":"Places to read and learn","targets":["library","school","classroom"],"others":["shoe","pencil","carrot","guitar","clock","umbrella"],"hints":["They are places, not things.","One lends books; one has students; one is a room for lessons."],"jp":"本を読んだり学んだりする場所です。"}
   ];
   function wordLinks({root,hint}){
     let round=0, keyShown=false, wrong=0, picked=new Set();

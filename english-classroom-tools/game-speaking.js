@@ -6,17 +6,38 @@
   const clueRounds = [
     { word: 'library', blocked: ['book', 'read', 'school'], help: ['Start with: “It is a place.”', 'What can you do there? Try: “You can ___ there.”'], ja: 'どんな場所か、そこで何ができるかを英語で説明してみよう。' },
     { word: 'umbrella', blocked: ['rain', 'wet', 'weather'], help: ['Start with: “It is a thing.”', 'Try: “You hold it over your head.”'], ja: '身に付けるものではなく、頭の上に持つもの。' },
-    { word: 'bicycle', blocked: ['bike', 'ride', 'wheel'], help: ['Start with: “It is a thing.”', 'Try: “You can go to the park on it.”'], ja: 'それを使うと、公園などへ移動できます。' }
+    { word: 'bicycle', blocked: ['bike', 'ride', 'wheel'], help: ['Start with: “It is a thing.”', 'Try: “You can go to the park on it.”'], ja: 'それを使うと、公園などへ移動できます。' },
+    {"word":"clock","blocked":["time","hour","watch"],"help":["It is a thing.","You can see it on a wall. It tells you when class starts."],"ja":"授業の始まりなどを知るために壁にあることがあります。"},
+    {"word":"pizza","blocked":["cheese","food","round"],"help":["It is something you eat.","It often comes in slices in a box."],"ja":"箱に入っていて、切り分けて食べることがあります。"},
+    {"word":"camera","blocked":["photo","picture","take"],"help":["It is a thing.","You use it to save memories of a trip."],"ja":"旅行の思い出を残すために使います。"},
+    {"word":"teacher","blocked":["school","student","teach"],"help":["It is a person.","This person helps you learn new things."],"ja":"新しいことを学ぶのを助けてくれる人です。"},
+    {"word":"beach","blocked":["sea","sand","water"],"help":["It is a place.","People go there in summer. They may build castles."],"ja":"夏に出かけて、お城を作ることもある場所です。"},
+    {"word":"guitar","blocked":["music","play","string"],"help":["It is a thing.","You hold it and use your fingers to make sounds."],"ja":"手に持ち、指を使って音を出します。"},
+    {"word":"hospital","blocked":["doctor","nurse","sick"],"help":["It is a place.","People go there when they need medical help."],"ja":"体の具合が悪いときに助けてもらいに行く場所です。"}
   ];
   const headRounds = [
     { word: 'penguin', picture: '🐧', help: ['Ask a group question: “Am I an animal?”', 'Try: “Can I fly?” or “Can I swim?”'], ja: '動物かどうかを聞いてから、飛べるか、泳げるかを聞いてみよう。' },
     { word: 'banana', picture: '🍌', help: ['Ask: “Am I food?”', 'Try: “Am I a fruit?” or “Am I yellow?”'], ja: '食べ物か、果物か、何色かを順に質問してみよう。' },
-    { word: 'backpack', picture: '🎒', help: ['Ask: “Am I a thing?”', 'Try: “Do students use me?” or “Can you carry me?”'], ja: '学校で使うか、持ち運べるかを質問してみよう。' }
+    { word: 'backpack', picture: '🎒', help: ['Ask: “Am I a thing?”', 'Try: “Do students use me?” or “Can you carry me?”'], ja: '学校で使うか、持ち運べるかを質問してみよう。' },
+    {"word":"elephant","picture":"🐘","help":["Ask: “Am I an animal?”","Try: “Do I have a long nose?”"],"ja":"動物か、鼻が長いかを質問しよう。"},
+    {"word":"pencil","picture":"✏️","help":["Ask: “Am I a school thing?”","Try: “Can you write with me?”"],"ja":"学校の道具か、書くために使うかを質問しよう。"},
+    {"word":"orange","picture":"🍊","help":["Ask: “Am I a fruit?”","Try: “Am I usually orange?”"],"ja":"果物か、オレンジ色かを質問しよう。"},
+    {"word":"soccer ball","picture":"⚽","help":["Ask: “Am I a sports thing?”","Try: “Can you kick me?”"],"ja":"スポーツの道具か、けるものかを質問しよう。"},
+    {"word":"train","picture":"🚆","help":["Ask: “Am I a vehicle?”","Try: “Do I move on tracks?”"],"ja":"乗り物か、線路を走るかを質問しよう。"},
+    {"word":"rabbit","picture":"🐇","help":["Ask: “Am I an animal?”","Try: “Do I have long ears?”"],"ja":"動物か、耳が長いかを質問しよう。"},
+    {"word":"flower","picture":"🌷","help":["Ask: “Am I a plant?”","Try: “Can I grow in a garden?”"],"ja":"植物か、庭で育つかを質問しよう。"}
   ];
   const drawingRounds = [
     { word: 'kite', help: ['It is a toy.', 'It starts with K. It can go up in the sky.'], ja: '風がある日に空に上げるおもちゃです。' },
     { word: 'snowman', help: ['You can make it in winter.', 'It starts with S. You can give it a hat.'], ja: '冬に作るもので、帽子をかぶせることもあります。' },
-    { word: 'apple', help: ['It is a fruit.', 'It starts with A. It can be red or green.'], ja: '赤や緑のものがある果物です。' }
+    { word: 'apple', help: ['It is a fruit.', 'It starts with A. It can be red or green.'], ja: '赤や緑のものがある果物です。' },
+    {"word":"apple","help":["A round fruit with a stem and a leaf.","It can be red or green."],"ja":"赤や緑の果物です。"},
+    {"word":"fish","help":["An oval body, a tail and fins.","It swims in water."],"ja":"水の中を泳ぎます。"},
+    {"word":"house","help":["A roof, walls, a window and a door.","People live in it."],"ja":"人が住む場所です。"},
+    {"word":"cake","help":["A round slice of food with frosting and a candle.","You may eat it on your birthday."],"ja":"誕生日に食べることがあります。"},
+    {"word":"clock","help":["A circle with a long hand and a short hand.","It tells you the time."],"ja":"時刻を知る道具です。"},
+    {"word":"shoe","help":["A piece of footwear with laces and a sole.","You put it on your foot."],"ja":"足にはくものです。"},
+    {"word":"flower","help":["Petals around a center, with a stem and leaves.","It can grow in a garden."],"ja":"庭などに咲く植物です。"}
   ];
 
   function element(tag, text = '', classes = '') {
@@ -135,23 +156,32 @@
     { name: 'Jo', icon: '🎒', glasses: false, hat: false, bag: true },
     { name: 'Lee', icon: '🎩', glasses: true, hat: true, bag: false },
     { name: 'Riley', icon: '🙂', glasses: false, hat: false, bag: false },
-    { name: 'Kim', icon: '🧢', glasses: false, hat: true, bag: true }
+    { name: 'Kim', icon: '🧢', glasses: false, hat: true, bag: true },
+    {"name":"Mia","icon":"🧣","glasses":false,"hat":false,"bag":false,"scarf":true},
+    {"name":"Noah","icon":"🧢","glasses":false,"hat":true,"bag":false,"scarf":true},
+    {"name":"Ava","icon":"👓","glasses":true,"hat":false,"bag":false,"scarf":false},
+    {"name":"Ben","icon":"🎒","glasses":false,"hat":false,"bag":true,"scarf":true},
+    {"name":"Pat","icon":"👓","glasses":true,"hat":false,"bag":true,"scarf":true},
+    {"name":"Kai","icon":"🧢","glasses":false,"hat":true,"bag":true,"scarf":true},
+    {"name":"Emi","icon":"🙂","glasses":true,"hat":true,"bag":false,"scarf":true}
   ];
-  const traits = [['glasses', 'glasses'], ['hat', 'a hat'], ['bag', 'a bag']];
-  const mysteryPeople = [2, 3, 5];
+  const traits = [['glasses', 'glasses'], ['hat', 'a hat'], ['bag', 'a bag'], ['scarf', 'a scarf']];
+  const mysteryPeople = [2, 3, 5, 6, 7, 8, 9, 10, 11, 12];
 
   function whoGame({ root, hint }) {
     let round = 0;
     root.classList.add('gd-stack');
     function render(focus = false) {
       const target = people[mysteryPeople[round]];
+      const roster = round < 3 ? people.slice(0,6) : [target,...people.filter(p=>p!==target).slice((round-3)%5,(round-3)%5+5)];
+      if(round>=3) roster.splice((round*5+1)%6,0,roster.shift());
       const questions = element('div', '', 'gd-actions');
       const board = element('div', '', 'gd-options');
       const status = element('p', 'Choose a question to start.', 'gd-notice');
       status.setAttribute('role', 'status');
       const guess = element('select');
       guess.setAttribute('aria-label', 'Your guess');
-      for (const person of people) guess.append(new Option(person.name, person.name));
+      for (const person of roster) guess.append(new Option(person.name, person.name));
       let focusButton;
       for (const [key, label] of traits) {
         const ask = action('Do they have ' + label + '?', () => {
@@ -162,7 +192,7 @@
         focusButton ??= ask;
         questions.append(ask);
       }
-      for (const person of people) {
+      for (const person of roster) {
         const description = traits.filter(([key]) => person[key]).map(([, label]) => label).join(', ') || 'no extras';
         const card = action(person.icon + ' ' + person.name + ': ' + description, () => {
           const crossed = card.getAttribute('aria-pressed') !== 'true';
@@ -189,8 +219,8 @@
       const roundText = element('p', 'Round ' + (round + 1) + ' / ' + mysteryPeople.length, 'gd-notice');
       root.replaceChildren(element('p', 'Ask about the mystery person. Tap cards to rule them out. Then pick a name and check your guess.'),
         roundText, questions, status, board, controls);
-      hint(['Look at these words: glasses, a hat, a bag.', 'Say: “Do they have ___?” Rule out cards that do not match the answer.'],
-        '帽子・眼鏡・かばんのどれを持っているか質問し、答えと合わない人を消そう。');
+      hint(['Look at these words: glasses, a hat, a bag, a scarf.', 'Say: “Do they have ___?” Rule out cards that do not match the answer.'],
+        '帽子・眼鏡・かばん・マフラーのどれを持っているか質問し、答えと合わない人を消そう。');
       if (focus) focusButton.focus();
     }
     render();

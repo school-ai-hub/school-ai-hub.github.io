@@ -2,7 +2,7 @@
   "use strict";
   const showResult = window.ClassroomFeedback.set;
 
-  const words = new Set(("ant ape apple arm art ask at back bag ball bat bear bed bee bell best bike bird black blue boat book box boy bread bus cake call can cap car card cat chair clap class clean clock cloud coat cold color cook cow cup cut desk dog door draw dry duck ear eat egg end eye face farm fast fish flag fly food foot fox frog fun game gate girl give go gold good green hair hand hat head help hill home hop hot ice jam jar job jump key kid king kite lake leaf leg lemon light like lion log look low map mat milk moon mouse name nest net new night nose note now nut oak old one open owl page pan park pen pet pig pink play pond pot rain read red rest rice ring road rock room rose run sad salt sand sea seat see send ship shoe shop sing sit sky sleep snow sock song star stop sun swim table talk tall tea team ten tent test thin time toe top toy tree try two use van vest walk wall warm wash watch water way wet white wind wing word work yak yellow yes zoo").split(" "));
+  const words = new Set(("ant ape apple arm art ask at back bag ball bat bear bed bee bell best bike bird black blue boat book box boy bread bus cake call can cap car card cat chair clap class clean clock cloud coat cold color cook cow cup cut desk dog door draw dry duck ear eat egg end eye face farm fast fish flag fly food foot fox frog fun game gate girl give go gold good green hair hand hat head help hill home hop hot ice jam jar job jump key kid king kite lake leaf leg lemon light like lion log look low map mat milk moon mouse name nest net new night nose note now nut oak old one open owl page pan park pen pet pig pink play pond pot rain read red rest rice ring road rock room rose run sad salt sand sea seat see send ship shoe shop sing sit sky sleep snow sock song star stop sun swim table talk tall tea team ten tent test thin time toe top toy tree try two use van vest walk wall warm wash watch water way wet white wind wing word work yak yellow yes zoo afternoon airport airplane ambulance autumn backpack basketball beach birthday breakfast brother butterfly camera classroom clothes computer dictionary dinner flower forest friend garden grape guitar hamburger hospital house jacket juice kitchen library lunch mountain museum notebook ocean parents pencil pizza playground potato rabbit restaurant rice river sandwich scarf season sister soccer spring station summer teacher tennis textbook tomato tomorrow uncle umbrella vegetable winter yesterday").split(" "));
   const normalize = value => value.trim().toLowerCase();
   const alpha = value => /^[a-z]+$/.test(value);
   const add = (parent, tag, text, cls) => {
@@ -52,6 +52,13 @@
     {across:"CAT", down:"ANT", at:1, tiles:"TNU", clue:"A tiny insect. It often walks in a line.", jp:"小さなアリ。Aから始めます。"},
     {across:"DOG", down:"OWL", at:1, tiles:"LWB", clue:"A bird with big eyes. It can fly at night.", jp:"夜に飛ぶフクロウ。Oから始めます。"},
     {across:"SUN", down:"SEA", at:0, tiles:"AFE", clue:"A large area of salt water.", jp:"海。Sから始めます。"},
+    {"across":"PEN","down":"PET","at":0,"tiles":"XET","clue":"A pet lives with people.","jp":"ペット。Pから始まります。"},
+    {"across":"MAP","down":"MAN","at":0,"tiles":"NXA","clue":"An adult male person.","jp":"男性。Mから始まります。"},
+    {"across":"BED","down":"BEE","at":0,"tiles":"XEE","clue":"An insect that makes honey.","jp":"ハチ。Bから始まります。"},
+    {"across":"HAT","down":"HEN","at":0,"tiles":"NEX","clue":"A female chicken.","jp":"めんどり。Hから始まります。"},
+    {"across":"PIG","down":"PIN","at":0,"tiles":"XNI","clue":"A small piece of metal with a sharp point.","jp":"ピン。Pから始まります。"},
+    {"across":"TEA","down":"TEN","at":0,"tiles":"XEN","clue":"The number after nine.","jp":"10。Tから始まります。"},
+    {"across":"CUP","down":"COW","at":0,"tiles":"XWO","clue":"A farm animal that says “moo”.","jp":"牛。Cから始まります。"}
   ];
 
   function crossTiles({root, hint}) {
@@ -98,7 +105,14 @@
   const grids = [
     {rows:["CATS","RNDH","OPGE","WTEN"], sample:["cat",[0,1,2]], jp:"左上の C から右に進むと、ねこを表す単語になります。"},
     {rows:["FISH","ROAP","GERD","UNET"], sample:["fish",[0,1,2,3]], jp:"左上の F から横に読むと、魚を表す単語になります。"},
-    {rows:["BOOK","MAPS","TIRE","CANE"], sample:["book",[0,1,2,3]], jp:"左上の B から横に読むと、本を表す単語になります。"}
+    {rows:["BOOK","MAPS","TIRE","CANE"], sample:["book",[0,1,2,3]], jp:"左上の B から横に読むと、本を表す単語になります。"},
+    {"rows":["BIRD","GFSC","SPPW","AFNH"],"sample":["bird",[0,1,2,3]],"jp":"左上から右へ進むと鳥を表す単語になります。"},
+    {"rows":["CAKE","PURO","FBSO","EMPN"],"sample":["cake",[0,1,2,3]],"jp":"左上から右へ進むとケーキを表す単語になります。"},
+    {"rows":["SHIP","CPPP","MLGD","LBIU"],"sample":["ship",[0,1,2,3]],"jp":"左上から右へ進むと船を表す単語になります。"},
+    {"rows":["TREE","MRPG","WRSA","CMUT"],"sample":["tree",[0,1,2,3]],"jp":"左上から右へ進むと木を表す単語になります。"},
+    {"rows":["MILK","DUMR","IGUO","IHEM"],"sample":["milk",[0,1,2,3]],"jp":"左上から右へ進むと牛乳を表す単語になります。"},
+    {"rows":["LION","BTNA","AHSG","DUEB"],"sample":["lion",[0,1,2,3]],"jp":"左上から右へ進むとライオンを表す単語になります。"},
+    {"rows":["RAIN","OFBP","SHOM","NDHE"],"sample":["rain",[0,1,2,3]],"jp":"左上から右へ進むと雨を表す単語になります。"}
   ];
   function letterGrid({root, hint}) {
     let round = 0;
@@ -157,6 +171,13 @@
     {tiles:"NTACT", first:"CAT", second:"ANT", jp:"CAT（ねこ）と ANT（アリ）は A を共通にできます。"},
     {tiles:"WLDOG", first:"DOG", second:"OWL", jp:"DOG（いぬ）と OWL（フクロウ）は O を共通にできます。"},
     {tiles:"YNSKU", first:"SUN", second:"SKY", jp:"SUN（太陽）と SKY（空）は S を共通にできます。"},
+    {"tiles":"TENPE","first":"PEN","second":"PET","jp":"PEN（ペン）と PET（ペット）は P を共通にできます。"},
+    {"tiles":"APMAN","first":"MAP","second":"MAN","jp":"MAP（地図）と MAN（男性）は M を共通にできます。"},
+    {"tiles":"EEDEB","first":"BED","second":"BEE","jp":"BED（ベッド）と BEE（ハチ）は B を共通にできます。"},
+    {"tiles":"HEATN","first":"HAT","second":"HEN","jp":"HAT（帽子）と HEN（めんどり）は H を共通にできます。"},
+    {"tiles":"PNGII","first":"PIG","second":"PIN","jp":"PIG（ブタ）と PIN（ピン）は P を共通にできます。"},
+    {"tiles":"EANET","first":"TEA","second":"TEN","jp":"TEA（お茶）と TEN（10）は T を共通にできます。"},
+    {"tiles":"CPWUO","first":"CUP","second":"COW","jp":"CUP（カップ）と COW（牛）は C を共通にできます。"}
   ];
   function tileDash({root, hint}) {
     let round=0;
@@ -249,7 +270,14 @@
       ["Food",["pizza","pasta","peach","pear","potato","pie","pancake","popcorn","pudding"]],
       ["Animal",["pig","penguin","panda","parrot","pony","puppy","pigeon","panther"]],
       ["Thing at school",["pen","pencil","paper","poster","projector","paint","paintbrush","pencil case"]]],
-      guide:["Think of a round food with cheese.","Think of a farm animal that says oink.","Think of something you write with."],jp:"食べ物：ピザ、動物：ブタ、学校の物：ペン。"}
+      guide:["Think of a round food with cheese.","Think of a farm animal that says oink.","Think of something you write with."],jp:"食べ物：ピザ、動物：ブタ、学校の物：ペン。"},
+    {"letter":"A","cats":[["Food",["apple","avocado","apricot","almond","asparagus"]],["Animal",["ant","ape","alligator","antelope"]],["Thing at school",["atlas","apron","art book","art paper"]]],"guide":["A red or green fruit.","A tiny insect.","A book of maps."],"jp":"食べ物：リンゴ、動物：アリ、学校の物：地図帳。"},
+    {"letter":"C","cats":[["Food",["cake","carrot","cheese","cookie","corn","cabbage","curry","chicken","chocolate","cereal"]],["Animal",["cat","cow","camel","crocodile","crab","cheetah"]],["Thing at school",["chair","clock","chalk","computer","calculator","calendar","crayon","cup"]]],"guide":["A sweet birthday food.","A pet that says meow.","You sit on it."],"jp":"食べ物：ケーキ、動物：ネコ、学校の物：椅子。"},
+    {"letter":"D","cats":[["Food",["donut","date","dumpling","doughnut","duck","dessert"]],["Animal",["dog","duck","deer","dolphin","donkey","dinosaur"]],["Thing at school",["desk","dictionary","door","drum","duster"]]],"guide":["A sweet ring-shaped food.","A pet that barks.","You work at it."],"jp":"食べ物：ドーナツ、動物：イヌ、学校の物：机。"},
+    {"letter":"M","cats":[["Food",["mango","melon","mushroom","meat","milk","muffin","macaroni","mayonnaise"]],["Animal",["monkey","mouse","moose","mole","moth","mosquito"]],["Thing at school",["map","marker","monitor","mat","mirror","microscope"]]],"guide":["A tropical fruit.","An animal that climbs trees.","It shows places."],"jp":"食べ物：マンゴー、動物：サル、学校の物：地図。"},
+    {"letter":"R","cats":[["Food",["rice","radish","raisin","raspberry","ramen","roll","radicchio"]],["Animal",["rabbit","rat","rhino","raccoon","reindeer"]],["Thing at school",["ruler","rubber","recorder","rack","radio"]]],"guide":["A grain often eaten in Japan.","An animal with long ears.","You draw straight lines with it."],"jp":"食べ物：米、動物：ウサギ、学校の物：定規。"},
+    {"letter":"T","cats":[["Food",["tomato","toast","tofu","tuna","turkey","taco","tangerine"]],["Animal",["tiger","turtle","toucan","turkey","toad","tapir"]],["Thing at school",["table","textbook","tablet","tape","tissue","timer"]]],"guide":["A red fruit used in salads.","A big cat with stripes.","A book for a lesson."],"jp":"食べ物：トマト、動物：トラ、学校の物：教科書。"},
+    {"letter":"L","cats":[["Food",["lemon","lettuce","lime","lentil","lamb","lasagna","lollipop"]],["Animal",["lion","lizard","leopard","llama","ladybug","lobster"]],["Thing at school",["light","laptop","locker","lunchbox","lamp","label"]]],"guide":["A sour yellow fruit.","A big cat with a mane.","You can keep your school things in it."],"jp":"食べ物：レモン、動物：ライオン、学校の物：ロッカー。"}
   ];
   function categoryRace({root,hint}) {
     let round=0;
@@ -295,8 +323,15 @@
     {seed:"cat", guide:["tiger","rabbit","tree","egg","goat","train","nest","top","pen","nose","eat","tea"]},
     {seed:"book", guide:["kite","egg","goat","tree","ear","rain","nose","eat","train","net","tea","ant"]},
     {seed:"fish", guide:["hat","tree","egg","goat","toy","yak","kite","ear","rain","nest","top","pen"]},
+    {"seed":"apple","guide":["egg","goat","tree","ear","rain","nest","top","pen","nose","eat","tea"]},
+    {"seed":"dog","guide":["goat","train","notebook","kite","egg","gold","desk","key","yak"]},
+    {"seed":"sun","guide":["net","tea","ant","tree","elephant","tiger","rabbit","train","nest"]},
+    {"seed":"pen","guide":["nose","egg","goat","tree","ear","rain","nest","top","pig"]},
+    {"seed":"milk","guide":["kite","egg","goat","train","notebook","key","yak","king"]},
+    {"seed":"boat","guide":["tiger","rabbit","train","notebook","kite","egg","goat","tree","ear"]},
+    {"seed":"school","guide":["lion","nose","egg","goat","train","notebook","kite","ear","rain","nest"]}
   ];
-  ["tiger","rabbit","goat","train","ear"].forEach(w=>words.add(w));
+  ["tiger","rabbit","goat","train","ear","notebook","elephant","school","pin","hen","man"].forEach(w=>words.add(w));
   function wordChain({root,hint}) {
     let round=0;
     function start() {

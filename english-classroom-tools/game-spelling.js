@@ -3,6 +3,7 @@
   const showResult = window.ClassroomFeedback.set;
 
   const words = new Set(("ant ape apple arm art ask at back bag ball bat bear bed bee bell best bike bird black blue boat book box boy bread bus cake call can cap car card cat chair clap class clean clock cloud coat cold color cook cow cup cut desk dog door draw dry duck ear eat egg end eye face farm fast fish flag fly food foot fox frog fun game gate girl give go gold good green hair hand hat head help hill home hop hot ice jam jar job jump key kid king kite lake leaf leg lemon light like lion log look low map mat milk moon mouse name nest net new night nose note now nut oak old one open owl page pan park pen pet pig pink play pond pot rain read red rest rice ring road rock room rose run sad salt sand sea seat see send ship shoe shop sing sit sky sleep snow sock song star stop sun swim table talk tall tea team ten tent test thin time toe top toy tree try two use van vest walk wall warm wash watch water way wet white wind wing word work yak yellow yes zoo afternoon airport airplane ambulance autumn backpack basketball beach birthday breakfast brother butterfly camera classroom clothes computer dictionary dinner flower forest friend garden grape guitar hamburger hospital house jacket juice kitchen library lunch mountain museum notebook ocean parents pencil pizza playground potato rabbit restaurant rice river sandwich scarf season sister soccer spring station summer teacher tennis textbook tomato tomorrow uncle umbrella vegetable winter yesterday").split(" "));
+  "across action actor actress address adult adventure advice afraid again age ago agree air airplanes airports album alive alligator almond almost alone along already also always am amazing ambulance angry animal animals answer answered answering answers antelope ants any anyone anything apartment apples apricot april apron are arms arrive art artist ask asked asking asks asparagus astronaut ate athlete atlas atlases august autumn avocado away axe babies baby backpack bacon bad badminton bags bake baker balloon bamboo banana bananas band bank baseball basket basketball bat bathroom bathrooms batteries be beach beaches beans bear bears beautiful because become bedroom bedrooms bee beef been bees beetle began begin beginning begins begun behind being believe bell bells below bench best better bicycle bicycles bigger biggest bike bikes bin binder bird birds birthday biscuit bite blackboard blanket blind block blueberry board boats body bone bookcase bookmark books bookshelf boots bored boring bottle bought bowl bowls boxes brain bread break breaking breaks bridge bright bring bringing brings broccoli broke broken brother brought brush buffalo build building builds built bunny burger buses butter butterfly button buttons buy buying buys cabbage cables cage cake calculator calculators calendar calendars calf call called calling calls calm came camel camera camp can canary candy capital caps captain care careful carefully carpenter carried carries carrot carry carrying cars catch catches catching cats caught center cereal chairs chalk chalkboard challenge champion change changed changes changing chargers cheap check cheese cheetah chef cherry chick chicken child children chocolate choose chooses choosing chose chosen cities city classes classroom clean cleaned cleaning cleans clear climate climb clipboard clock clocks close closed closes closing clothes clouds cloudy coach coat coats coconut coffee cold colder college color colors come comes coming common computer computers concert cook cooked cookie cooking cooks cool corn corner correct cost could countries country cousin cover cow crab crayon crayons crazy crocodile crow cry cucumber culture cups cut cute cuts cutting dance danced dancer dances dancing dark date daughter day days dear december decide deep deer degree delicious dentist designer desk desks dictionary did different difficult dinner dinosaur dirty dishes do doctor does dogs doing doll dollar dolphin donkey donut doors doughnut drank draw drawing drawn draws dress drew drink drinking drinks drive driven driver drives driving drop drove drum dry duck duckling dumpling during each eagle earlier early ears earth easiest easily east easy eat eating eats egg eggs eight eighteen eighteenth eighth eighty electric elephant eleven eleventh empty end ended ending ends engineer enjoy enjoyed enjoying enjoys enough eraser erasers evening every exactly example excited exciting exercise expensive explain eyes faces fall fallen falling falls family famous far farmer faster father favorite february feel feeling feels feet fell felt few field fifteen fifteenth fifth fifty find finding finds fine fingers finish finished finishes finishing fire firefighter firetruck first fish fisherman five flag flamingo flew flies floor floors flour flower flowers flown fly flying foggy folder folders follow forest forests forget forgets forgetting forgot forgotten forty found four fourteen fourteenth fourth fox friday friend friendly friends frightening frog front frost fruit full funny future game games garden gardens garlic gave geese gentle get gets getting gift ginger giraffe give gives giving glass glasses globe gloves glue go goal goat goes going goose gorilla got grandfather grandmother grandparents grandson grape grass great grew ground group grow growing grown grows guess guitar gym had hail hallway hamburger hamster hands happy hard hardest has hate hats have having heads healthy hear heart heavy hedgehog hello helmet help helped helpful helping helps hen high higher highlighter hike hint hippo history hit hits hitting hobby holiday homework honey hop hope hopping hops horse hospital hospitals hot hotels hotter hour hours house houses hundred hungry hurt hurting hurts ice idea important impossible ink insect inside interesting is island jacket jackets jaguar jam january jeans jelly jog jogging jogs journalist juice july jump june kangaroo keep keeping keeps kept keyboard keyboards kick kickball kind kitchen kitchens kitten kiwi knee knew knife knives know knowing known knows koala ladybug lakes lamb language laptop large lasagna last late later laugh learn learned learning learns learnt least leave leaves leaving left legs lemon lentil leopard less lesson letter letters lettuce level librarian libraries life lightning like liked likes liking lime line lion lions listen listened listening listens little live lived lives living lizard llama lobster locker lollipop lonely long longer look looked looking looks lose lost loudly love loved loves loving lower lucky lunch lunchbox macaroni machine made magazine magpie mail make makes making manager mango many map maps march marker markers market markets match math matter may maybe mayonnaise meal mean mechanic medal meet meeting meets melon men met metro mice microphone middle might million minute minutes mirror mistake mole moment monday money monkey month months moons moose more morning mosquito most moth mother motorcycle mountain mountains mouse mouths move moved moves movie moving museums mushroom music musician must names near need needed needing needs nervous never next nice nine nineteen nineteenth ninety ninth noodle north noses notebook notebooks nothing noticeboard november numbers nurse oatmeal ocean oceans october octopus office offices often older once one onion only open opened opening opens orange oranges other otter outside over owl paid paint paintbrush painter pair pancake panda panther paper papers parakeet parent parks parrot party pass past pasta pay paying pays peach peanut pear peas pen pencil pencils penguin pens pepper perhaps person pharmacist phones photographer piano picture pictures piece pig pigeon pilot pineapple pizza place plane planets plant plate plates platypus play played player playing plays please plum plumber pocket point police policeman policewoman pony popcorn popular pork possible potato practice pretty price programmer projector projectors proud puddle pumpkin puppy put puts putting puzzle quail question quick quickly quiet quietly quite quiz rabbit rabbits raccoon race radio radish rain rainbow raincoat rainy raisin ramen ran raspberry rat read reader reading reads ready real really reason reindeer remember remembered remembering remembers reporter restaurant restaurants result return reward rhino rice ridden ride rides riding right river rivers road robots rockets rode rooms rooster round rubber rule ruler rulers run running runs safe said sailor salad salmon salt sandwich sang sat saturday sausage saw say saying says scared scarves school schoolbag schools science scientist scissors score screen screens seal season seat second seconds secretary see seeing sees send sending sends sent sentence september serious set sets setting seven seventeen seventeenth seventh seventy shall shampoo share shark sharpener sheep shelf ships shirts shoes shops short shorter should shoulder show shrimp sick side simple sing singer singing sings sister sit sits sitting six sixteen sixteenth sixth sixty skate skateboard ski skip skipping skips skirt sleep sleeping sleeps slept slow slower slowly small smaller smallest smile snail snake sneakers snow snowman snowy soccer socks soft some someone something sometimes songs sorry soup south space sparrow speak speaker speakers speaking speaks special spend spending spends spent spinach spoke sport spring squirrel stairs stamp stand standing stands stapler stars start started starting starts station stay steak sticker stood stop stopped stopping stops store stores stories stormy story strawberry street strong strongest student students studied studies study studying subway suddenly sugar summer sunday sung sunny sunshine sure surprise surprised sushi swam swan sweaters sweet swim swimming swims switch tablet tablets taco take takes taking taller tallest tangerine tape tapir taught taxis teach teacher teachers teaches teaching team teeth television tell telling tells temperature ten tennis tenth textbook textbooks thank theater their them then there these thing think thinking thinks third thirsty thirteen thirteenth thirty those thought thousand three threw through throw throwing thrown throws thunder thursday ticket tickets tiger tigers timer tired tissue toad toast today tofu together told tomato tomorrow tongue took tooth toothpaste tortoise toucan tournament town train trains translator travel trees tried tries trip truck trucks true trust try trying tuesday tuna turkey turn turned turning turns turtle turtles twelfth twelve twentieth twenty two umbrella uncle under understand unhappy uniforms unlucky until use used useful useless uses using usually vans vet victory visit visited visiting visits voice volleyball waffle wait waited waiter waiting waitress waits wake wakes waking walk walked walking walks walls walnut walrus want wanted wanting wants warm warmer was wash washed washes washing wasp watch watched watches watching watermelon weakest wear wearing wears weather wednesday week weekend weeks welcome went were west wet whale where which while whiteboard wide will win window windows windy winning wins winter wish without woke wolf woman women won wonderful words wore work workbook worked worker working works worksheet world worm worn worse worst would write writer writes writing wrong wrote yak yard year years yoghurt yogurt young younger zebra zero".split(" ").forEach(w=>words.add(w));
   const normalize = value => value.trim().toLowerCase();
   const alpha = value => /^[a-z]+$/.test(value);
   const add = (parent, tag, text, cls) => {
@@ -61,12 +62,12 @@
     {"across":"CUP","down":"COW","at":0,"tiles":"XWO","clue":"A farm animal that says “moo”.","jp":"牛。Cから始まります。"}
   ];
 
-  function crossTiles({root, hint}) {
+  function crossTiles({root,hint,progress}) {
     let round = 0;
     function start() {
       root.replaceChildren();
       const r = crossing[round], entered = [];
-      roundLabel(root, round, crossing.length);
+      roundLabel(root, round, crossing.length); progress.visit(round,crossing.length);
       heading(root, r.clue);
       add(root, "p", "Read across. Use one letter from that word to start the word down. Tap two letter tiles.");
       const grid = board(root, 3, "Crossing word board");
@@ -88,9 +89,10 @@
       button(actions, "Check", () => {
         if (entered.length !== end.length) return status("Fill both spaces first.");
         const assembled = r.across[r.at] + entered.map(i => r.tiles[i]).join("");
+        if (assembled===r.down) progress.clear();
         status(assembled === r.down ? `Well done! ${assembled} crosses ${r.across}.` : "Not yet. Read the clue and try a different order.",assembled===r.down?"correct":"retry");
       });
-      button(actions, "Next round", () => { round = (round + 1) % crossing.length; start(); });
+      button(actions, progress.label(round,crossing.length), () => { if (progress.finishIfLast(round,crossing.length)) return; round++; start(); });
       const status = notice(root);
       function redraw() {
         end.forEach((node, i) => { node.textContent = entered[i] === undefined ? "·" : r.tiles[entered[i]]; });
@@ -114,13 +116,13 @@
     {"rows":["LION","BTNA","AHSG","DUEB"],"sample":["lion",[0,1,2,3]],"jp":"左上から右へ進むとライオンを表す単語になります。"},
     {"rows":["RAIN","OFBP","SHOM","NDHE"],"sample":["rain",[0,1,2,3]],"jp":"左上から右へ進むと雨を表す単語になります。"}
   ];
-  function letterGrid({root, hint}) {
+  function letterGrid({root,hint,progress}) {
     let round = 0;
     function start() {
       root.replaceChildren();
       const r = grids[round], letters = r.rows.join(""), path = [], found = new Set();
-      roundLabel(root, round, grids.length);
-      add(root, "p", "Tap nearby letters, even diagonally. Use each square once per word. Find words with at least three letters.");
+      roundLabel(root, round, grids.length); progress.visit(round,grids.length);
+      add(root, "p", "Tap nearby letters, even diagonally. Use each square once per word. Find at least one word with three or more letters. Keep finding more!");
       const grid = board(root, 4, "Letter search board");
       const cells = [...letters].map((ch, i) => {
         const cell = button(grid, ch, () => choose(i), "sp-cell");
@@ -135,9 +137,9 @@
       button(actions, "Add word", () => save(false));
       const teacher = add(root,"details");
       add(teacher,"summary","Teacher check");
-      add(teacher,"p","This demo uses a small word list. A teacher can accept another real English word.");
+      add(teacher,"p","This game uses an offline word list. A teacher can accept another real English word.");
       button(teacher, "Accept current word", () => save(true));
-      button(actions, "Next round", () => { round = (round+1)%grids.length; start(); });
+      button(actions, progress.label(round,grids.length), () => { if (progress.finishIfLast(round,grids.length)) return; round++; start(); });
       const status = notice(root);
       function spell() { return path.map(i=>letters[i]).join(""); }
       function render() {
@@ -156,10 +158,10 @@
         const word=spell().toLowerCase();
         if (word.length<3) return status("Choose at least three letters.");
         if (found.has(word)) return status("You already found that word.");
-        if (!override&&!words.has(word)) return status("That is not in the demo word list. Try another word or ask your teacher.","review");
+        if (!override&&!words.has(word)) return status("That is not in the practice word list. Try another word or ask your teacher.","review");
         found.add(word);path.length=0;render();
         list.textContent=`Words found (${found.size}): ${[...found].map(showWord).join(", ")}`;
-        status(`Nice find: ${showWord(word)}!`,"correct");
+        progress.clear(); status(`Nice find: ${showWord(word)}!`,"correct");
       }
       render();
       hint([ `Start in the top left with ${r.sample[0][0].toUpperCase()}.`, `Go right. The first two letters are ${r.sample[0].slice(0,2).toUpperCase()}.` ], r.jp);
@@ -179,13 +181,13 @@
     {"tiles":"EANET","first":"TEA","second":"TEN","jp":"TEA（お茶）と TEN（10）は T を共通にできます。"},
     {"tiles":"CPWUO","first":"CUP","second":"COW","jp":"CUP（カップ）と COW（牛）は C を共通にできます。"}
   ];
-  function tileDash({root, hint}) {
+  function tileDash({root,hint,progress}) {
     let round=0;
     function start() {
       root.replaceChildren();
       const r=tileRounds[round], letters=[...r.tiles], cells=Array(25).fill(null);
       let selected=null;
-      roundLabel(root,round,tileRounds.length);
+      roundLabel(root,round,tileRounds.length); progress.visit(round,tileRounds.length);
       add(root,"p","Use all five tiles. Make two or more words. Join them in one crossword.");
       add(root,"p","Tap a letter, then tap an empty square. Tap a tile on the board to take it back.");
       const tray=controls(root);
@@ -195,10 +197,10 @@
       const actions=controls(root);
       button(actions,"Check board",()=>check(false));
       button(actions,"Clear board",()=>{cells.fill(null);selected=null;render();});
-      button(actions,"Next round",()=>{round=(round+1)%tileRounds.length;start();});
+      button(actions, progress.label(round,tileRounds.length), () => { if (progress.finishIfLast(round,tileRounds.length)) return; round++; start(); });
       const teacher=add(root,"details");
       add(teacher,"summary","Teacher check");
-      add(teacher,"p","This demo uses a small word list. Check every word before accepting.");
+      add(teacher,"p","This game uses an offline word list. Check every word before accepting.");
       button(teacher,"Accept words on this board",()=>check(true));
       const status=notice(root);
       function render() {
@@ -245,8 +247,8 @@
         }
         if(checked.size!==occupied.length)return status("Join the words so they share a letter.","retry");
         const unknown=found.filter(w=>!words.has(w.toLowerCase()));
-        if(unknown.length&&!override)return status(`Check these words: ${unknown.join(", ")}. The demo list is small; a teacher can accept real words.`,"review");
-        status(`Nice crossword: ${found.join(" + ")}!`,"correct");
+        if(unknown.length&&!override)return status(`Check these words: ${unknown.join(", ")}. The offline list is not exhaustive; a teacher can accept real words.`,"review");
+        progress.clear(); status(`Nice crossword: ${found.join(" + ")}!`,"correct");
       }
       render();
       const shared=[...r.first].find(ch=>r.second.includes(ch));
@@ -279,12 +281,18 @@
     {"letter":"T","cats":[["Food",["tomato","toast","tofu","tuna","turkey","taco","tangerine"]],["Animal",["tiger","turtle","toucan","turkey","toad","tapir"]],["Thing at school",["table","textbook","tablet","tape","tissue","timer"]]],"guide":["A red fruit used in salads.","A big cat with stripes.","A book for a lesson."],"jp":"食べ物：トマト、動物：トラ、学校の物：教科書。"},
     {"letter":"L","cats":[["Food",["lemon","lettuce","lime","lentil","lamb","lasagna","lollipop"]],["Animal",["lion","lizard","leopard","llama","ladybug","lobster"]],["Thing at school",["light","laptop","locker","lunchbox","lamp","label"]]],"guide":["A sour yellow fruit.","A big cat with a mane.","You can keep your school things in it."],"jp":"食べ物：レモン、動物：ライオン、学校の物：ロッカー。"}
   ];
-  function categoryRace({root,hint}) {
+  const moreCategories = {"Food": {"B": "blueberry,blueberries,blackberry,blackberries,bagel,baguette,brownie,burrito,beetroot,bean sprout,baked potato,baked beans,banana bread,bread roll,bok choy", "S": "sweet potato,spinach,salmon,shrimp,squid,scallop,steak,stew,sauce,syrup,sesame seed,soda,smoothie,sour cream,scrambled egg,shortbread,sherbet,sorbet", "P": "pineapple,plum,pepper,peanut,pistachio,pumpkin,parsley,pretzel,pickle,porridge,pork,pea,peas,potato chips,potato salad", "A": "anchovy,almond milk,apple pie,applesauce,artichoke,arugula", "C": "cucumber,coconut,cherry,cauliflower,celery,chickpea,chili,clam,crab,coffee,cream,cracker,croissant,custard,cornflakes,cream cheese", "D": "dried fruit,dragon fruit,dark chocolate,dried apricot,dates", "M": "meatball,mackerel,mustard,mozzarella,mint,marmalade,miso,milkshake,mashed potato", "R": "red bean,rocket,rye,rice cake,rice ball,rice pudding,roasted chicken", "T": "tea,trout,truffle,tomato soup,tomato sauce,tortilla,tea cake", "L": "leek,lychee,liver,lemon cake,lemonade,lemon juice,lobster"}, "Animal": {"B": "boar,beaver,baboon,badger,bison,blackbird,blue whale,blue jay,budgie,bulldog,bloodhound", "S": "salmon,squid,stingray,scorpion,skunk,sloth,starfish,seahorse,swordfish,sparrow,snowy owl", "P": "peacock,pelican,polar bear,porcupine,platypus,pufferfish,pheasant,python", "A": "armadillo,anteater,alpaca,albatross,anchovy", "C": "chicken,chick,crow,caterpillar,centipede,chimpanzee,cobra,canary,chameleon,clam,cockroach,coral", "D": "dove,dingo,dragonfly,damselfly", "M": "meerkat,manta ray,macaw,magpie,mule,mink,millipede", "R": "rooster,rattlesnake,robin,roach,raven", "T": "tortoise,trout,tarantula,termite,tiger shark", "L": "lemming,lemur,lionfish,larva"}, "Thing at school": {"B": "blackboard,bookshelf,bookcase,backpack,basketball,badminton racket,black pen,blue pen,bulletin board,booklet,bucket,broom,badge,bookmark,bottle,book bag", "S": "schoolbag,school bag,school desk,school book,school uniform,sports shoes,stopwatch,student notebook,science book,science kit,sponge,staple,stamp,stool,switch,socket", "P": "pencil sharpener,pencil box,pencil holder,paint brush,paper clip,paperclip,printer,pencil eraser,pouch,pair of scissors,piano,pencil lead,plastic ruler,poster board", "A": "art supplies,audio player,alphabet chart,attendance book,arithmetic book,activity sheet", "C": "clipboard,chalkboard,chalk box,chart,compass,cellphone,cabinet,coat,cubby,camera,charger,computer mouse,computer screen,colored pencil,colour pencil,correction tape,class notebook", "D": "door handle,drawing paper,drawing book,display,desk lamp,dustbin,dustpan,drumstick,digital clock", "M": "mouse,mouse pad,microphone,music book,music stand,math book,microscope,model,map book,measuring tape,mobile phone", "R": "reading book,reference book,ruler rack,rubber band,red pen,reading light,ring binder", "T": "teacher desk,trash can,tissue box,test paper,timetable,tape dispenser,text book,tennis racket,triangle ruler,thumbtack", "L": "lunch box,lunch bag,laptop charger,lesson plan,lab coat,light switch,library book,lead pencil,letter tray,loudspeaker"}};
+  for (const r of races) for (const [label,accepted] of r.cats) {
+    const extra = (moreCategories[label]?.[r.letter] || "").split(",").filter(Boolean);
+    for (const w of extra) if (!accepted.includes(w)) accepted.push(w);
+    for (const w of accepted) if (/^[a-z]+$/.test(w)) words.add(w);
+  }
+  function categoryRace({root,hint,progress}) {
     let round=0;
     function start() {
       root.replaceChildren();
       const r=races[round];
-      roundLabel(root,round,races.length);
+      roundLabel(root,round,races.length); progress.visit(round,races.length);
       heading(root,`Start with ${r.letter}`);
       add(root,"p","Write one English word in each category.");
       const form=add(root,"form",null,"gd-stack");
@@ -294,10 +302,10 @@
       const status=notice(root);
       form.addEventListener("submit",e=>{e.preventDefault();check(false);});
       const actions=controls(root);
-      button(actions,"Next round",()=>{round=(round+1)%races.length;start();});
+      button(actions, progress.label(round,races.length), () => { if (progress.finishIfLast(round,races.length)) return; round++; start(); });
       const teacher=add(root,"details");
       add(teacher,"summary","Teacher check");
-      add(teacher,"p","The list is small. Make sure every word fits its category before accepting.");
+      add(teacher,"p","The offline list is not exhaustive. Make sure every word fits its category before accepting.");
       button(teacher,"Accept valid words",()=>check(true));
       function check(override){
         answer.replaceChildren();
@@ -309,9 +317,10 @@
           else if(!/^[a-z]+(?: [a-z]+)*$/.test(value)){feedback="Use English letters.";state="retry";}
           else if(value[0]!==r.letter.toLowerCase()){feedback=`Start with ${r.letter}.`;state="retry";}
           else if(accepted.includes(value)||override){points++;feedback=`OK: ${value}`;state="correct";}
-          else {feedback="Not in the demo list. Ask your teacher if it fits the category.";state="review";}
+          else {feedback="Not in the practice word list. Ask your teacher if it fits the category.";state="review";}
           showResult(add(answer,"li"),`${label}: ${feedback}`,state);
         });
+        if(points===boxes.length) progress.clear();
         status(`Score: ${points} / ${boxes.length}.`,points===boxes.length?"correct":"partial");
       }
       hint([r.guide.join(" "),`Try these starts: ${r.cats.map(x=>x[1][0].slice(0,2).toUpperCase()).join(" / ")}.`],r.jp);
@@ -332,13 +341,13 @@
     {"seed":"school","guide":["lion","nose","egg","goat","train","notebook","kite","ear","rain","nest"]}
   ];
   ["tiger","rabbit","goat","train","ear","notebook","elephant","school","pin","hen","man"].forEach(w=>words.add(w));
-  function wordChain({root,hint}) {
+  function wordChain({root,hint,progress}) {
     let round=0;
     function start() {
       root.replaceChildren();
       const r=chainRounds[round], chain=[r.seed];
-      roundLabel(root,round,chainRounds.length);
-      add(root,"p","Look at the last letter. Type a new English word that starts with it. Do not repeat a word.");
+      roundLabel(root,round,chainRounds.length); progress.visit(round,chainRounds.length);
+      add(root,"p","Look at the last letter. Type a new English word that starts with it. Do not repeat a word. Add one word to clear the round, then keep going!");
       const path = add(root,"p",null,"sp-current");
       const next = heading(root,"");
       const form = add(root,"form",null,"gd-stack");
@@ -348,10 +357,10 @@
       form.addEventListener("submit", event=>{event.preventDefault();save(false);});
       const actions=controls(root);
       button(actions,"Start again",start);
-      button(actions,"Next round",()=>{ round=(round+1)%chainRounds.length; start(); });
+      button(actions, progress.label(round,chainRounds.length), () => { if (progress.finishIfLast(round,chainRounds.length)) return; round++; start(); });
       const teacher=add(root,"details");
       add(teacher,"summary","Teacher check");
-      add(teacher,"p","A teacher can accept an English word outside this demo’s small word list.");
+      add(teacher,"p","A teacher can accept an English word outside this practice word list.");
       button(teacher,"Accept current word",()=>save(true));
       function render(){
         const letter=chain.at(-1).at(-1);
@@ -367,8 +376,8 @@
         if(!alpha(word)||word.length<2)return status("Type an English word with at least two letters.");
         if(word[0]!==last)return status(`Your word needs to start with ${last.toUpperCase()}.`,"retry");
         if(chain.includes(word))return status("That word is already in the chain.");
-        if(!words.has(word)&&!override)return status("Not in the demo word list. Try a different word or ask your teacher.","review");
-        chain.push(word);box.value="";render();status(`Good link! ${chain.length-1} ${chain.length===2?"word":"words"} added.`,"correct");
+        if(!words.has(word)&&!override)return status("Not in the practice word list. Try a different word or ask your teacher.","review");
+        chain.push(word);box.value="";render();progress.clear();status(`Good link! ${chain.length-1} ${chain.length===2?"word":"words"} added.`,"correct");
       }
       render();
     }

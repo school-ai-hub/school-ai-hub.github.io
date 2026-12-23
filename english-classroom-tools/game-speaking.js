@@ -103,12 +103,12 @@
 
   // The card is not a private screen. The watching role must look away while it is shown.
   function cardGame(ctx, config) {
-    const { root, hint } = ctx;
+    const { root, hint, progress } = ctx;
     let index = 0;
     let points = 0;
     root.classList.add('gd-stack');
     function render(focus = false) {
-      const round = config.rounds[index];
+      const round = config.rounds[index]; progress.visit(index,config.rounds.length);
       let scored = false;
       const counter = element('p', '', 'gd-notice');
       counter.setAttribute('role', 'status');
@@ -129,15 +129,15 @@
       const mark = action('Mark Correct', () => {
         if (scored) return;
         scored = true;
-        points++;
+        points++; progress.clear();
         update();
         mark.setAttribute('aria-disabled', 'true');
         mark.textContent = 'Correct';
         mark.dataset.answer = 'correct';
       });
-      const restart = action(index === config.rounds.length - 1 ? 'Play Again' : 'Next Round', () => {
-        if (index === config.rounds.length - 1) { index = 0; points = 0; }
-        else index++;
+      const restart = action(progress.label(index,config.rounds.length), () => {
+        if(progress.finishIfLast(index,config.rounds.length))return;
+        index++;
         render(true);
       });
       const controls = element('div', '', 'gd-actions');
@@ -168,11 +168,11 @@
   const traits = [['glasses', 'glasses'], ['hat', 'a hat'], ['bag', 'a bag'], ['scarf', 'a scarf']];
   const mysteryPeople = [2, 3, 5, 6, 7, 8, 9, 10, 11, 12];
 
-  function whoGame({ root, hint }) {
+  function whoGame({ root, hint, progress }) {
     let round = 0;
     root.classList.add('gd-stack');
     function render(focus = false) {
-      const target = people[mysteryPeople[round]];
+      const target = people[mysteryPeople[round]]; progress.visit(round,mysteryPeople.length);
       const roster = round < 3 ? people.slice(0,6) : [target,...people.filter(p=>p!==target).slice((round-3)%5,(round-3)%5+5)];
       if(round>=3) roster.splice((round*5+1)%6,0,roster.shift());
       const questions = element('div', '', 'gd-actions');
@@ -186,6 +186,7 @@
       for (const [key, label] of traits) {
         const ask = action('Do they have ' + label + '?', () => {
           showResult(status, 'Do they have ' + label + '? ' + (target[key] ? 'Yes, they do.' : 'No, they don’t.'));
+          ask.textContent = 'Do they have ' + label + '? ' + (target[key] ? 'Yes.' : 'No.');
           ask.setAttribute('aria-pressed', 'true');
         });
         ask.setAttribute('aria-pressed', 'false');
@@ -208,12 +209,13 @@
       guessLabel.append(guess);
       controls.append(guessLabel, action('Check Guess', () => {
         if (guess.value === target.name) {
-          showResult(status, 'Correct! It’s ' + target.name + '.', 'correct');
+          progress.clear(); showResult(status, 'Correct! It’s ' + target.name + '.', 'correct');
         } else {
           showResult(status, 'Not yet. Ask another question and try again.', 'retry');
         }
-      }), action(round === mysteryPeople.length - 1 ? 'Play Again' : 'Next Round', () => {
-        round = (round + 1) % mysteryPeople.length;
+      }), action(progress.label(round,mysteryPeople.length), () => {
+        if(progress.finishIfLast(round,mysteryPeople.length))return;
+        round++;
         render(true);
       }));
       const roundText = element('p', 'Round ' + (round + 1) + ' / ' + mysteryPeople.length, 'gd-notice');

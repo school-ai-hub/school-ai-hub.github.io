@@ -82,11 +82,11 @@
     draw:"Look at the picture. Pick the English word.",
     oneClue:"Read the three clues. Pick the English word."
   };
-  function play(id,{root,hint}) {
+  function play(id,{root,hint,progress}) {
     let index = 0, points = 0;
     const set = rounds[id];
     function draw(focus = false) {
-      const item = set[index];
+      const item = set[index]; progress.visit(index,set.length);
       const heading = make("h2","Round "+(index+1)+" / "+set.length,"solo-heading");
       heading.tabIndex = -1;
       const score = make("p","Score: "+points+" / "+set.length,"solo-score");
@@ -118,7 +118,7 @@
       }
       const next = button("Next Round",() => { index++; draw(true); });
       next.hidden = true;
-      const retry = button("Play Again",() => { index=0; points=0; draw(true); });
+      const retry = button("Finish & Results",() => progress.finish());
       retry.hidden = true;
       const reveal = button("Show Answer",() => {
         if (done) return;
@@ -127,7 +127,7 @@
       });
       const finish = correct => {
         done = true;
-        if (correct) points++;
+        if (correct) {points++;progress.clear();}
         score.textContent="Score: "+points+" / "+set.length;
         for(const b of choices.children) {
           b.disabled=true;

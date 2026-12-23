@@ -38,3 +38,32 @@
   .ct-home .ct-art { width:1.93rem; }
   .gd-time-controls label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 }
+
+/* Keep achievement visible and hints available without losing one's place. */
+.gd-progress { margin:.65rem 0 0; padding:.45rem .6rem; border:1px solid var(--gd-line); background:#fff; font-weight:750; font-size:.82rem; }
+.gd-progress-track { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.2rem; margin-top:.28rem; }
+.gd-progress-track span { display:grid; place-items:center; background:#f1f3f5; color:#4b5563; border:1px solid #c4ccd2; min-height:1.55rem; font-size:.78rem; }
+.gd-progress-track .gd-current-round { border:2px solid var(--ct-stripe); background:var(--ct-base); color:var(--ink); }
+.gd-progress-track .gd-cleared { border-color:#177248; background:#d7f5e3; color:#14532d; font-weight:900; }
+.gd-results { margin:1rem 0; border:2px solid var(--ink); border-top:.45rem solid var(--ct-stripe); text-align:center; padding:1.1rem; background:#fff; }
+.gd-results[data-complete="true"] { background:#ecfdf5; }
+.gd-result-badge { display:block; font-size:2.5rem; line-height:1; color:#946200; }
+.gd-page .gd-results h2 { display:block; margin:.4rem 0; }
+#gd-result-score { font-size:1.2rem; font-weight:850; }
+.gd-results a { display:inline-block; padding:.7rem; margin-left:.5rem; }
+.gd-help-header { display:flex; align-items:center; justify-content:space-between; gap:.4rem; }
+#gd-help-close { display:none; }
+@media (min-width:731px) { .gd-page .gd-help { position:sticky; top:5rem; } }
+@media (max-width:730px) {
+ .gd-page { padding-bottom:4.35rem; }
+ .gd-page #gd-help-jump:not([hidden]) { display:flex; position:fixed; bottom:max(.8rem,env(safe-area-inset-bottom)); right:.8rem; z-index:22; align-items:center; background:var(--ct-base); border:2px solid var(--ink); box-shadow:.18rem .18rem 0 var(--ct-stripe); min-height:44px; }
+ .gd-page .gd-help:not(.gd-help-open) { display:none; }
+ .gd-page .gd-help.gd-help-open:not([hidden]) { position:fixed; bottom:calc(max(.8rem,env(safe-area-inset-bottom)) + 3.4rem); right:.8rem; width:min(calc(100vw - 1.6rem),25rem); max-height:55vh; overflow:auto; z-index:21; box-shadow:.2rem .2rem 0 var(--ct-stripe); }
+ #gd-help-close { display:inline-block; font-size:.83rem; padding:.35rem; }
+ .gd-page .gd-game { scroll-margin-top:.5rem; }
+ .gd-page .gd-kicker { margin:.15rem 0; }
+ .gd-page .gd-title-row h1 { font-size:clamp(1.25rem,5.5vw,1.8rem); }
+ .gd-page .gd-description-row p { font-size:.9rem; margin:.2rem 0; }
+ .gd-page .gd-progress { margin-top:.45rem; }
+ .gd-page .gd-layout { margin-top:.45rem; }
+}

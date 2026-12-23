@@ -362,8 +362,64 @@
   let rulesInJapanese = false;
   let solo = false;
 
+  const smallScreen = matchMedia("(max-width: 730px)");
+  const help = $("gd-help"), helpJump = $("gd-help-jump");
+  function closeHelp(restore = false) {
+    help.classList.remove("gd-help-open");
+    helpJump.setAttribute("aria-expanded","false");
+    helpJump.textContent = "💡 Hint";
+    if (restore && !helpJump.hidden) helpJump.focus({preventScroll:true});
+  }
+  function openHelp() {
+    help.classList.add("gd-help-open");
+    helpJump.setAttribute("aria-expanded","true");
+    helpJump.textContent = "Close hint ×";
+    $("gd-help-title").focus({preventScroll:true});
+  }
+  smallScreen.addEventListener("change",()=>closeHelp());
+  $("gd-help-close").addEventListener("click",()=>closeHelp(true));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&help.classList.contains("gd-help-open"))closeHelp(true);});
+  let cleared = new Set(), activeRound = 0, roundTotal = 10;
+  const progress = {
+    visit(index,total) {
+      if (activeRound !== index) closeHelp();
+      activeRound=index; roundTotal=total; renderProgress();
+    },
+    clear() {
+      cleared.add(activeRound); renderProgress();
+      if(activeRound===roundTotal-1) renderResults(false);
+    },
+    label(index,total) {return index===total-1?"Finish & Results":"Next Round";},
+    finishIfLast(index,total) {
+      if(index!==total-1)return false;
+      this.finish();return true;
+    },
+    finish() {closeHelp();stopClock();if(clockState==="running")showTime("paused");renderResults(true);}
+  };
+  function renderProgress() {
+    $("gd-progress-label").textContent=cleared.size+" / "+roundTotal+" rounds cleared";
+    const track=$("gd-progress-track");
+    track.replaceChildren(...Array.from({length:roundTotal},(_,i)=>{
+      const mark=document.createElement("span");
+      mark.textContent=cleared.has(i)?"✓":String(i+1);
+      mark.className=cleared.has(i)?"gd-cleared":i===activeRound?"gd-current-round":"";
+      return mark;
+    }));
+  }
+  function renderResults(moveFocus) {
+    const complete=cleared.size===roundTotal;
+    $("gd-results").hidden=false;
+    $("gd-results").dataset.complete=String(complete);
+    $("gd-result-badge").textContent=complete?"★":"✓";
+    $("gd-result-title").textContent=complete?"All rounds cleared!":"Nice practice!";
+    $("gd-result-score").textContent=cleared.size+" / "+roundTotal+" rounds cleared";
+    $("gd-result-note").textContent=complete?"Great work! Try another game.":"Try again and see if you can clear more rounds.";
+    if(moveFocus)$("gd-result-title").focus();
+  }
+  $("gd-replay").addEventListener("click",()=>{resetClock();mountGame();$("gd-title").focus();});
   function offerHints(english, japanese = "") {
     // Do not render the Japanese hint until the learner requests it after the English hints.
+    closeHelp();
     hintData = Array.isArray(english) ? english.filter(Boolean) : [];
     hintIndex = 0;
     japaneseText = japanese;
@@ -378,7 +434,7 @@
     japaneseBox.hidden = true;
     japaneseBox.textContent = "";
   }
-  $("gd-help-jump").addEventListener("click", () => $("gd-help-title").focus());
+  helpJump.addEventListener("click", () => help.classList.contains("gd-help-open")?closeHelp(true):openHelp());
   hintBtn.addEventListener("click", () => {
     if (hintIndex >= hintData.length) return;
     const row = document.createElement("li");
@@ -426,6 +482,7 @@
 
   function mountGame() {
     const game = demos[current];
+    cleared = new Set(); activeRound=0; roundTotal=10; $("gd-results").hidden=true; renderProgress(); closeHelp();
     root.classList.remove("gd-stack");
     root.replaceChildren();
     offerHints([]);
@@ -434,10 +491,10 @@
     $("gd-friends").setAttribute("aria-pressed", String(!solo));
     renderInstructions();
     if (solo) {
-      soloGames.play(current,{root,hint:offerHints});
+      soloGames.play(current,{root,hint:offerHints,progress});
       cleanup = undefined;
     } else {
-      cleanup = game.mount({root,hint:offerHints});
+      cleanup = game.mount({root,hint:offerHints,progress});
     }
   }
   function setMode(next) {
@@ -466,7 +523,7 @@
     play.hidden = false;
     rulesInJapanese = false;
     solo = Boolean(soloGames?.has(id));
-    $("gd-instructions").open = true;
+    $("gd-instructions").open = !smallScreen.matches;
     $("gd-label").textContent = game.group === "speaking" ? "TALK & GUESS" : "WORDS & PUZZLES";
     $("gd-title").textContent = game.title;
     $("gd-title-icon").setAttribute("href","./classroom-icons.svg?v=20261222#"+id);

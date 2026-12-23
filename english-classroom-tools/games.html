@@ -15,12 +15,12 @@
 <link rel="stylesheet" href="./game-puzzles.css?v=20261221">
 <link rel="stylesheet" href="./game-feedback.css?v=20261221e">
 <script defer src="./game-feedback.js?v=20261221e"></script>
-<script defer src="./game-speaking.js?v=20261222"></script>
-<script defer src="./game-spelling.js?v=20261222"></script>
-<script defer src="./game-puzzles.js?v=20261222"></script>
-<link rel="stylesheet" href="./classroom-play.css?v=20261221d">
-<script defer src="./game-solo.js?v=20261222"></script>
-<script defer src="./games.js?v=20261222"></script>
+<script defer src="./game-speaking.js?v=20261223"></script>
+<script defer src="./game-spelling.js?v=20261223"></script>
+<script defer src="./game-puzzles.js?v=20261223"></script>
+<link rel="stylesheet" href="./classroom-play.css?v=20261223">
+<script defer src="./game-solo.js?v=20261223"></script>
+<script defer src="./games.js?v=20261223"></script>
 </head>
 <body>
 <div class="wrap">
@@ -68,11 +68,15 @@
         </div>
         <p id="gd-time-message" role="status"></p>
       </div>
+      <div class="gd-progress" aria-label="Game progress">
+        <span id="gd-progress-label" aria-live="polite">0 / 10 rounds cleared</span>
+        <div class="gd-progress-track" id="gd-progress-track" aria-hidden="true"></div>
+      </div>
       <div class="gd-layout">
         <section class="gd-game" id="gd-game" aria-label="Play the game"></section>
-        <button type="button" id="gd-help-jump" class="gd-help-jump" hidden>Go to Hints ↓</button>
+        <button type="button" id="gd-help-jump" class="gd-help-jump" aria-controls="gd-help" aria-expanded="false" hidden>💡 Hint</button>
         <aside class="gd-help" id="gd-help" aria-labelledby="gd-help-title" hidden>
-          <h2 id="gd-help-title" tabindex="-1">Need a hint?</h2>
+          <div class="gd-help-header"><h2 id="gd-help-title" tabindex="-1">Need a hint?</h2><button type="button" id="gd-help-close" aria-label="Close hints">Close ×</button></div>
           <p class="gd-tip">Try it first. Open one hint at a time.</p>
           <ol id="gd-hints" aria-live="polite"></ol>
           <div class="gd-actions">
@@ -82,6 +86,14 @@
           <p id="gd-japanese" lang="ja" hidden></p>
         </aside>
       </div>
+      <section id="gd-results" class="gd-results" hidden aria-labelledby="gd-result-title">
+        <span id="gd-result-badge" class="gd-result-badge" aria-hidden="true">★</span>
+        <h2 id="gd-result-title" tabindex="-1">Rounds complete</h2>
+        <p id="gd-result-score"></p>
+        <p id="gd-result-note"></p>
+        <button id="gd-replay" type="button">Play Again</button>
+        <a href="./">All Tools</a>
+      </section>
     </div>
   </main>
 </div>

@@ -27,7 +27,7 @@
     box.addEventListener('submit', e => { e.preventDefault(); action(); });
     return box;
   }
-  function resetControls(next, restart) { return bar(btn('Next Round', next), btn('Start Again', restart)); }
+  function resetControls(next, restart, label='Next Round') { return bar(btn(label, next), btn('Start Again', restart)); }
 
   /* [word, row, column, direction, clue, Japanese] */
   const cross = [
@@ -55,10 +55,10 @@
     [["MUSIC",0,0,"Across","Sounds arranged into songs or tunes.","音楽"],["JAM",-2,0,"Down","Sweet fruit spread on bread.","ジャム"],["CUP",0,4,"Down","You drink from it.","カップ"]]
   ];
 
-  function crossword({root,hint}) {
+  function crossword({root,hint,progress}) {
     let round = 0;
     function paint(moveFocus) {
-      const words = cross[round];
+      const words = cross[round]; progress.visit(round,cross.length);
       const cells = new Map(), starts = new Map();
       words.forEach(([word,row,col,dir,clue,ja],i) => {
         const key = row+','+col;
@@ -97,10 +97,11 @@
         fields.forEach((f,k)=>{const val=f.value, ok=val===cells.get(k).letter; if(val)filled++;if(ok)right++;
           f.classList.toggle('gp-good',ok);if(val&&!ok)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');
         });
+        if(right===fields.size) progress.clear();
         showResult(feedback,right===fields.size?'Well done! All letters are right.':right+' letters are right. '+(filled<fields.size?'Fill in the empty spaces.':'Look at the marked letters and try again.'),right===fields.size?'correct':right||filled<fields.size?'partial':'retry');
       });
       hint(['Across goes right. Down goes down. Start where you see the clue number.',words.map(([w],i)=>(i+1)+'. '+w[0]+'…').join('  ')],words.map((item,i)=>(i+1)+'. '+item[5]).join(' / '));
-      root.replaceChildren(title,el('p','Read each clue. Put one letter in each space.'),board,clues,bar(check),feedback,resetControls(()=>{round=(round+1)%cross.length;paint(true);},()=>paint(true)));
+      root.replaceChildren(title,el('p','Read each clue. Put one letter in each space.'),board,clues,bar(check),feedback,resetControls(()=>{if(progress.finishIfLast(round,cross.length))return;round++;paint(true);},()=>paint(true),progress.label(round,cross.length)));
       if(moveFocus)title.focus();
     }
     paint(false);
@@ -118,10 +119,10 @@
     {"title":"Animals","rows":["LKLYTI","GTQBIZ","LWNTGM","LIONER","FDDGRR","BEARON"],"words":[["LION","A big cat with a mane.","ライオン",[3,0],[3,3]],["TIGER","A big cat with stripes.","トラ",[0,4],[4,4]],["BEAR","A large animal with thick fur.","クマ",[5,0],[5,3]]]},
     {"title":"Fruit","rows":["PEACHY","OAPPLE","EZOVEH","PWHRMX","MPBNOK","QWEMNN"],"words":[["APPLE","A fruit that can be red or green.","リンゴ",[1,1],[1,5]],["LEMON","A sour yellow fruit.","レモン",[1,4],[5,4]],["PEACH","A soft fruit with fuzzy skin.","モモ",[0,0],[0,4]]]}
   ];
-  function wordSearch({root,hint}) {
+  function wordSearch({root,hint,progress}) {
     let round=0;
     function paint(moveFocus){
-      const {title,rows,words}=searches[round];
+      progress.visit(round,searches.length); const {title,rows,words}=searches[round];
       const name=el('h3',title+' · '+(round+1)+'/'+searches.length);name.tabIndex=-1;
       const board=el('div',null,'gp-search-grid'), feedback=notice(), checklist=el('ul',null,'gp-word-list');
       board.style.setProperty('--gp-cols',rows[0].length);
@@ -146,6 +147,7 @@
         found.add(word);
         line.forEach(([x,y])=>buttons.get(key(x,y)).classList.add('gp-found'));
         labels.get(word).textContent=word+' ✓';
+        if(found.size===words.length) progress.clear();
         showResult(feedback,found.size===words.length?'Well done! You found all the words.':'You found '+word+'! '+(words.length-found.size)+' left.','correct');
       }
       rows.forEach((row,r)=>[...row].forEach((ch,c)=>{
@@ -153,7 +155,7 @@
       }));
       words.forEach(([w])=>{const li=el('li',w); labels.set(w,li);checklist.append(li);});
       hint(['Find a word from the list. Pick its first letter, then its last letter.',words.map(([w,,,pos])=>w+' starts in row '+(pos[0]+1)+'.').join(' ')],words.map(([w,c,ja])=>w+' = '+ja).join(' / '));
-      root.replaceChildren(name,el('p','Find the words below. Choose the first and last letters of a word.'),checklist,board,feedback,resetControls(()=>{round=(round+1)%searches.length;paint(true);},()=>paint(true)));
+      root.replaceChildren(name,el('p','Find the words below. Choose the first and last letters of a word.'),checklist,board,feedback,resetControls(()=>{if(progress.finishIfLast(round,searches.length))return;round++;paint(true);},()=>paint(true),progress.label(round,searches.length)));
       if(moveFocus)name.focus();
     }
     paint(false);
@@ -171,14 +173,14 @@
     {"word":"dog","hints":["It is an animal.","It says “woof”."],"jp":"ワンワンと鳴く動物です。","example":"pet","example2":"bark"},
     {"word":"umbrella","hints":["It is a thing.","It keeps rain off your head."],"jp":"雨の日にさします。","example":"rain","example2":"dry"}
   ];
-  function oneClue({root,hint}) {
+  function oneClue({root,hint,progress}) {
     let round=0, phase='start', clues=[], last='';
     function redraw(moveFocus) {
-      const data=mysteryWords[round], status=notice(), title=el('h3','Round '+(round+1)+'/'+mysteryWords.length);
+      progress.visit(round,mysteryWords.length); const data=mysteryWords[round], status=notice(), title=el('h3','Round '+(round+1)+'/'+mysteryWords.length);
       title.tabIndex=-1;
       const swap=(p,focus=true)=>{phase=p;redraw(focus);};
       const restart=()=>{clues=[];last='';swap('start');};
-      const next=()=>{round=(round+1)%mysteryWords.length;restart();};
+      const next=()=>{if(progress.finishIfLast(round,mysteryWords.length))return;round++;restart();};
       let body=[];
       if(phase==='start'){
         hint(['One person guesses. Other players write one word each.', 'Say “Pass the screen” before the word appears.'], '一人が答えを考え、ほかの人は英語のヒントを一語ずつ書きます。');
@@ -209,8 +211,9 @@
       }else{
         hint(['Read the word aloud.', 'Make a short sentence with the word.'], '単語を声に出して読み、短い文を作ってみましょう。');
         const result=el('p');
+        if(last===data.word) progress.clear();
         showResult(result,last===data.word?'You got it!':last?'Good try. Here is the answer.':'Here is the answer.',last===data.word?'correct':last?'retry':'review');
-        body=[result,el('p',data.word.toUpperCase(),'gp-secret'),resetControls(next,restart)];
+        body=[result,el('p',data.word.toUpperCase(),'gp-secret'),resetControls(next,restart,progress.label(round,mysteryWords.length))];
       }
       root.replaceChildren(title,...body,status);
       if(moveFocus)title.focus();
@@ -219,28 +222,28 @@
   }
 
   const linkRounds=[
-    {clue:'Farm', targets:['cow','pig','horse'], others:['train','apple','hat','moon','bed','pencil'], hints:['Look for animals.', 'One of them gives milk. One says “oink”. You can ride the last one.'], jp:'農場にいる動物を探します。'},
-    {clue:'Classroom', targets:['desk','pencil','ruler'], others:['fish','banana','boat','bread','sun','doorbell'], hints:['Look for things students use in class.', 'You sit at one, write with one, and draw lines with one.'], jp:'教室で勉強するときに使う物を探します。'},
+    {clue:'Farm animals', targets:['cow','pig','horse'], others:['train','apple','hat','moon','bed','pencil'], hints:['Look for animals.', 'One of them gives milk. One says “oink”. You can ride the last one.'], jp:'農場にいる動物を探します。'},
+    {clue:'Things used for schoolwork', targets:['desk','pencil','ruler'], others:['fish','banana','boat','bread','sun','doorbell'], hints:['Look for things students use in class.', 'You sit at one, write with one, and draw lines with one.'], jp:'教室で勉強するときに使う物を探します。'},
     {clue:'Fruit', targets:['apple','banana','grape'], others:['car','cat','shirt','book','egg','desk'], hints:['Look for things that grow on trees or other plants and are often sweet.', 'One can be red, one is long and yellow, and the last grows in bunches.'], jp:'くだものを3つ探します。'},
     {"clue":"Animals that fly","targets":["eagle","sparrow","bat"],"others":["cat","fish","dog","desk","apple","shoe"],"hints":["They have wings.","Two are birds; the other is a mammal."],"jp":"飛べる動物を探します。"},
-    {"clue":"Winter weather","targets":["snow","ice","frost"],"others":["pencil","banana","shoe","desk","bread","train"],"hints":["Think of cold weather.","Snowflakes, frozen water, and white crystals on cold surfaces."],"jp":"寒い季節に見られるものを選びます。"},
-    {"clue":"Kitchen tools","targets":["spoon","fork","knife"],"others":["shirt","soccer ball","cloud","rabbit","book","shoe"],"hints":["You use them to eat or cut food.","One scoops, one has points, one cuts."],"jp":"食事や調理に使う道具です。"},
-    {"clue":"Vehicles on roads","targets":["car","bus","truck"],"others":["airplane","boat","bicycle helmet","apple","shoes","table"],"hints":["They have wheels and engines.","Think of a family car, public transport and deliveries."],"jp":"道路を走るエンジン付きの乗り物です。"},
+    {"clue":"Frozen water","targets":["snow","ice","frost"],"others":["pencil","banana","shoe","desk","bread","train"],"hints":["Think of cold weather.","Snowflakes, frozen water, and white crystals on cold surfaces."],"jp":"寒い季節に見られるものを選びます。"},
+    {"clue":"Tools for eating food","targets":["spoon","fork","knife"],"others":["shirt","soccer ball","cloud","rabbit","book","shoe"],"hints":["You use them to eat or cut food.","One scoops, one has points, one cuts."],"jp":"食事や調理に使う道具です。"},
+    {"clue":"Motor vehicles on roads","targets":["car","bus","truck"],"others":["airplane","boat","bicycle helmet","apple","shoes","table"],"hints":["They have wheels and engines.","Think of a family car, public transport and deliveries."],"jp":"道路を走るエンジン付きの乗り物です。"},
     {"clue":"Things you wear on your feet","targets":["sock","shoe","boot"],"others":["hat","glove","scarf","shirt","desk","clock"],"hints":["They go on your feet.","One is soft cloth, one is everyday footwear, one may cover your ankle."],"jp":"足に身に付けるものです。"},
     {"clue":"Musical instruments","targets":["piano","guitar","drum"],"others":["desk","clock","apple","bicycle","shoe","train"],"hints":["You make music with them.","Keys, strings and a surface you hit."],"jp":"音楽を演奏する楽器です。"},
     {"clue":"Places to read and learn","targets":["library","school","classroom"],"others":["shoe","pencil","carrot","guitar","clock","umbrella"],"hints":["They are places, not things.","One lends books; one has students; one is a room for lessons."],"jp":"本を読んだり学んだりする場所です。"}
   ];
-  function wordLinks({root,hint}){
+  function wordLinks({root,hint,progress}){
     let round=0, keyShown=false, wrong=0, picked=new Set();
     function build(focus, status=''){
-      const data=linkRounds[round], title=el('h3','Find three connected words · '+(round+1)+'/'+linkRounds.length); title.tabIndex=-1;
+      progress.visit(round,linkRounds.length); const data=linkRounds[round], title=el('h3','Find three connected words · '+(round+1)+'/'+linkRounds.length); title.tabIndex=-1;
       const board=el('div',null,'gp-links-grid'), report=notice();
       const list=el('ul',null,'gp-word-list');
       const keyBtn=btn(keyShown?'Hide Teacher Key':'Teacher / Clue Giver Key',()=>{keyShown=!keyShown;build(true);});
       keyBtn.setAttribute('aria-expanded',String(keyShown));
       const first=el('p','One clue points to three words. Read the clue aloud and choose the words.');
       const scoreMessage=()=> 'You found all three words! '+wrong+(wrong===1?' extra guess.':' extra guesses.');
-      const controls=resetControls(()=>{round=(round+1)%linkRounds.length;picked=new Set();wrong=0;keyShown=false;build(true);},()=>{picked=new Set();wrong=0;keyShown=false;build(true);});
+      const controls=resetControls(()=>{if(progress.finishIfLast(round,linkRounds.length))return;round++;picked=new Set();wrong=0;keyShown=false;build(true);},()=>{picked=new Set();wrong=0;keyShown=false;build(true);},progress.label(round,linkRounds.length));
       if(keyShown){
         data.targets.forEach(word=>list.append(el('li',word)));
         hint(['The game board is hidden while the key is open.','Hide the key before you show the board to your team.'],'チームに画面を見せる前に、先生用の答えを閉じてください。');
@@ -254,7 +257,7 @@
             if(data.targets.includes(word)){
               picked.add(word); choice.textContent='✓ '+word;choice.setAttribute('aria-disabled','true');choice.classList.add('gp-good');
               if(picked.size===3){
-                showResult(report,scoreMessage(),'correct');
+                progress.clear(); showResult(report,scoreMessage(),'correct');
                 for(const tile of board.children)tile.setAttribute('aria-disabled','true');
               }else showResult(report,'Nice! '+picked.size+' of 3 found.','correct');
             }else {wrong++;showResult(report,word+' does not fit this clue. Try again.','retry');}

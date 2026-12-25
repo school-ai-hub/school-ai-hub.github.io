@@ -96,15 +96,40 @@ q:[
  read('午後の実習にも残る生徒への指示はどれか。',['昼食を持参する','飲料水を買う','正午より前に帰る','入館前に売店で食事を注文する'],0,'午後まで残る場合は Bring your lunch。水は用意されるが、食べ物は買えない。')
 ]}];
 tests.push(...(window.ET_KINDAI_3_6||[]),...(window.ET_KINDAI_7_10||[]));
+(window.ET_KINDAI_REVISION||[]).forEach((r,i)=>{
+ if(!tests[i])return;
+ tests[i].reading[11].text+='\n\n'+r.add;
+ for(const [j,q] of Object.entries(r.q))tests[i].q[j]=q;
+});
+
 const setPicker=$('#private-set');
 setPicker.replaceChildren(...tests.map((test,index)=>new Option(test.title,String(index))));
 $('#kindai-count').textContent=tests.length===10?'全10回・各20問。答え合わせのあと、間違いを分野別に確認できます。':'一部の問題を読み込めませんでした。ページを開き直してください。';
+const resultKey='english-test.kindai.v1';
+let history={};
+try{const saved=JSON.parse(localStorage.getItem(resultKey)||'{}');history=Object.fromEntries(Object.entries(saved||{}).filter(([k,v])=>/^[0-9]$/.test(k)&&v&&typeof v.points==='number'&&v.fields));}catch{}
+const categories=['文法','語句整序','英作文','長文読解'];
+function showHistory(){
+ const mount=$('#kindai-history'), rows=Object.entries(history);mount.replaceChildren(d('p',rows.length+' / 10 回の成績を記録（自己採点まで完了：'+rows.filter(([,v])=>!v.pending).length+' 回）'));
+ if(!rows.length){mount.append(d('p','1回解くと、ここで成績と苦手な分野を確認できます。'));return;}
+ const ul=d('ul');rows.sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([k,r])=>ul.append(d('li','第'+(Number(k)+1)+'回：'+(r.pending?'暫定 ':'')+r.points+' / 100点')));mount.append(ul);
+ const complete=rows.filter(([,r])=>!r.pending);
+ if(!complete.length){mount.append(d('p','記述の自己採点が済むと、分野ごとの傾向が分かります。'));return;}
+ const totals=categories.map(k=>({k,got:complete.reduce((n,[,r])=>n+(r.fields[k]?.got||0),0),max:complete.reduce((n,[,r])=>n+(r.fields[k]?.total||0),0)})).filter(x=>x.max>0).sort((a,b)=>a.got/a.max-b.got/b.max);
+ const list=d('ul');totals.forEach(r=>list.append(d('li',r.k+'：'+Math.round(r.got/r.max*100)+'%（'+r.got+' / '+r.max+'点）')));mount.append(d('h4',complete.length===10?'10回の総仕上げ':'分野別の得点率（採点済みのみ）'),list);
+ const weak=totals.find(x=>x.got<x.max);if(weak){const rec=complete.filter(([,r])=>r.fields[weak.k]).sort((a,b)=>a[1].fields[weak.k].got/a[1].fields[weak.k].total-b[1].fields[weak.k].got/b[1].fields[weak.k].total)[0];
+ mount.append(d('p','最優先：'+weak.k+'。最も得点率が低かった第'+(Number(rec[0])+1)+'回を解き直して、解説で根拠を確認しましょう。'));
+ const retry=btn('第'+(Number(rec[0])+1)+'回を選ぶ');retry.addEventListener('click',()=>{setPicker.value=rec[0];setPicker.focus();});mount.append(retry);}
+ else mount.append(d('p','採点済みの全分野で満点です。時間を計って別の回を練習しましょう。'));
+}
+$('#kindai-reset').addEventListener('click',()=>{if(confirm('近大福岡の成績をこの端末から消しますか？')){history={};try{localStorage.removeItem(resultKey);}catch{}showHistory();}});
+showHistory();
 const format=secs=>String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
 const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?。、！？]/g,'').replace(/\s+/g,' ').trim();
 let examTimer;
 $('#private-setup').addEventListener('submit',event=>{
   event.preventDefault();
-  const mount=$('#private-work'), test=tests[Number($('#private-set').value)], mins=Number($('#private-min').value);
+  const mount=$('#private-work'), setIndex=Number($('#private-set').value), test=tests[setIndex], mins=Number($('#private-min').value);
   clearInterval(examTimer);mount.replaceChildren();
   const top=d('div',null,{className:'exam-top'}), title=d('h4',test.title), time=d('span',mins?'制限時間 '+format(mins*60):'時間制限なし',{className:'timer'});
   time.setAttribute('role','timer');top.append(title,time);
@@ -124,30 +149,52 @@ $('#private-setup').addEventListener('submit',event=>{
     fields.push(field);form.append(field);
   }
   const grade=d('button','答え合わせ',{type:'submit'});form.append(grade);
-  mount.append(top,d('p','全20問、1問5点（この練習の配点）。時間切れの場合は、そこまでの解答で採点します。英作文で画面の解答例以外の言い方をした場合は、採点後に解説と照らし合わせてください。',{className:'small'}),form,result);
+  mount.append(top,d('p','全20問、1問5点（この練習の配点）。時間切れの場合は、そこまでの解答で採点します。自動採点後、語句整序・英作文で解答例以外の言い方をした場合は、指定条件と解説を照らし合わせて採点できます。',{className:'small'}),form,result);
   jump(title);
   let finished=false;
   function finish(expired=false){
     if(finished)return;finished=true;clearInterval(examTimer);
     if(expired)time.textContent='時間終了';
     const answer=new FormData(form), results=new Map(), list=d('ol',null,{className:'grading'});
-    let points=0;
+    const awarded=[], pending=new Set(); let points=0;
     test.q.forEach(([prompt,choices,key,why,skill],i)=>{
       const value=answer.get('private-'+i)??'';
       const right=choices?value===String(key):key.map(normal).includes(normal(value));
-      const record=results.get(skill)||{got:0,total:0};record.total+=5;if(right){record.got+=5;points+=5;}results.set(skill,record);
+      awarded[i]=right?5:0; if(!choices&&value&&!right)pending.add(i);
       const summary=choices?choices[key]:key[0], review=d('li');
       review.append(d('strong',right?'正解':'見直そう',{className:right?'correct':'incorrect'}),document.createTextNode(' ｜ '+prompt),d('p','あなたの答え：'+(value?(choices?choices[Number(value)]:value):'未記入')+' ／ 正解例：'+summary+'。 '+why));list.append(review);
+      if(!choices&&value&&!right){
+        const label=d('label','解答例と指定条件を確認して採点する：'),sel=d('select',null,{});
+        sel.append(new Option('未確認（暫定0点）',''),...Array.from({length:6},(_,j)=>new Option(j+'点',String(j))));
+        sel.addEventListener('change',()=>{awarded[i]=sel.value===''?0:Number(sel.value);if(sel.value==='')pending.add(i);else pending.delete(i); refreshSummary();});
+        label.append(sel);review.append(label,d('p','5点：条件・意味・文法が正しい。3〜4点：意味は伝わるが軽い誤り。1〜2点：一部の条件・意味が正しい。0点：条件に合わない。語句整序は指定語をすべて使い、同じ意味・正しい語順なら5点（迷うときは先生に確認）。',{className:'small'}));
+      }
       fields[i].disabled=true;
     });
     grade.disabled=true;
     const advice={'文法':'解説で空欄の前後の形を確認し、同じ文法を使う別の文を1文作る。','語句整序':'日本語の主語と動詞から骨組みを作り、残った語を意味のまとまりごとに加える。','英作文':'元の日本語と指定語に線を引き、時制・語順・伝え忘れがないか1点ずつ見直す。','長文読解':'選択肢を読む前に、本文のどの文が根拠かを探し、答えを日本語で一言にまとめる。'};
-    const score=d('h4',points+' / '+(test.q.length*5)+' 点'), feedback=d('div',null,{className:'feedback'});
+    const score=d('h4',''), feedback=d('div',null,{className:'feedback'});
     const skills=d('ul',null,{className:'skills'});
-    [...results.entries()].forEach(([skill,{got,total}])=>skills.append(d('li',skill+'：'+got+' / '+total+'点')));
-    const weak=[...results].filter(([,r])=>r.got<r.total).sort((x,y)=>x[1].got/x[1].total-y[1].got/y[1].total);
-    if(weak.length){feedback.append(d('strong','次に練習すること'));for(const [key] of weak)feedback.append(d('p',key+'：'+advice[key]));}
-    else feedback.append(d('p','全問正解。次は別のセットを時間内に解いてみよう。'));
+    function refreshSummary(){
+      results.clear();points=0;test.q.forEach((q,i)=>{const rec=results.get(q[4])||{got:0,total:0};rec.got+=awarded[i];rec.total+=5;results.set(q[4],rec);points+=awarded[i];});
+      score.textContent=(pending.size?'暫定 ':'')+points+' / '+test.q.length*5+' 点';
+      history[setIndex]={points,pending:pending.size,fields:Object.fromEntries(results)};try{localStorage.setItem(resultKey,JSON.stringify(history));}catch{}showHistory();
+      skills.replaceChildren(...[...results].map(([skill,{got,total}])=>d('li',skill+'：'+got+' / '+total+'点')));
+      feedback.replaceChildren();if(pending.size)feedback.append(d('p','英語記述 '+pending.size+'問の確認が残っています。解答例と条件を確認して採点します。'));
+      const weak=[...results].filter(([,r])=>r.got<r.total).sort((x,y)=>x[1].got/x[1].total-y[1].got/y[1].total);
+      if(weak.length){feedback.append(d('strong','次に練習すること'));for(const [key] of weak){feedback.append(d('p',key+'：'+advice[key]));
+        const items=[];tests.forEach(t=>t.q.forEach((q,j)=>{if(t!==test&&q[4]===key&&items.length<3)items.push({t,q,j});}));
+        const practice=d('details');practice.append(d('summary','別の問題で復習（'+items.length+'問）'));items.forEach(({t,q,j})=>{
+          if(key==='長文読解'){const material=t.reading[j<16?11:16];practice.append(d('h5',material.title),d('p',material.text,{className:'passage',lang:'en'}));}
+          const wrap=d('div',null,{className:'test-question'});wrap.append(d('p',q[0]));const answerBox=d('div','',{className:'small'});
+          if(q[1])q[1].forEach((choice,k)=>{const b=btn(choice);b.addEventListener('click',()=>{answerBox.textContent=(k===q[2]?'✓ 正解：':'× 見直し：')+q[1][q[2]]+'。'+q[3];});wrap.append(b);});
+          else {const input=d('input',null,{type:'text',lang:'en',maxLength:160});input.setAttribute('aria-label','復習問題の解答');const b=btn('解答を確認');b.addEventListener('click',()=>{answerBox.textContent=(q[2].map(normal).includes(normal(input.value))?'✓ 正解：':'解答例：')+q[2][0]+'。'+q[3];});wrap.append(input,b);}
+          wrap.append(answerBox);practice.append(wrap);
+        });feedback.append(practice);
+      }}
+      else feedback.append(d('p','全問正解。次は別のセットを時間内に解いてみよう。'));
+    }
+    refreshSummary();
     const review=d('details');review.open=true;review.append(d('summary','各問の解答と解説'),list);
     result.replaceChildren(score,skills,feedback,review);
     result.hidden=false;jump(score);

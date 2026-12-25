@@ -1,6 +1,8 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), root=$('workspace'), home=$('home');
+const iizuka=new URLSearchParams(location.search).get('school')==='iizuka';
+const maxScore=iizuka?40:60, schoolLabel=iizuka?'飯塚高校向け筆記練習':'一般入試';
 const L=window.ET_LISTEN||[], W=[...(window.ET_WRITTEN8||[]),...(window.ET_WRITTEN7||[])];
 const sets=W.map((w,i)=>({name:w.name,n:i+1,groups:[...(L[i]?.groups||[]),...w.groups]}));
 const tags={
@@ -17,20 +19,20 @@ const tags={
  'short-write':['短い英語記述','疑問詞に合わせて、主語＋動詞の短い文を作る。','question-words.html'],
  essay:['30語以上の英作文','意見 → 理由 → 具体例の順で組み立て、足りない語数を具体例で補う。','sentence-building.html']
 };
-const focused=(window.ET_FOCUSED_PRACTICE||[]).flatMap(group=>group.questions.map(q=>({group,q,set:null})));
+const focused=(window.ET_FOCUSED_PRACTICE||[]).flatMap(group=>group.questions.map(q=>({group,q,set:null}))).filter(({q})=>!iizuka||!q.tag.startsWith('listen-'));
 const focusedFor=tag=>focused.filter(({q})=>q.tag===tag);
-const groupQs=set=>set.groups.flatMap((g,gi)=>g.questions.map((q,qi)=>({...q,gi,qi})));
+const groupQs=set=>set.groups.flatMap((g,gi)=>iizuka&&gi<4?[]:g.questions.map((q,qi)=>({...q,gi,qi})));
 const sum=(a,fn)=>a.reduce((s,o)=>s+fn(o),0);
 const fmt=n=>String(n).padStart(2,'0'), choiceMark=i=>'アイウエオカキクケコ'[i]||String(i+1);
-const storeKey='english-test.scores.v2';
-const archivedKey='english-test.scores.v1';
+const storeKey=iizuka?'english-test.iizuka.scores.v1':'english-test.scores.v3';
+const archivedKey='english-test.scores.v1', priorKey='english-test.scores.v2';
 function readScores(key){
  try {
   const raw=JSON.parse(localStorage.getItem(key)||'{}');
   return Object.fromEntries(Object.entries(raw||{}).filter(([k,v])=>Number(k)>=1&&Number(k)<=10&&v&&typeof v.auto==='number'&&Array.isArray(v.missed)));
  } catch{return {};}
 }
-let scores=readScores(storeKey),archive=readScores(archivedKey);
+let scores=readScores(storeKey),archive=iizuka?{}:Object.fromEntries([...Object.entries(readScores(archivedKey)).map(([n,s])=>['旧音声版 第'+n+'回',s]),...Object.entries(readScores(priorKey)).map(([n,s])=>['旧スクリプト版 第'+n+'回',s])]);
 let state=null, tickID=0;
 const el=(tag,txt, cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;};
 const txt=(s,cls)=>el('p',s,cls);
@@ -50,13 +52,13 @@ function validSet(s){
 function renderHome(){
  const grid=$('test-cards');grid.replaceChildren();$('home-progress').textContent=Object.keys(scores).length+' / 10 回 受験済み';
  const history=$('prior-results-list');history.replaceChildren();
- for(const [n,sc] of Object.entries(archive))history.append(el('li','第'+n+'回：'+(sc.total==null?'暫定 '+(sc.auto+sc.written):sc.total)+' / 60 点'));
+ for(const [n,sc] of Object.entries(archive))history.append(el('li',n+'：'+(sc.total==null?'暫定 '+(sc.auto+sc.written):sc.total)+' / 60 点'));
  $('prior-results').hidden=!history.children.length;
  for(let i=0;i<10;i++){
    const s=sets[i], ready=!!s&&validSet(s), card=btn('',()=>showIntro(i),'test-card');
    const t=el('span',fmt(i+1),'number'); t.lang='en';const theme=el('span',s?.name||'読み込みできません','theme');
-   card.append(t,theme,el('span',i<5?'令和8年度形式':'令和7年度形式','level'));
-   if(scores[i+1]){const sc=scores[i+1];card.append(el('span',sc.total==null?'記述の採点未完了':sc.total+' / 60 点','score-chip'));}
+   card.append(t,theme,el('span',iizuka?'筆記45分・40点（練習用）':i<5?'令和8年度形式':'令和7年度形式','level'));
+   if(scores[i+1]){const sc=scores[i+1];card.append(el('span',sc.total==null?'記述の採点未完了':sc.total+' / '+maxScore+' 点'+(sc.mode==='teacher'?'（聞き取り）':sc.mode==='script'?'（スクリプト）':''),'score-chip'));}
    card.disabled=!ready;grid.append(card);
  }
 }
@@ -64,16 +66,18 @@ function showHome(){clearInterval(tickID);tickID=0;state=null;root.replaceChildr
 function display(p){home.hidden=true;root.hidden=false;root.replaceChildren(p);goToTop();}
 function showIntro(i){
  const s=sets[i];if(!validSet(s))return;
- const p=appPanel('一般入試','第'+s.n+'回｜'+s.name);
- p.append(txt('先にリスニングのスクリプト4題（20点）、次に筆記4題（40点）。最後にまとめて採点します。'));
- p.append(txt('リスニングは音声を流さず、英文を読んで解きます。ページを閉じたり移動したりすると、入力中の解答は消えます。','notice'));
- const modes=el('div',null,'mode-grid');for(const [name,note,isTimed] of [['時間を計って解く','スクリプト読解15分 → 筆記40分',true],['時間を計らずに解く','時間制限なし',false]]){
-  const b=btn('',()=>start(i,isTimed),isTimed?'primary':'');b.append(el('strong',name),el('small',note));modes.append(b);
+ const p=appPanel(schoolLabel,'第'+s.n+'回｜'+s.name);
+ p.append(txt(iizuka?'県立向けの筆記4題を45分で練習します。40点満点はこのサイト独自の配点です。':'リスニング4題（20点）、筆記4題（40点）。最後にまとめて採点します。'));
+ p.append(txt('ページを閉じたり移動したりすると、入力中の解答は消えます。','notice'));
+ if(!iizuka){const teacher=link('先生用｜読み上げ原稿を別の端末・画面で開く','./teacher-listening.html?set='+s.n);teacher.target='_blank';teacher.rel='noopener';p.append(teacher,txt('聞き取り練習では原稿を生徒画面に表示しません。先生に別端末から読んでもらってください。音声再生はありません。','muted'));}
+ const modes=el('div',null,'mode-grid');const choices=iizuka?[['時間を計って解く','筆記45分',true,false],['時間を計らずに解く','時間制限なし',false,false]]:[['スクリプト読解で解く','読解15分 → 筆記40分',true,false],['先生の読み上げで解く','聞き取り15分 → 筆記40分',true,true],['時間を計らずに解く','スクリプト読解・時間制限なし',false,false],['先生の読み上げ（時間制限なし）','原稿を生徒画面に表示しない',false,true]];
+ for(const [name,note,isTimed,teacher] of choices){
+  const b=btn('',()=>start(i,isTimed,teacher),isTimed?'primary':'');b.append(el('strong',name),el('small',note));modes.append(b);
  }
  p.append(modes);display(p);
 }
-function start(i,timed){
- const s=sets[i];state={i,s,timed,part:0,active:0,ans:{},manual:{},started:true,deadline:Date.now()+15*60*1000};
+function start(i,timed,teacher=false){
+ const s=sets[i];state={i,s,timed,teacher,part:iizuka?1:0,active:iizuka?4:0,ans:{},manual:{},started:true,deadline:Date.now()+(iizuka?45:15)*60*1000};
  renderExam();if(timed)tickID=setInterval(refreshClock,350);refreshClock();
 }
 function refreshClock(){
@@ -101,12 +105,51 @@ function showTable(g, box){
  if(g.table.caption)table.prepend(el('caption',g.table.caption));
  const body=el('tbody');g.table.rows.forEach(row=>{const r=el('tr');row.forEach((v,i)=>{const c=el(i?'td':'th',v);if(!i)c.scope='row';r.append(c);});body.append(r);});table.append(body);tw.append(table);box.append(tw);
 }
-function material(g, box){
- if(g.intro)box.append(txt(g.intro));
+function material(g, box, listening=false){
+ if(g.intro)box.append(txt(listening?g.intro.replace(/読み、/g,'聞き、').replace(/読んで/g,'聞いて'):g.intro));
  for(const p of g.passages||[]){
    const b=el('div',null,'passage'), t=txt(p.text);t.lang=p.lang||'en';b.append(el('h3',p.title),t);box.append(b);
  }
- showTable(g,box);
+ showDiagram(g,box); showGraph(g,box); showTable(g,box);
+}
+function showDiagram(g,box){
+ if(g.diagram?.type!=='routes')return;
+ const figure=el('figure',null,'data-graph');figure.append(el('figcaption',g.diagram.title));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 360 220');svg.setAttribute('role','img');svg.setAttribute('aria-label','Bus stopから平日ルートはDoor Aへ3分、土曜ルートはDoor Bへ6分。両方のドアからMeeting placeへ行く案内図。');svg.style.width='100%';svg.style.maxWidth='500px';
+ // Original vector diagram; the route is differentiated by line style as well as text.
+ const draw=(tag,attrs,content)=>{const child=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>child.setAttribute(k,v));if(content)child.textContent=content;svg.append(child);};
+ draw('rect',{x:135,y:32,width:205,height:140,fill:'#fff',stroke:'#222','stroke-width':2});
+ draw('text',{x:218,y:52,'font-size':12},'Sports center');
+ draw('rect',{x:244,y:86,width:82,height:38,fill:'#e1f3fa',stroke:'#222'});
+ draw('text',{x:285,y:102,'font-size':10,'text-anchor':'middle'},'Meeting');
+ draw('text',{x:285,y:115,'font-size':10,'text-anchor':'middle'},'place');
+ draw('rect',{x:9,y:95,width:61,height:32,fill:'#fff',stroke:'#222'});
+ draw('text',{x:39,y:114,'font-size':11,'text-anchor':'middle'},'Bus stop');
+ draw('path',{d:'M70 106 H135 H242',fill:'none',stroke:'#202020','stroke-width':3});
+ draw('path',{d:'M70 121 H91 V201 H220 V172 V138 H285 V124',fill:'none',stroke:'#23718d','stroke-width':3,'stroke-dasharray':'7 5'});
+ draw('text',{x:85,y:88,'font-size':12},'3 min');
+ draw('text',{x:103,y:195,'font-size':12},'6 min');
+ draw('rect',{x:129,y:99,width:12,height:14,fill:'#fff',stroke:'#222'});
+ draw('text',{x:145,y:96,'font-size':11},'Door A');
+ draw('rect',{x:213,y:165,width:14,height:12,fill:'#fff',stroke:'#222'});
+ draw('text',{x:230,y:163,'font-size':11},'Door B');
+ draw('path',{d:'M8 20h28',stroke:'#222','stroke-width':3});
+ draw('text',{x:42,y:24,'font-size':11},'Weekdays');
+ draw('path',{d:'M155 20h28',stroke:'#23718d','stroke-width':3,'stroke-dasharray':'7 5'});
+ draw('text',{x:189,y:24,'font-size':11},'Saturday');
+ figure.append(svg);box.append(figure);
+}
+function showGraph(g, box){
+ if(!g.graph||!g.table)return;
+ const {headers,rows}=g.table;
+ const numeric=headers.map((h,j)=>({h,j,vals:rows.map(r=>String(r[j]).match(/^(\d+(?:\.\d+)?)(?:\s*(m|min))?$/))})).filter(x=>x.j>0&&x.vals.every(Boolean));
+ if(!numeric.length)return;
+ const graph=el('figure',null,'data-graph');graph.append(el('figcaption','資料（数値の比較）'));
+ for(const {h,j,vals} of numeric){
+ const series=el('div',null,'graph-series');series.append(el('strong',h));const max=Math.max(...vals.map(v=>Number(v[1])));
+ rows.forEach((r,i)=>{const line=el('div',null,'bar-line'), lab=el('span',r[0]+' '+r[1]), bar=el('div',null,'bar-track'), fill=el('span',null,'bar-fill');fill.style.width=(Number(vals[i][1])/max*100)+'%';bar.append(fill);line.append(lab,bar,el('span',r[j]));series.append(line);});graph.append(series);
+ }
+ box.append(graph);
 }
 function addScript(g, box){
  if(!g.transcript)return;
@@ -159,22 +202,22 @@ function moveWritten(){
 function renderExam(){
  const s=state.s,g=s.groups[state.active], gi=state.active;
  const wrapper=el('div');
- const header=el('div',null,'workspace-head');header.append(appTitle('一般入試','第'+s.n+'回｜'+s.name),btn('中断',()=>{if(confirm('入力中の解答を消して、模試一覧に戻りますか？'))showHome();}));wrapper.append(header);
- const strip=el('div',null,'exam-bar'), part=el('strong',(state.part?'筆記':'スクリプト読解')+' / '+(state.timed?'時間あり':'時間なし'));
+ const header=el('div',null,'workspace-head');header.append(appTitle(schoolLabel,'第'+s.n+'回｜'+s.name),btn('中断',()=>{if(confirm('入力中の解答を消して、模試一覧に戻りますか？'))showHome();}));wrapper.append(header);
+ const strip=el('div',null,'exam-bar'), part=el('strong',(state.part?'筆記':state.teacher?'聞き取り':'スクリプト読解')+' / '+(state.timed?'時間あり':'時間なし'));
  const done=el('span',groupQs(s).filter(q=>filled(state.ans[q.id])).length+' / '+groupQs(s).length+' 入力済み');done.id='answer-count';
  const clock=el('span',state.timed?'00:00':'時間制限なし','clock');clock.id='time-left';strip.append(part,clock,done);wrapper.append(strip);
  const nav=el('nav',null,'tabbar');nav.setAttribute('aria-label','大問を選ぶ');
- const firstGroup=state.timed&&state.part?4:0;
- for(let j=firstGroup;j<(state.part?8:4);j++){const label=j<4?'読 '+(j+1):'筆 '+(j-3);
+ const firstGroup=iizuka||state.timed&&state.part?4:0;
+ for(let j=firstGroup;j<(state.part?8:4);j++){const label=j<4?(state.teacher?'聞 ':'読 ')+(j+1):'筆 '+(j-3);
   const b=btn(label,()=>{state.active=j;renderExam();});b.setAttribute('aria-current',String(j===gi));b.dataset.examNav='1';nav.append(b);
  }wrapper.append(nav);
- const p=el('div',null,'panel'),h=el('h2',g.title);p.append(h);material(g,p);addScript(g,p);
- g.questions.forEach((q,qi)=>p.append(answerField({...q,qi},state.ans[q.id],v=>saveAnswer(q,v))));
+ const p=el('div',null,'panel'),h=el('h2',g.title);p.append(h);material(g,p,state.teacher&&gi<4);if(!(state.teacher&&gi<4))addScript(g,p);
+ g.questions.forEach((q,qi)=>p.append(answerField({...q,qi,prompt:state.teacher&&gi<4?q.prompt.replace(/スクリプトを読み/g,'英文を聞き').replace(/スクリプトの/g,'読み上げられた'):q.prompt},state.ans[q.id],v=>saveAnswer(q,v))));
  const control=el('div',null,'toolbar');
  const navButton=(t,fn,cls)=>{const a=btn(t,fn,cls);a.dataset.examNav='1';return a;};
  if(gi>firstGroup)control.append(navButton('前の大問',()=>{state.active=gi-1;renderExam();}));
  if(gi<(state.part?7:3))control.append(navButton('次の大問 →',()=>{state.active=gi+1;renderExam();},'primary'));
- else if(!state.part)control.append(navButton('筆記へ進む →',()=>{if(!state.timed||confirm('筆記の40分を開始しますか？ スクリプト読解には戻れません。'))moveWritten();},'primary'));
+ else if(!state.part)control.append(navButton('筆記へ進む →',()=>{if(!state.timed||confirm('筆記の40分を開始しますか？ リスニングの問題には戻れません。'))moveWritten();},'primary'));
  else control.append(navButton('提出して答え合わせ',()=>submit(false),'primary'));
  if(state.part&&gi!==7)control.append(navButton('提出して答え合わせ',()=>submit(false)));
  p.append(control);wrapper.append(p);display(wrapper);refreshClock();
@@ -227,35 +270,36 @@ function submit(auto){
  showResult();
 }
 function tally(){
- const all=groupQs(state.s), autoItems=all.filter(q=>scoreOne(q,state.ans[q.id])!==null), manualItems=all.filter(q=>scoreOne(q,state.ans[q.id])===null);
- const awarded=q=>scoreOne(q,state.ans[q.id])??state.manual[q.id]??0;
+ const all=groupQs(state.s), autoItems=all.filter(q=>scoreOne(q,state.ans[q.id])!==null&&state.manual[q.id]==null), manualItems=all.filter(q=>scoreOne(q,state.ans[q.id])===null||state.manual[q.id]!=null);
+ const awarded=q=>state.manual[q.id]??scoreOne(q,state.ans[q.id])??0;
  const pending=manualItems.filter(q=>state.manual[q.id]==null);
  const sc={
   auto:sum(autoItems,awarded),maxAuto:sum(autoItems,q=>q.pts),
   written:sum(manualItems,awarded),maxWritten:sum(manualItems,q=>q.pts),
   total:pending.length?null:sum(all,awarded),
   missed:all.filter(q=> scoreOne(q,state.ans[q.id])!==null?awarded(q)<q.pts:state.manual[q.id]!=null&&awarded(q)<q.pts).map(q=>q.id),
-  listening:sum(all.filter(q=>q.gi<4),awarded), reading:sum(all.filter(q=>q.gi>=4),awarded)
+  listening:sum(all.filter(q=>q.gi<4),awarded), reading:sum(all.filter(q=>q.gi>=4),awarded), mode:iizuka?'written':state.teacher?'teacher':'script'
  };
  return {sc,pending};
 }
 function showResult(){
  const s=state.s, p=appPanel('採点','第'+s.n+'回｜答え合わせ');
  if(state.timedOut)p.append(txt('時間になったため、自動で提出しました。','notice'));
- p.append(txt('選択・決まった答えは自動採点。自由記述は例と基準を見ながら点を選ぼう。言い換えなどで正誤が異なるときは先生にも確認してください。'));
+ p.append(txt('選択・決まった答えは自動採点。自由記述は例と基準を見ながら点を選ぼう。語句解答が例と異なっていても正しい場合は、先生と確認して採点を調整できます。'));
  const board=el('div',null,'scoreboard'), scoreValue=el('div',null,'score-value'), scoreBreak=el('div'), pendingText=el('div');board.append(scoreValue,scoreBreak,pendingText);p.append(board);
  const nav=el('div',null,'result-nav');const weak=btn('弱点対策へ →',()=>openReview(s.n),'primary');nav.append(weak,btn('模試一覧へ戻る',showHome));p.append(nav);
  const storage=txt('','muted');storage.setAttribute('role','status');p.append(storage);
  function sync(){
   const {sc,pending}=tally();const reached=Object.keys(scores).length===10;
   scores[s.n]=sc;
-  scoreValue.textContent=sc.total==null?'暫定 '+(sc.auto+sc.written)+' / 60 点':sc.total+' / 60 点';
+  scoreValue.textContent=sc.total==null?'暫定 '+(sc.auto+sc.written)+' / '+maxScore+' 点':sc.total+' / '+maxScore+' 点';
   scoreBreak.textContent='自動採点 '+sc.auto+' / '+sc.maxAuto+' 点　｜　自己採点 '+sc.written+' / '+sc.maxWritten+' 点';
-  pendingText.textContent=pending.length?'自己採点が残り '+pending.length+' 問です。未採点は暫定得点に含みません。':'スクリプト読解 '+sc.listening+' / 20 点　｜　筆記 '+sc.reading+' / 40 点';
+  pendingText.textContent=pending.length?'自己採点が残り '+pending.length+' 問です。未採点は暫定得点に含みません。':iizuka?'筆記 '+sc.reading+' / 40 点（練習用）':(state.teacher?'聞き取り ':'スクリプト読解 ')+sc.listening+' / 20 点　｜　筆記 '+sc.reading+' / 40 点';
   storage.textContent=persist()?'成績と復習する問題番号を、このブラウザに記録しました。':'この環境では成績を端末に記録できません。ページを閉じると消えます。';
   if(reached||Object.keys(scores).length===10)weak.textContent='10回分の総仕上げへ →';
  }
  s.groups.forEach((g,gi)=>{
+  if(iizuka&&gi<4)return;
   const details=el('details'),summary=el('summary',g.title);details.append(summary);
   material(g,details);addScript(g,details);
   let hasManual=false;
@@ -267,7 +311,14 @@ function showResult(){
     hasManual=true;const l=el('label','自分でつける点数','text-field'),sel=el('select');
     sel.append(new Option('未採点',''));for(let j=0;j<=q.pts;j++)sel.append(new Option(j+' / '+q.pts+' 点',String(j)));
     sel.value=state.manual[q.id]==null?'':String(state.manual[q.id]);sel.addEventListener('change',()=>{if(sel.value==='')delete state.manual[q.id];else state.manual[q.id]=+sel.value;sync();});l.append(sel);row.append(l);
-   }else row.append(txt('この問題：'+earned+' / '+q.pts+'点','muted'));
+   }else{
+    const points=txt('この問題：'+earned+' / '+q.pts+'点','muted');row.append(points);
+    if(q.key&&filled(v)&&earned<q.pts){
+      const alt=el('label','解答例と同じ意味・指定条件か確認（先生と確認して点を変更できます）','text-field'),sel=el('select');
+      sel.append(new Option('自動採点の点数のまま',''));for(let j=0;j<=q.pts;j++)sel.append(new Option(j+' / '+q.pts+' 点',String(j)));
+      sel.value=state.manual[q.id]==null?'':String(state.manual[q.id]);sel.addEventListener('change',()=>{if(sel.value==='')delete state.manual[q.id];else state.manual[q.id]=+sel.value;points.textContent='この問題：'+(state.manual[q.id]??earned)+' / '+q.pts+'点';sync();});alt.append(sel);row.append(alt);
+    }
+   }
    details.append(row);
   });details.open=hasManual;p.append(details);
  });
@@ -288,14 +339,14 @@ function openReview(filter){
  else{
   p.append(txt(n===10?'10回の予行練習を完了。全回の間違いから苦手な型を選び、もう一度解いて仕上げよう。':'受験済み '+n+' / 10 回。1回目から弱点を復習できます。10回終わると全回の結果をまとめて仕上げに使えます。'));
   if(n){const t=el('table',null,'attempt-list'),thead=el('thead'),r=el('tr');['模試','得点','復習する問題'].forEach(x=>{const th=el('th',x);th.scope='col';r.append(th);});thead.append(r);t.append(thead);const body=el('tbody');
-   Object.entries(scores).forEach(([num,sc])=>{const tr=el('tr');tr.append(el('td','第'+num+'回'),el('td',(sc.total==null?'暫定 '+(sc.auto+sc.written):joinNumber(sc.total))+' / 60'),el('td',sc.missed.length+' 問'));body.append(tr);});t.append(body);
+   Object.entries(scores).forEach(([num,sc])=>{const tr=el('tr');tr.append(el('td','第'+num+'回'),el('td',(sc.total==null?'暫定 '+(sc.auto+sc.written):joinNumber(sc.total))+' / '+maxScore),el('td',sc.missed.length+' 問'));body.append(tr);});t.append(body);
    const wrap=el('div',null,'table-wrap');wrap.append(t);p.append(wrap);
   }
  }
  if(n===10&&!filter){
   const assessed=Object.values(scores).filter(x=>Number.isFinite(x.total));
   const closing=el('div',null,'notice');closing.append(el('strong','本番前の仕上げ'));
-  if(assessed.length)closing.append(txt('自己採点まで済んだ '+assessed.length+' 回の平均：'+(sum(assessed,x=>x.total)/assessed.length).toFixed(1)+' / 60 点'));
+  if(assessed.length)closing.append(txt('自己採点まで済んだ '+assessed.length+' 回の平均：'+(sum(assessed,x=>x.total)/assessed.length).toFixed(1)+' / '+maxScore+' 点'));
   const steps=el('ol');['復習する問題が多い分野を1つ選び、根拠を言えるまで解き直す。','英作文は意見・理由・具体例をそろえ、最初の指定文を除いて30語以上あるか確認する。','最後に時間を計って解き、時間配分を確かめる。'].forEach(s=>steps.append(el('li',s)));closing.append(steps);p.append(closing);
  }
  if(entries.length){
@@ -335,7 +386,16 @@ function openDrill(key,items,index,filter){
  row.append(check,fwd);p.append(row,feedback);display(p);
 }
 window.addEventListener('beforeunload',event=>{if(state?.started){event.preventDefault();event.returnValue='';}});
-$('erase').addEventListener('click',()=>{if((!Object.keys(scores).length&&!Object.keys(archive).length)||!confirm('このブラウザに保存した模試成績をすべて消しますか？'))return;scores={};archive={};try{localStorage.removeItem(storeKey);localStorage.removeItem(archivedKey);}catch{}renderHome();});
+$('erase').addEventListener('click',()=>{if((!Object.keys(scores).length&&!Object.keys(archive).length)||!confirm('表示中の学校向けの模試成績を消しますか？'))return;scores={};archive={};try{localStorage.removeItem(storeKey);if(!iizuka){localStorage.removeItem(archivedKey);localStorage.removeItem(priorKey);}}catch{}renderHome();});
 $('show-review').addEventListener('click',()=>openReview());
+if(iizuka){
+ document.title='飯塚高校向け筆記練習｜English Test';
+ $('schools').replaceChildren(link('English Test トップへ','./'));
+ $('fukuoka').querySelector('.kicker').textContent='飯塚高校';
+ $('general-heading').textContent='筆記45分｜英語の練習';
+ $('general').querySelector('p:not(.kicker)').textContent='県立高校の筆記問題を用いた45分・40点のオリジナル演習です。飯塚高校の過去問・配点の再現ではありません。令和9年度募集要項では英語45分、リスニングの記載なし。実施の有無は学校に確認してください。';
+ $('shared-note').replaceChildren(link('飯塚高校｜令和9年度募集要項','https://iizuka.ed.jp/wp-content/uploads/2026/10/R9_Student_Application_Guidelines.pdf'),txt('聞き取り練習が必要な場合は、English Test トップの県立高校向けから利用できます。'),link('令和8年度募集要項（一般入試はリスニングを含む）','https://iizuka.ed.jp/wp-content/uploads/2025/09/R8_bosyuyoukou.pdf'));
+ $('kindai').hidden=true;$('iizuka').hidden=true;
+}
 renderHome();
 })();

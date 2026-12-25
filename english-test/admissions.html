@@ -9,15 +9,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2316191a'/%3E%3Cpath d='M11 11h26v6H17v4h16v6H17v4h20v6H11z' fill='%23e1f3fa'/%3E%3C/svg%3E">
 <script src="./kindai-3-6.js?v=20261219-audit" defer></script>
 <script src="./kindai-7-10.js?v=20261219-audit" defer></script>
-<script src="./legacy.js?v=1"></script>
-<script src="./kindai.js?v=20261214-factcheck" defer></script>
+<script src="./kindai-revision.js?v=20261225" defer></script><script src="./legacy.js?v=1"></script>
+<script src="./kindai.js?v=20261225" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
 <header class="bar"><div class="wrap"><a href="./" class="brand" lang="en">English Test</a></div></header>
 <main class="wrap" id="main">
 <header class="hero"><h1>近大福岡の英語対策</h1><nav aria-label="英語対策"><a href="./">英語対策トップ</a><a href="#private">筆記の練習</a></nav></header>
-<noscript><p>問題を解くにはJavaScriptが必要です。旧ページをお探しの場合は<a href="../career-pathways/prep.html">進路学習の入試準備</a>へ。</p></noscript>
+<noscript><p>問題を解くにはJavaScriptが必要です。</p></noscript>
 <section id="private" class="route" aria-labelledby="private-title">
 <header class="section-head"><h2 id="private-title" tabindex="-1">近大福岡｜英語対策</h2>
 <p>近畿大学附属福岡高等学校（福岡県飯塚市）の英語を受ける人向け。</p></header>
@@ -27,7 +27,7 @@
 <p><a href="https://www.fhs.kindai.ac.jp/guideline/">学校公式｜令和9年度募集要項</a> ／ <a href="https://www.atpress.ne.jp/news/1852499">学校法人近畿大学｜第4回オープンスクールの案内</a></p>
 </aside>
 <div class="card">
-<h3>筆記の練習</h3><p id="kindai-count">各回20問。答え合わせのあと、間違いを分野別に確認できます。</p>
+<h3>筆記の練習</h3><p id="kindai-count">各回20問。答え合わせのあと、間違いを分野別に確認できます。英作文は解答例と条件を確認して自己採点できます。</p>
 <form id="private-setup">
 <label for="private-set">練習回</label>
 <select id="private-set"><option value="0">第1回｜学校の菜園と修理イベント</option><option value="1">第2回｜橋の写真展と英語ガイド</option></select>
@@ -35,6 +35,7 @@
 <select id="private-min"><option value="50">50分</option><option value="0">計らない</option></select>
 <button id="private-start">問題を開く</button>
 </form>
+<details id="kindai-results"><summary>成績と総仕上げ</summary><div id="kindai-history"></div><button type="button" id="kindai-reset">この端末の近大福岡の成績を消す</button></details>
 <div id="private-work"></div>
 </div>
 </section>

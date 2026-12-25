@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <meta name="description" content="福岡県立高校と近大福岡の高校入試英語を練習するサイト。">
-<title>English Test｜高校入試対策</title><link rel="icon" href="./icon.svg?v=script-20261210" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=schools-20261210">
+<title>English Test｜高校入試対策</title><link rel="icon" href="./icon.svg?v=script-20261210" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=20261225">
 <script src="./legacy.js?v=1"></script>
-<script defer src="./listening.js?v=20261210-audit"></script><script defer src="./written8.js"></script><script defer src="./written7.js"></script><script defer src="./focused-practice.js?v=20261219-audit"></script><script defer src="./test.js?v=20261214"></script>
+<script defer src="./listening.js?v=20261210-audit"></script><script defer src="./written8.js?v=20261225"></script><script defer src="./written7.js?v=20261225"></script><script defer src="./focused-practice.js?v=20261225"></script><script defer src="./test.js?v=20261225"></script>
 </head>
 <body>
 <a class="skip" href="#content">本文へ移動</a>
@@ -20,11 +20,11 @@
 </nav>
 <section class="panel" id="general" aria-labelledby="general-heading">
 <div class="section-heading" id="fukuoka"><div><p class="kicker">福岡県立高校</p><h2 id="general-heading">一般入試｜英語模試</h2></div><div id="home-progress" class="stamp">0 / 10 回</div></div>
-<p>第1〜5回は令和8年度、第6〜10回は令和7年度を参考にした、各60点の練習問題です。リスニングの問題は音声を使わず、英文スクリプトを読んで解きます。</p>
-<p class="shared-note"><strong>飯塚高校を受ける人も、ここにある10回分を英語の練習に使えます。</strong> 飯塚高校の実際の入試問題・試験時間とは異なります。<a href="#iizuka">飯塚高校の案内へ</a></p>
+<p>第1〜5回は令和8年度、第6〜10回は令和7年度を参考にした、各60点の練習問題です。リスニングはスクリプト読解と、先生に読み上げてもらう聞き取り練習を選べます。</p>
+<p class="shared-note" id="shared-note"><strong>飯塚高校を受ける人には筆記45分の練習を用意しています。</strong> <a href="?school=iizuka">飯塚高校の練習へ</a></p>
 <div class="toolbar"><button type="button" id="show-review">弱点対策</button></div>
 <div id="test-cards" class="test-grid"></div>
-<details id="prior-results" hidden><summary>変更前のリスニング音声版の成績</summary><ul id="prior-results-list"></ul></details>
+<details id="prior-results" hidden><summary>改訂前の模試成績</summary><ul id="prior-results-list"></ul></details>
 <noscript><p>この模試にはJavaScriptが必要です。学校端末で動かないときは先生に相談してください。</p></noscript>
 
 </section>
@@ -35,15 +35,15 @@
 </section>
 <section class="panel" id="iizuka" aria-labelledby="iizuka-heading">
 <h2 id="iizuka-heading">飯塚高校</h2>
-<p>英語の練習は、上の福岡県立高校向けと<strong>同じ10回分</strong>を使えます。飯塚高等学校の過去問や、本番と同じ形式の模試ではありません。令和9年度の一般入試は、英語45分です。</p>
-<div class="toolbar school-links"><a class="button primary" href="#general">県立向けと同じ英語問題を解く</a></div>
+<p>県立高校向けの筆記問題を活用した<strong>45分・10回分</strong>の練習です。令和8年度一般入試はリスニングあり、令和9年度の募集要項ではリスニングの記載がなく英語45分です。実施の有無・配点・問題形式は学校に確認してください。飯塚高校の過去問ではありません。</p>
+<div class="toolbar school-links"><a class="button primary" href="?school=iizuka">飯塚高校向けの筆記練習10回</a><a class="button" href="https://iizuka.ed.jp/wp-content/uploads/2026/10/R9_Student_Application_Guidelines.pdf">令和9年度募集要項</a><a class="button" href="https://iizuka.ed.jp/wp-content/uploads/2025/09/R8_bosyuyoukou.pdf">令和8年度募集要項</a></div>
 </section>
 <section class="panel" id="about">
 <h2>出題の参考・データの扱い</h2>
-<p>福岡県教育委員会の公開資料をもとに、形式・配点を参考にした非公式の練習サイトです。問題・図表・スクリプトはオリジナルで、公式の過去問ではありません。音声を聞く練習には、県の公開音源を利用できます。</p>
+<p>福岡県教育委員会の公開資料をもとに、形式・配点を参考にした非公式の練習サイトです。問題・図表・スクリプトはオリジナルで、公式の過去問ではありません。県の公開音源は、同じ年度の公式過去問と組み合わせて利用してください。このサイトのオリジナル問題とは異なる内容です。</p>
 <p>入力した解答は送信しません。このサイトに保存するのは、このブラウザの得点と復習に使う問題番号だけです。記述した文章は保存されません。</p>
 <ul class="sources"><li><a href="https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai080310.html">福岡県教育委員会｜令和8年度の問題・正答・配点</a></li><li><a href="https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai070305.html">福岡県教育委員会｜令和7年度の問題・正答・配点</a></li><li><a href="https://www.pref.fukuoka.lg.jp/site/kyouiku/09youkou.html">福岡県教育委員会｜令和9年度 入学者選抜要項</a></li></ul>
-<button type="button" id="erase">この端末の模試成績を消す</button>
+<button type="button" id="erase">この端末の表示中の模試成績を消す</button>
 </section>
 </div>
 <section id="workspace" hidden></section>
